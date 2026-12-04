@@ -1,13 +1,6 @@
 import { createRetriever, groundedReply } from "./retrieval.mjs";
 
-export const questions = {
-  materia: "¿Qué hecho concreto quieres contrastar con el catálogo?",
-  lugar: "¿Dónde ocurrió el supuesto ficticio y en qué tipo de espacio?",
-  circulacion: "¿El vehículo estaba circulando o estacionado?",
-  vehiculo: "¿De qué tipo de vehículo se trata?",
-  documento: "¿Qué documento se comprobó y qué constaba en él?",
-  observable: "¿Qué otro hecho observable puedes concretar?",
-};
+import { questions } from "./assistant-contract.mjs";
 
 export function buildCatalog(cases) {
   const traffic = new Set(["seguridad_vial_itv", "seguridad_vial_seguro", "seguridad_vial_permisos"]);
@@ -31,6 +24,7 @@ async function readConversation(request) {
       body += decoder.decode(value, { stream: true });
     }
     const payload = JSON.parse(body + decoder.decode());
+    if (payload?.operation === "provider_status") return { providerStatus: true };
     if (payload?.history !== undefined) {
       const history = payload.history;
       if (!Array.isArray(history) || history.length < 1 || history.length > 6) return null;
@@ -61,7 +55,7 @@ export function validateSelection(output, catalog) {
   throw new Error("invalid_provider_selection");
 }
 
-export function createHandler({ origins, authorize, select, catalog, knowledge = [], answer, retrieve = createRetriever(knowledge) }) {
+export function createHandler({ origins, authorize, select, catalog, knowledge = [], answer, providerStatus, retrieve = createRetriever(knowledge) }) {
   const lastRequest = new Map();
   return async (request) => {
     const origin = request.headers.get("origin");
@@ -86,6 +80,7 @@ export function createHandler({ origins, authorize, select, catalog, knowledge =
 
       const conversation = await readConversation(request);
       if (!conversation) return reply({ error: "invalid_input" }, 400);
+      if (conversation.providerStatus) return providerStatus ? reply(providerStatus()) : reply({ error: "invalid_input" }, 400);
       const now = Date.now();
       for (const [id, at] of lastRequest) if (now - at >= 3000) lastRequest.delete(id);
       if (lastRequest.has(user.id)) return reply({ error: "rate_limit" }, 429);
@@ -98,6 +93,9 @@ export function createHandler({ origins, authorize, select, catalog, knowledge =
       return reply(validateSelection(await select(conversation.turns, catalog), catalog));
     } catch (error) {
       if (error?.message === "provider_quota") return reply({ error: "provider_quota" }, 429);
+      if (["provider_configuration", "provider_paid_disabled", "provider_credentials_missing"].includes(error?.message)) {
+        return reply({ error: "assistant_configuration" }, 503);
+      }
       return reply({ error: "assistant_unavailable" }, 502);
     }
   };

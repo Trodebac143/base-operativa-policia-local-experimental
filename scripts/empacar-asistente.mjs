@@ -11,6 +11,8 @@ const [cases, categories] = await Promise.all([
 const index = buildKnowledge(cases, categories);
 await mkdir(destination, { recursive: true });
 await Promise.all([
-  ...["index.mjs", "core.mjs", "gemini.mjs", "retrieval.mjs"].map((name) => copyFile(new URL(name, source), new URL(name, destination))),
+  ...["index.mjs", "core.mjs", "assistant-contract.mjs", "provider.mjs", "provider-http.mjs",
+    "gemini.mjs", "openai.mjs", "retrieval.mjs", "assistant-topics.mjs"]
+    .map((name) => copyFile(new URL(name, source), new URL(name, destination))),
   writeFile(new URL("catalog-source.json", destination), JSON.stringify(index)),
 ]);

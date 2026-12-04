@@ -1,7 +1,8 @@
 import data from "./catalog-source.json" with { type: "json" };
 import { cachedRetriever } from "./retrieval.mjs";
 import { createHandler } from "./core.mjs";
-import { geminiGrounding, geminiSelector } from "./gemini.mjs";
+import { createAssistantContract } from "./assistant-contract.mjs";
+import { configuredProvider } from "./provider.mjs";
 
 const project = Deno.env.get("SUPABASE_URL");
 const apikey = Deno.env.get("SUPABASE_ANON_KEY");
@@ -14,7 +15,8 @@ origins.push(
   "https://6ce07b0b973c81918d71e5277aabeae2--3000--preview.chatgpt.site",
 );
 
-const provider = { apiKey: Deno.env.get("GEMINI_API_KEY"), model: "gemini-3.1-flash-lite" };
+const getProvider = () => configuredProvider((name) => Deno.env.get(name));
+const assistant = createAssistantContract((request) => getProvider().request(request));
 
 Deno.serve(createHandler({
   origins,
@@ -22,8 +24,8 @@ Deno.serve(createHandler({
   retrieve: cachedRetriever(data.knowledge, {
     url: "https://trodebac143.github.io/base-operativa-policia-local-experimental/asistente-catalogo.json",
   }),
-  select: geminiSelector(provider),
-  answer: geminiGrounding(provider),
+  ...assistant,
+  providerStatus: () => getProvider().status,
   authorize: async (token) => {
     const response = await fetch(`${project}/auth/v1/user`, {
       headers: { apikey, Authorization: `Bearer ${token}` },

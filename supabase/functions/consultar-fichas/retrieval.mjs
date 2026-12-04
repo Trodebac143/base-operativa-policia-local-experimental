@@ -1,4 +1,4 @@
-import { topicAliases } from "../../../data/assistant-topics.mjs";
+import { topicAliases } from "./assistant-topics.mjs";
 
 const stop = new Set("que cual como por para con sin una uno del las los este esta esto caso supuesto puede tengo hay sobre dice fue eran estaba estaban hacer dime quiero necesito hecho ficticio ficticia via publica publico establecimiento".split(" "));
 
