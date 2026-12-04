@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  isUrbanismoQuestionVisible,
+  urbanismoProgress,
   resolveUrbanismoRoute,
   urbanismoData,
   urbanismoRoute,
@@ -21,11 +21,9 @@ export function UrbanismoGuideView({ initialRouteId }: { initialRouteId?: Urbani
   const [showResult, setShowResult] = useState(false);
   const route = routeId ? urbanismoRoute(routeId) : undefined;
   const answers = routeId ? answersByRoute[routeId] ?? {} : {};
-  const visibleQuestions = route?.preguntas.filter((question) => isUrbanismoQuestionVisible(question, answers)) ?? [];
-  const canResolve = visibleQuestions.length > 0 && visibleQuestions.every((question) => {
-    const value = answers[question.id];
-    return Array.isArray(value) ? value.length > 0 : typeof value === "string" && value.length > 0;
-  });
+  const progress = routeId ? urbanismoProgress(routeId, answers) : undefined;
+  const visibleQuestions = progress?.questions ?? [];
+  const canResolve = progress?.canResolve ?? false;
   const resolution = routeId ? resolveUrbanismoRoute(routeId, answers) : undefined;
 
   const selectRoute = (nextRoute: UrbanismoRouteId) => {

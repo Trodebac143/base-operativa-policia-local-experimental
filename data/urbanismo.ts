@@ -63,6 +63,15 @@ export function isUrbanismoQuestionVisible(question: UrbanismoQuestion, answers:
   return answers[question.mostrar_si.campo] === question.mostrar_si.igual;
 }
 
+export function urbanismoProgress(routeId: UrbanismoRouteId, answers: UrbanismoAnswers) {
+  const questions = urbanismoRoute(routeId).preguntas.filter((question) => isUrbanismoQuestionVisible(question, answers));
+  const missing = questions.filter(({ id }) => {
+    const value = answers[id];
+    return Array.isArray(value) ? value.length === 0 : typeof value !== "string" || value.length === 0;
+  });
+  return { questions, missing, canResolve: questions.length > 0 && missing.length === 0 };
+}
+
 const list = (route: UrbanismoRoute, key: string): string[] => {
   const value = route.salidas[key];
   return Array.isArray(value) ? value : [];

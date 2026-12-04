@@ -86,7 +86,7 @@ export default function Home() {
       }} openCase={(id) => {
         const item = validCases.find((entry) => entry.id === id);
         if (item) openCase(item);
-      }} openAlcoholemia={(reading) => {
+      }} openUrbanismo={() => openSpecificRegulation({ tipo: "urbanismo", routeId: "queja" })} openAlcoholemia={(reading) => {
         setView({ moduleId: "seguridad_vial", categoryId: "seguridad_vial_alcoholemia", alcoholReading: reading ?? undefined });
         setQuery("");
         setActiveSection("home");

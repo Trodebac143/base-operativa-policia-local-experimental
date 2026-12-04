@@ -27,7 +27,7 @@ npm run validar:contenido
 node scripts/empacar-asistente.mjs
 ```
 
-El directorio ignorado `work/asistente/` contiene `index.mjs`, `core.mjs`, `assistant-contract.mjs`, `provider.mjs`, `provider-http.mjs`, `gemini.mjs`, `openai.mjs`, `retrieval.mjs`, `assistant-topics.mjs` y `catalog-source.json`. Despliega esos diez archivos como la Edge Function `consultar-fichas` en el proyecto `fykjtidlqkqmlyiuyugl`, con `index.mjs` como entrada y `verify_jwt=false`. La función valida cada token en Supabase Auth y comprueba el permiso en `app_metadata`; su configuración conserva el proveedor predeterminado Gemini 3.1 Flash-Lite y bloquea los proveedores que requieren pago salvo autorización explícita. La función `gemini-connection-test` sirve para el diagnóstico independiente y mantiene su autenticación de servicio.
+Despliega los once archivos generados en `work/asistente/`, incluido `operational.mjs`, como la Edge Function `consultar-fichas` en el proyecto `fykjtidlqkqmlyiuyugl`, con `index.mjs` como entrada y `verify_jwt=false`. La función valida cada token en Supabase Auth y comprueba el permiso en `app_metadata`. La consulta guiada exige Gemini 3.1 Flash-Lite y el bloqueo de pago. La función `gemini-connection-test` mantiene su autenticación de servicio. Consulta el [informe de Fase 4](asistente-operativo-fase4.md) para ver las versiones y la restauración.
 
 ## Validación y estado
 

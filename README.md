@@ -2,7 +2,7 @@
 
 Aplicación de consulta operativa para Policía Local de Torrent / Comunitat Valenciana. Reúne casos validados, buscador, fichas operativas y una biblioteca documental de consulta.
 
-Esta es la edición **experimental** `0.14.2-experimental.1`, con el piloto de asistente. La auditoría real de Gemini está en [docs/auditoria-gemini-real-2026-12-04.md](docs/auditoria-gemini-real-2026-12-04.md). El repositorio estable se mantiene independiente.
+Esta es la edición **experimental** `0.14.2-experimental.2`, con la consulta guiada de ITV caducada, seguro obligatorio convencional y avisos por obras. El inventario, las pruebas y la restauración están en [el informe de Fase 4](docs/asistente-operativo-fase4.md).
 
 ## Ejecución local
 

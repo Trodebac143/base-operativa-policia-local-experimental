@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import { SourceLinks } from "./source-links";
+import { OperationalAssistant } from "./operational-assistant";
 import { modules } from "@/data/modules";
 import { operationalToolSearchEntries } from "@/data/operational-tools";
 import { seguridadPublicaSearchEntries } from "@/data/seguridad-publica";
@@ -30,9 +31,10 @@ type Props = {
   openCategory: (id: string) => void;
   openModule: (id: string) => void;
   openAlcoholemia: (reading: string | null) => void;
+  openUrbanismo: () => void;
 };
 
-export function Assistant({ cases, categories, openCase, openCategory, openModule, openAlcoholemia }: Props) {
+export function Assistant({ cases, categories, openCase, openCategory, openModule, openAlcoholemia, openUrbanismo }: Props) {
   const topicIndex = useMemo(() => createTopicIndex({ modules, categories, cases, tools }), [categories, cases]);
   const [token, setToken] = useState("");
   const [turns, setTurns] = useState<string[]>([]);
@@ -41,6 +43,7 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [mode, setMode] = useState<"operational" | "previous">("operational");
 
   function reset() {
     setTurns([]);
@@ -171,6 +174,16 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
       <label>Contraseña<input name="password" type="password" autoComplete="current-password" required /></label>
       <button disabled={busy}>{busy ? "Iniciando sesión…" : "Iniciar sesión"}</button>
     </form> : <>
+      <div className="ia-actions" aria-label="Modo de consulta">
+        <button type="button" aria-pressed={mode === "operational"} onClick={() => setMode("operational")}>Consulta guiada</button>
+        <button type="button" aria-pressed={mode === "previous"} onClick={() => setMode("previous")}>Buscar fichas</button>
+      </div>
+      <div hidden={mode !== "operational"}>
+        <OperationalAssistant endpoint={endpoint + "/functions/v1/consultar-fichas"} publishableKey={publishableKey ?? ""}
+          token={token} openCase={openCase} openUrbanismo={openUrbanismo} openPrevious={() => setMode("previous")}
+          onSessionExpired={() => { setToken(""); reset(); setError("La sesión ha caducado. Vuelve a iniciar sesión."); }} />
+      </div>
+      <div hidden={mode !== "previous"}>
       {turns.length > 0 && <div role="log" aria-label="Conversación" className="ia-log">
         {turns.map((turn, index) => {
           const reply = replies[index];
@@ -222,9 +235,12 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
         <div className="ia-actions">
           <button disabled={busy || !draft.trim() || turns.length >= 6}>{busy ? "Buscando…" : "Enviar"}</button>
           <button type="button" disabled={busy} onClick={reset}>Nueva consulta</button>
-          <button type="button" disabled={busy} onClick={() => { setToken(""); reset(); }}>Cerrar sesión</button>
         </div>
       </form>
+      </div>
+      <div className="ia-actions">
+        <button type="button" disabled={busy} onClick={() => { setToken(""); reset(); }}>Cerrar sesión</button>
+      </div>
     </>}
     {error && <p role="alert">{error}</p>}
   </section>;

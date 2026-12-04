@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises";
 import { buildKnowledge } from "./construir-indice-asistente.mjs";
+import { buildOperationalBundle } from "./empacar-recorridos.mjs";
 
 const destination = new URL("../work/asistente/", import.meta.url);
 const source = new URL("../supabase/functions/consultar-fichas/", import.meta.url);
@@ -15,4 +16,5 @@ await Promise.all([
     "gemini.mjs", "openai.mjs", "retrieval.mjs", "assistant-topics.mjs"]
     .map((name) => copyFile(new URL(name, source), new URL(name, destination))),
   writeFile(new URL("catalog-source.json", destination), JSON.stringify(index)),
+  buildOperationalBundle().then((source) => writeFile(new URL("operational.mjs", destination), source)),
 ]);

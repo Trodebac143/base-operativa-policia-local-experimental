@@ -1,4 +1,4 @@
-import type { OperationalCase, PoliceMeasure, TrafficMeasurePlan } from "./types";
+import type { ArciVariant, OperationalCase, PoliceMeasure, TrafficMeasurePlan } from "./types";
 import commonMeasuresJson from "../contenido/seguridad_vial/medidas.json";
 import measurePlansJson from "../contenido/seguridad_vial/medidas_por_caso.json";
 
@@ -14,3 +14,6 @@ export function withTrafficMeasurePlan(item: OperationalCase): OperationalCase {
   const fuentes = item.fuentes.includes("TR-MOV-SRC-001") ? item.fuentes : [...item.fuentes, "TR-MOV-SRC-001"];
   return { ...item, fuentes, regla_transversal: "TR-GEN-R-104-105-001", inmovilizacion: measurePlan.inmovilizacion.estado, motivo_inmovilizacion: `${measurePlan.inmovilizacion.fundamento ?? ""} ${measurePlan.inmovilizacion.detalle}`.trim(), medida_operativa: measurePlan };
 }
+
+export const insuranceBulletinText = (item: OperationalCase, variant: ArciVariant) =>
+  `${item.textoDenuncia} ${variant.sufijo_boletin}`;

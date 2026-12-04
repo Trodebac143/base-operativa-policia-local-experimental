@@ -25,6 +25,12 @@ async function readConversation(request) {
     }
     const payload = JSON.parse(body + decoder.decode());
     if (payload?.operation === "provider_status") return { providerStatus: true };
+    if (payload?.operation === "operational_turn") {
+      const { protocol, message, cursor } = payload;
+      if (!Number.isInteger(protocol) || typeof message !== "string" || !message.trim() || message.length > 600 ||
+          (cursor !== undefined && (typeof cursor !== "string" || cursor.length < 1 || cursor.length > 18000))) return null;
+      return { operational: { protocol, message: message.trim(), cursor } };
+    }
     if (payload?.history !== undefined) {
       const history = payload.history;
       if (!Array.isArray(history) || history.length < 1 || history.length > 6) return null;
@@ -55,7 +61,8 @@ export function validateSelection(output, catalog) {
   throw new Error("invalid_provider_selection");
 }
 
-export function createHandler({ origins, authorize, select, catalog, knowledge = [], answer, providerStatus, retrieve = createRetriever(knowledge) }) {
+export function createHandler({ origins, authorize, select, catalog, knowledge = [], answer, providerStatus,
+  operationalTurn, retrieve = createRetriever(knowledge) }) {
   const lastRequest = new Map();
   return async (request) => {
     const origin = request.headers.get("origin");
@@ -85,6 +92,10 @@ export function createHandler({ origins, authorize, select, catalog, knowledge =
       for (const [id, at] of lastRequest) if (now - at >= 3000) lastRequest.delete(id);
       if (lastRequest.has(user.id)) return reply({ error: "rate_limit" }, 429);
       lastRequest.set(user.id, now);
+      if (conversation.operational) {
+        return operationalTurn ? reply(await operationalTurn(conversation.operational, user.id))
+          : reply({ error: "operational_protocol_mismatch" }, 409);
+      }
       if (conversation.history) {
         const retrieved = await retrieve(conversation.history);
         if (!retrieved.length) return reply({ kind: "none" });
@@ -92,6 +103,9 @@ export function createHandler({ origins, authorize, select, catalog, knowledge =
       }
       return reply(validateSelection(await select(conversation.turns, catalog), catalog));
     } catch (error) {
+      if (["operational_session_invalid", "operational_protocol_mismatch"].includes(error?.message)) {
+        return reply({ error: error.message }, 409);
+      }
       if (error?.message === "provider_quota") return reply({ error: "provider_quota" }, 429);
       if (["provider_configuration", "provider_paid_disabled", "provider_credentials_missing"].includes(error?.message)) {
         return reply({ error: "assistant_configuration" }, 503);
