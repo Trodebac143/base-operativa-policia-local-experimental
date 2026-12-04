@@ -67,5 +67,5 @@ export const retrievalKeywordGroups = {
   seguridad_vial_seguro: [["turismo", "coche"], ["estacionado", "aparcado"]],
   animales_identificacion: [["microchip", "chip"]],
   policia_administrativa_venta_no_sedentaria: [["venta", "vender", "venden", "vende", "vendía", "venta ambulante", "venta callejera"], ["mercado", "mercadillo"]],
-  policia_administrativa_convivencia: [["ruido", "jaleo", "bulla"]],
+  policia_administrativa_convivencia: [["ruido", "ruidos", "jaleo", "bulla", "música alta", "música a tope"]],
 };

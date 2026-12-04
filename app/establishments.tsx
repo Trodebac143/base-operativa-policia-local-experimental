@@ -25,7 +25,7 @@ const STATUS_OPTIONS: Array<{ value: InspectionStatus; label: string; icon: stri
   { value: "no_comprobado", label: "No comprobado", icon: "➖" },
 ];
 
-export function EstablishmentsInspectionView() {
+export function EstablishmentsInspectionView({ initialControl }: { initialControl?: string } = {}) {
   const [filter, setFilter] = useState<InspectionFilter>("TODAS");
   const [state, setState] = useState<InspectionState>({});
   const [showResult, setShowResult] = useState(false);
@@ -35,6 +35,12 @@ export function EstablishmentsInspectionView() {
   const visibleControls = useMemo(() => controlsForFilter(filter), [filter]);
   const resolution = useMemo(() => resolveEstablishmentInspection(state), [state]);
   const draft = useMemo(() => buildAnnexDraft(resolution), [resolution]);
+
+  useEffect(() => {
+    if (!initialControl) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(`control-${initialControl}`)?.scrollIntoView({ block: "start" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [initialControl]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -107,6 +113,7 @@ export function EstablishmentsInspectionView() {
         control={control}
         number={establishmentsInspection.controles.indexOf(control) + 1}
         item={state[control.id] ?? EMPTY_INSPECTION_ITEM}
+        initiallyOpen={initialControl === control.id}
         onStatus={(status) => updateStatus(control.id, status)}
         onAnswer={(field, value) => updateAnswer(control.id, field, value)}
       />)}
@@ -130,10 +137,11 @@ export function EstablishmentsInspectionView() {
   </section>;
 }
 
-export function InspectionControlCard({ control, number, item, onStatus, onAnswer }: {
+export function InspectionControlCard({ control, number, item, initiallyOpen, onStatus, onAnswer }: {
   control: InspectionControl;
   number: number;
   item: { estado: InspectionStatus; respuestas: Record<string, InspectionAnswer> };
+  initiallyOpen?: boolean;
   onStatus: (status: InspectionStatus) => void;
   onAnswer: (field: string, value: InspectionAnswer) => void;
 }) {
@@ -151,8 +159,9 @@ export function InspectionControlCard({ control, number, item, onStatus, onAnswe
       {control.preguntas.map((question) => <QuestionControl key={question.id} question={question} value={item.respuestas[question.id]} onChange={(value) => onAnswer(question.id, value)} />)}
     </div>}
   </>;
-  if (control.plegado) return <details className={`establishment-control folded status-${item.estado}`}><summary><span>{control.icono}</span><strong>{control.titulo}</strong><small>{item.estado === "no_comprobado" ? "No comprobado" : item.estado === "correcto" ? "Correcto" : "Irregular"}</small></summary><div className="establishment-folded-body">{content}</div></details>;
-  return <article className={`establishment-control status-${item.estado}`}>{content}</article>;
+  const id = `control-${control.id}`;
+  if (control.plegado) return <details id={id} open={initiallyOpen || undefined} className={`establishment-control folded status-${item.estado}`}><summary><span>{control.icono}</span><strong>{control.titulo}</strong><small>{item.estado === "no_comprobado" ? "No comprobado" : item.estado === "correcto" ? "Correcto" : "Irregular"}</small></summary><div className="establishment-folded-body">{content}</div></details>;
+  return <article id={id} className={`establishment-control status-${item.estado}`}>{content}</article>;
 }
 
 function QuestionControl({ question, value, onChange }: { question: InspectionQuestion; value?: InspectionAnswer; onChange: (value: InspectionAnswer) => void }) {

@@ -6,14 +6,13 @@ import {
   resolveUrbanismoRoute,
   urbanismoData,
   urbanismoRoute,
+  isExclusiveUrbanismoOption,
   type UrbanismoAnswer,
   type UrbanismoAnswers,
   type UrbanismoQuestion,
   type UrbanismoRouteId,
 } from "@/data/urbanismo";
 import { SourceLinks } from "./source-links";
-
-const EXCLUSIVE_VALUES = new Set(["ninguno", "nadie"]);
 
 export function UrbanismoGuideView({ initialRouteId }: { initialRouteId?: UrbanismoRouteId }) {
   const [routeId, setRouteId] = useState<UrbanismoRouteId | undefined>(initialRouteId);
@@ -106,8 +105,8 @@ export function UrbanismoQuestionControl({ question, number, value, onChange }: 
   const selected = Array.isArray(value) ? value : [];
   const toggle = (optionValue: string) => {
     if (selected.includes(optionValue)) return onChange(selected.filter((entry) => entry !== optionValue));
-    if (EXCLUSIVE_VALUES.has(optionValue)) return onChange([optionValue]);
-    return onChange([...selected.filter((entry) => !EXCLUSIVE_VALUES.has(entry)), optionValue]);
+    if (isExclusiveUrbanismoOption(optionValue)) return onChange([optionValue]);
+    return onChange([...selected.filter((entry) => !isExclusiveUrbanismoOption(entry)), optionValue]);
   };
   return <fieldset className="urbanismo-question">
     <legend><span>{number}</span>{question.etiqueta}</legend>

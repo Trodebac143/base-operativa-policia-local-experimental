@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { SourceLinks } from "./source-links";
 import { OperationalAssistant } from "./operational-assistant";
+import type { KnowledgeDestination } from "@/lib/operational/knowledge/types";
 import { modules } from "@/data/modules";
 import { operationalToolSearchEntries } from "@/data/operational-tools";
 import { seguridadPublicaSearchEntries } from "@/data/seguridad-publica";
@@ -31,10 +32,10 @@ type Props = {
   openCategory: (id: string) => void;
   openModule: (id: string) => void;
   openAlcoholemia: (reading: string | null) => void;
-  openUrbanismo: () => void;
+  openKnowledge: (destination: KnowledgeDestination) => void;
 };
 
-export function Assistant({ cases, categories, openCase, openCategory, openModule, openAlcoholemia, openUrbanismo }: Props) {
+export function Assistant({ cases, categories, openCase, openCategory, openModule, openAlcoholemia, openKnowledge }: Props) {
   const topicIndex = useMemo(() => createTopicIndex({ modules, categories, cases, tools }), [categories, cases]);
   const [token, setToken] = useState("");
   const [turns, setTurns] = useState<string[]>([]);
@@ -180,7 +181,7 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
       </div>
       <div hidden={mode !== "operational"}>
         <OperationalAssistant endpoint={endpoint + "/functions/v1/consultar-fichas"} publishableKey={publishableKey ?? ""}
-          token={token} openCase={openCase} openUrbanismo={openUrbanismo} openPrevious={() => setMode("previous")}
+          token={token} openCase={openCase} openKnowledge={openKnowledge} openPrevious={() => setMode("previous")}
           onSessionExpired={() => { setToken(""); reset(); setError("La sesión ha caducado. Vuelve a iniciar sesión."); }} />
       </div>
       <div hidden={mode !== "previous"}>

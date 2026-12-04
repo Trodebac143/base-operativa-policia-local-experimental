@@ -1,4 +1,4 @@
-import { OPERATIONAL_PROTOCOL, type Conversation, type TurnReply } from "./contracts";
+import { OPERATIONAL_PROTOCOL, type Conversation, type OperationalProtocol, type TurnReply } from "./contracts";
 import { driveTurn, type ProviderRequest } from "./dialogue";
 
 const encoder = new TextEncoder();
@@ -17,13 +17,13 @@ export function createOperationalTurn(request: ProviderRequest, secret: string |
   const key = secret && crypto.subtle.importKey("raw", encoder.encode("base-operativa/operational-state/v1\0" + secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 
-  async function restore(cursor: string, userId: string, signingKey: CryptoKey): Promise<Conversation> {
+  async function restore(cursor: string, userId: string, signingKey: CryptoKey, protocol: OperationalProtocol): Promise<Conversation> {
     try {
       if (!/^[\w-]+\.[\w-]+$/.test(cursor)) throw new Error();
       const [payload, signature] = cursor.split(".");
       if (!await crypto.subtle.verify("HMAC", signingKey, decode(signature), encoder.encode(payload))) throw new Error();
       const envelope: Envelope = JSON.parse(decoder.decode(decode(payload)));
-      if (envelope.protocol !== OPERATIONAL_PROTOCOL || envelope.knowledge !== knowledge ||
+      if (envelope.protocol !== protocol || envelope.knowledge !== knowledge ||
           envelope.userId !== userId || envelope.expires <= now()) throw new Error();
       return envelope.state;
     } catch {
@@ -32,17 +32,18 @@ export function createOperationalTurn(request: ProviderRequest, secret: string |
   }
 
   return async (input: TurnInput, userId: string): Promise<TurnReply> => {
-    if (input.protocol !== OPERATIONAL_PROTOCOL) throw new Error("operational_protocol_mismatch");
+    const { protocol } = input;
+    if (protocol !== 1 && protocol !== OPERATIONAL_PROTOCOL) throw new Error("operational_protocol_mismatch");
     if (!key) throw new Error("provider_configuration");
     const signingKey = await key;
-    const state = input.cursor ? await restore(input.cursor, userId, signingKey) : { turn: 0, entities: [] };
+    const state = input.cursor ? await restore(input.cursor, userId, signingKey, protocol) : { turn: 0, entities: [] };
     if (state.turn >= maxTurns) throw new Error("operational_session_invalid");
-    const { updated, ...view } = await driveTurn(state, input.message, request);
-    const envelope: Envelope = { protocol: OPERATIONAL_PROTOCOL, knowledge, userId, expires: now() + ttlMs, state: updated };
+    const { updated, ...view } = await driveTurn(state, input.message, request, protocol);
+    const envelope: Envelope = { protocol, knowledge, userId, expires: now() + ttlMs, state: updated };
     const payload = base64(encoder.encode(JSON.stringify(envelope)));
     const signature = base64(new Uint8Array(await crypto.subtle.sign("HMAC", signingKey, encoder.encode(payload))));
     return {
-      protocol: OPERATIONAL_PROTOCOL, knowledge, cursor: payload + "." + signature,
+      protocol, knowledge, cursor: payload + "." + signature,
       entities: updated.entities, ...view,
     };
   };

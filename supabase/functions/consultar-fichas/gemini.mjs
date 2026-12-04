@@ -12,7 +12,7 @@ function geminiSchema(schema) {
 }
 
 export function geminiRequest({ apiKey, model = "gemini-3.1-flash-lite", fetcher = fetch }) {
-  return async ({ input, instructions, schema }) => {
+  return async ({ name, input, instructions, schema }) => {
     const result = await postProvider(fetcher,
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       { "x-goog-api-key": apiKey }, {
@@ -20,7 +20,7 @@ export function geminiRequest({ apiKey, model = "gemini-3.1-flash-lite", fetcher
         contents: [{ role: "user", parts: [{ text: JSON.stringify(input) }] }],
         generationConfig: {
           temperature: 0,
-          maxOutputTokens: 1024,
+          maxOutputTokens: name === "operational_turn_v2" ? 1800 : 1024,
           thinkingConfig: { thinkingLevel: "MINIMAL" },
           responseMimeType: "application/json",
           responseSchema: geminiSchema(schema),

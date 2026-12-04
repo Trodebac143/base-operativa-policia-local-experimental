@@ -44,6 +44,7 @@ export type UrbanismoResolution = {
 };
 
 export const urbanismoData = urbanismoJson as unknown as UrbanismoData;
+export const isExclusiveUrbanismoOption = (value: string) => value === "ninguno" || value === "nadie";
 
 export const urbanismoSearchEntry = {
   id: urbanismoData.id,

@@ -3,34 +3,47 @@ import itvParked from "../../contenido/seguridad_vial/itv/casos/TR-ITV-OP-002.js
 import soaMoving from "../../contenido/seguridad_vial/seguro/casos/TR-SOA-OP-001.json";
 import soaParked from "../../contenido/seguridad_vial/seguro/casos/TR-SOA-OP-002.json";
 import { insuranceBulletinText, withTrafficMeasurePlan } from "../../data/traffic";
-import { resolveUrbanismoRoute, urbanismoData, urbanismoProgress, urbanismoRoute } from "../../data/urbanismo";
+import { isExclusiveUrbanismoOption, resolveUrbanismoRoute, urbanismoData, urbanismoProgress, type UrbanismoAnswers, type UrbanismoRoute } from "../../data/urbanismo";
 import { visibleOperationalWarnings } from "../../data/warnings";
 import { visibleTextList } from "../../data/visibility";
 import type { ArciVariant, OperationalCase } from "../../data/types";
-import { factValue, type Entity, type EntityKind, type Finding, type RouteId, type TrafficResult } from "./contracts";
+import { factValue, knownValue, type Entity, type EntityKind, type Finding, type OperationalProtocol, type RouteId, type TrafficResult } from "./contracts";
 
 const bool = { si: "Sí", no: "No" };
 const categories = {
   ciclomotor: "Ciclomotor", motocicleta: "Motocicleta", turismo: "Turismo", tercera: "Vehículo de tercera categoría",
 };
-export type Field = { question: string; values: Record<string, string>; meaning: string; short?: string };
-const complaint = urbanismoRoute("queja");
-export const fields: Record<EntityKind, Record<string, Field>> = {
-  vehiculo: {
+export type Field = {
+  question: string;
+  values: Record<string, string>;
+  meaning: string;
+  short?: string;
+  multiple?: boolean;
+  exclusiveOptions?: string[];
+  parent?: { field: string; value: string };
+  aliases?: Record<string, string>;
+};
+type Adapter = {
+  id: RouteId;
+  kind: EntityKind;
+  title: string;
+  intent: string;
+  fields: Record<string, Field>;
+  signal?: string;
+  minimumProtocol: OperationalProtocol;
+  scope: RegExp[];
+  knowledgeIds: string[];
+  resolve: (entity: Entity) => Finding;
+};
+const vehicleFields: Record<string, Field> = {
     itv: { question: "¿Qué estado de la ITV consta en la documentación o en el registro?", short: "¿Figura caducada, en vigor o con otro estado?", meaning: "Estado de la inspección periódica. Caducada solo significa vencimiento del plazo, no resultado negativo o desfavorable.", values: { caducada: "Caducada", vigente: "En vigor", otra: "Otro estado" } },
     uso: { question: "¿Circulaba el vehículo, estaba estacionado o consta otro supuesto sin uso efectivo?", short: "¿El vehículo circulaba o estaba estacionado?", meaning: "Uso efectivo en el momento del hecho. Estacionado es más específico que solo no circulaba. No confundir era conducido con autorizado a circular.", values: { circulaba: "Circulaba", estacionado: "Estacionado", otro_sin_uso: "Otro supuesto sin uso efectivo" } },
     via_publica: { question: "¿Estaba estacionado en la vía pública?", meaning: "Lugar de estacionamiento. No deducirlo de la palabra estacionado.", values: bool },
     alta: { question: "¿Consta que el vehículo estaba de alta y ya se había puesto en circulación?", meaning: "Alta y puesta en circulación para la ficha ITV de estacionamiento. No confundir puesta en circulación histórica con uso efectivo actual.", values: bool },
-    clase: { question: "¿Qué clase de vehículo consta en la documentación?", meaning: "Clase para seleccionar la fila ARCI. Coche o turismo significan turismo. Vehículo a secas no indica una clase.", values: { ...categories, otra: "Otra clase" } },
+    clase: { question: "¿Qué clase de vehículo consta en la documentación?", meaning: "Clase para seleccionar la fila ARCI. Coche o turismo significan turismo. Vehículo a secas no indica una clase.", values: { ...categories, otra: "Otra clase" }, aliases: { coche: "turismo", moto: "motocicleta" } },
     obligacion_soa: { question: "¿Está comprobado que el vehículo está sujeto al seguro obligatorio?", meaning: "Constancia de sujeción al seguro. No inferirla de que sea turismo o esté estacionado. Es un dato comprobado por el usuario.", values: bool },
     seguro: { question: "¿Qué consta sobre la vigencia del seguro del vehículo?", meaning: "Vigencia de la póliza en la fecha del hecho, tanto si el usuario lo manifiesta como si indica comprobación.", values: { vigente: "Seguro en vigor", sin_vigencia: "Sin seguro en vigor" } },
     consulta_soa: { question: "¿Se ha comprobado el estado del seguro mediante la consulta oficial?", short: "¿Lo confirma la consulta oficial del seguro?", meaning: "La consulta oficial se hizo. Decir sin seguro no acredita por sí solo consulta oficial.", values: bool },
-  },
-  aviso_obra: Object.fromEntries(complaint.preguntas.map((question) => [question.id, {
-    question: question.etiqueta,
-    meaning: question.etiqueta,
-    values: Object.fromEntries(question.opciones.map(({ valor, etiqueta }) => [valor, etiqueta])),
-  }])),
 };
 
 const trafficCases = [itvMoving, itvParked, soaMoving, soaParked]
@@ -110,24 +123,78 @@ function resolveSoa(entity: Entity): Finding {
   return trafficResult(item, variant);
 }
 
-function resolveComplaint(entity: Entity): Finding {
-  const answers: Record<string, string> = {};
-  for (const { id } of complaint.preguntas) {
-    const value = factValue(entity, id);
+function resolveUrbanismo(route: UrbanismoRoute, entity: Entity): Finding {
+  const answers: UrbanismoAnswers = {};
+  for (const { id, mostrar_si } of route.preguntas) {
+    if (mostrar_si && answers[mostrar_si.campo] !== mostrar_si.igual) continue;
+    const value = knownValue(entity, id);
     if (value) answers[id] = value;
   }
-  const progress = urbanismoProgress("queja", answers);
+  const progress = urbanismoProgress(route.id, answers);
   if (!progress.canResolve) return pending(progress.missing[0].id);
   return { state: "resuelto", result: {
     kind: "urbanismo",
-    routeId: "queja",
-    resolution: resolveUrbanismoRoute("queja", answers),
+    routeId: route.id,
+    resolution: resolveUrbanismoRoute(route.id, answers),
     sourceIds: urbanismoData.fuentes,
   } };
 }
 
-export const routes: Record<RouteId, { kind: EntityKind; title: string; resolve: (entity: Entity) => Finding }> = {
-  itv_caducada: { kind: "vehiculo", title: "ITV caducada", resolve: resolveItv },
-  seguro_convencional: { kind: "vehiculo", title: "Seguro obligatorio convencional", resolve: resolveSoa },
-  urbanismo_queja: { kind: "aviso_obra", title: complaint.titulo, resolve: resolveComplaint },
+const selectFields = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, vehicleFields[id]]));
+const urbanScope = /\b(?:urbanismo|obras?|reformas?|construccion|andamios?|zanjas?|cala|derrumbe|desprendimientos?|fachadas?|excavaciones?|muros?|precintos?|vallas de obra)\b/;
+const urbanAdditionalScope: Partial<Record<UrbanismoRoute["id"], RegExp>> = {
+  obras_ejecucion: /\b(?:obras? en (?:ejecucion|marcha|curso)|trabaj\w*|licencia (?:municipal|de obras?)|declaracion responsable|reforma interior|demoliendo|edificando|construyendo|haciendo una obra)\b/,
+  queja: /\b(?:quejas?|avis\w*|vecin\w*|requir\w*|denunci\w*|llam\w*|comunic\w*|nos (?:dicen|informan)|dice|manifiesta\w*)\b/,
+  via_publica: /\b(?:via publica|ocupaci\w*|aceras?|paso|trafico|zanjas?|andamios?|contenedores?|vallad\w*)\b/,
+  riesgo: /\b(?:riesgos?|peligro|derrumbe|desprendimientos?|hundim\w*|inestable)\b/,
+  orden_previa: /\b(?:precint\w*|paraliz\w*|suspension|orden previa|orden de restauracion)\b/,
 };
+
+export const adapters: Adapter[] = [
+  {
+    id: "itv_caducada", kind: "vehiculo", title: "ITV caducada",
+    intent: "ITV periódica caducada o petición sobre su vencimiento",
+    scope: [/\b(?:itv|inspeccion (?:tecnica|periodica)|revision del (?:vehiculo|coche))\b/, /\b(?:caduc\w*|venc\w*|plazo expir\w*|pasad[ao] de fecha|fuera de plazo)\b/],
+    fields: selectFields(["itv", "uso", "via_publica", "alta"]), signal: "itv", minimumProtocol: 1,
+    knowledgeIds: [itvMoving.id, itvParked.id], resolve: resolveItv,
+  },
+  {
+    id: "seguro_convencional", kind: "vehiculo", title: "Seguro obligatorio convencional",
+    intent: "Vigencia o carencia de seguro obligatorio de vehículo convencional",
+    scope: [/\b(?:seguro|asegur\w*|soa|poliza)\b/, /\b(?:vehiculos? (?:a motor|convencional)|vehiculos?(?! (?:de movilidad|vmp|vpl))|turismos?|coches?|automoviles?|motocicletas?|motos?|ciclomotores?|furgonetas?|camiones?)\b/],
+    fields: selectFields(["clase", "obligacion_soa", "seguro", "consulta_soa", "uso"]), signal: "seguro", minimumProtocol: 1,
+    knowledgeIds: [soaMoving.id, soaParked.id], resolve: resolveSoa,
+  },
+  ...urbanismoData.rutas.map((route): Adapter => ({
+    id: `urbanismo_${route.id}`, kind: "aviso_obra", title: route.titulo,
+    intent: route.id === "queja" ? "Queja o aviso por obra supuestamente irregular" : route.descripcion_menu,
+    fields: Object.fromEntries(route.preguntas.map((question) => [question.id, {
+      question: question.etiqueta,
+      meaning: [question.etiqueta, question.ayuda].filter(Boolean).join(" "),
+      values: Object.fromEntries(question.opciones.map(({ valor, etiqueta }) => [valor, etiqueta])),
+      ...(question.tipo === "multiple" ? { multiple: true,
+        exclusiveOptions: question.opciones.map(({ valor }) => valor).filter(isExclusiveUrbanismoOption),
+      } : {}),
+      ...(question.mostrar_si ? { parent: { field: question.mostrar_si.campo, value: question.mostrar_si.igual } } : {}),
+    }])),
+    signal: route.id === "queja" ? "comprobacion_directa" : undefined,
+    minimumProtocol: route.id === "queja" ? 1 : 2,
+    scope: [urbanScope, ...[urbanAdditionalScope[route.id]].filter((pattern): pattern is RegExp => Boolean(pattern))],
+    knowledgeIds: [`urbanismo:${route.id}`],
+    resolve: (entity) => resolveUrbanismo(route, entity),
+  })),
+];
+
+export function engineRegistry(protocol: OperationalProtocol, text: string, previous: RouteId[]) {
+  const available = adapters.filter(({ id, minimumProtocol, scope }) => minimumProtocol <= protocol &&
+    (protocol === 1 || previous.includes(id) || scope.every((pattern) => pattern.test(text))));
+  const byId = new Map(available.map((adapter) => [adapter.id, adapter]));
+  const fields: Record<EntityKind, Record<string, Field>> = { vehiculo: {}, aviso_obra: {} };
+  for (const adapter of available) {
+    for (const [id, field] of Object.entries(adapter.fields)) {
+      const current = fields[adapter.kind][id];
+      if (!current || (current.parent && !field.parent)) fields[adapter.kind][id] = field;
+    }
+  }
+  return { available, byId, fields };
+}

@@ -147,8 +147,8 @@ function SourceLibraryCard({ source, group }: { source: Source; group?: ReturnTy
   );
 }
 
-export function LibraryView({ onBack }: { onBack: () => void }) {
-  const [section, setSection] = useState<LibrarySection>("documents");
+export function LibraryView({ onBack, initialSection = "documents" }: { onBack: () => void; initialSection?: LibrarySection }) {
+  const [section, setSection] = useState<LibrarySection>(initialSection);
   return (
     <section className="library-view">
       <div className="sectionhead">

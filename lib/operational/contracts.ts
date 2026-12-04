@@ -1,15 +1,17 @@
 import type { TrafficMeasurePlan } from "../../data/types";
-import type { UrbanismoResolution } from "../../data/urbanismo";
+import type { UrbanismoResolution, UrbanismoRouteId } from "../../data/urbanismo";
+import type { Guidance } from "./knowledge/types";
 
-export const OPERATIONAL_PROTOCOL = 1;
-export const routeIds = ["itv_caducada", "seguro_convencional", "urbanismo_queja"] as const;
-export type RouteId = typeof routeIds[number];
+export const OPERATIONAL_PROTOCOL = 2;
+export type OperationalProtocol = 1 | typeof OPERATIONAL_PROTOCOL;
+export type RouteId = "itv_caducada" | "seguro_convencional" | `urbanismo_${UrbanismoRouteId}`;
 export type EntityKind = "vehiculo" | "aviso_obra";
+export type FactValue = string | string[];
 
 export type FactState =
-  | { status: "conocido" | "rectificado"; value: string; turn: number; replaces?: string[] }
+  | { status: "conocido" | "rectificado"; value: FactValue; turn: number; replaces?: FactValue[] }
   | { status: "desconocido"; turn: number }
-  | { status: "contradictorio"; values: string[]; turn: number };
+  | { status: "contradictorio"; values: FactValue[]; turn: number };
 
 export type Entity = {
   id: string;
@@ -22,12 +24,15 @@ export type Question = {
   field: string;
   text: string;
   conflict?: boolean;
+  multiple?: boolean;
   options: string[];
 };
 export type Conversation = {
   turn: number;
   entities: Entity[];
   pending?: Question;
+  documentaryIds?: string[];
+  lastDocumentaryQuestion?: string;
 };
 export type TrafficResult = {
   kind: "trafico";
@@ -49,7 +54,7 @@ export type TrafficResult = {
 };
 export type UrbanResult = {
   kind: "urbanismo";
-  routeId: "queja";
+  routeId: UrbanismoRouteId;
   resolution: UrbanismoResolution;
   sourceIds: string[];
 };
@@ -59,17 +64,23 @@ export type Finding =
   | { state: "resuelto"; result: TrafficResult | UrbanResult };
 export type RouteOutcome = Finding & { entityId: string; routeId: RouteId; title: string };
 export type TurnReply = {
-  protocol: typeof OPERATIONAL_PROTOCOL;
+  protocol: OperationalProtocol;
   knowledge: string;
   cursor: string;
   entities: Entity[];
   outcomes: RouteOutcome[];
+  guidance?: Guidance;
   question?: Question;
   status: "orientar" | "preguntar" | "pendiente" | "cerrada" | "derivada";
   unhandled: boolean;
 };
 
-export const factValue = (entity: Entity, field: string): string | undefined => {
+export const knownValue = (entity: Entity, field: string): FactValue | undefined => {
   const fact = entity.facts[field];
   return fact?.status === "conocido" || fact?.status === "rectificado" ? fact.value : undefined;
+};
+
+export const factValue = (entity: Entity, field: string): string | undefined => {
+  const value = knownValue(entity, field);
+  return typeof value === "string" ? value : undefined;
 };

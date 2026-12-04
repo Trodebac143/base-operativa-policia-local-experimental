@@ -45,6 +45,7 @@ jobs:
           npm run build:pages
           node scripts/empacar-asistente.mjs
           cp work/asistente/catalog-source.json out/asistente-catalogo.json
+          node scripts/inventariar-asistente.mjs out/asistente-cobertura.json
           git rev-parse HEAD > out/version-experimental.txt
       - uses: actions/upload-pages-artifact@v3
         with:

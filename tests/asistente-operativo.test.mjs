@@ -166,7 +166,8 @@ test("la sesión exige versión, firma, titular y vigencia; descarta hechos fuer
   const input = { protocol: 1, message: "Hola" };
   const { cursor, knowledge } = await send(input, "cuenta1");
   assert.equal(knowledge, knowledgeVersion);
-  await assert.rejects(() => send({ ...input, protocol: 2 }, "cuenta1"), { message: "operational_protocol_mismatch" });
+  await assert.rejects(() => send({ ...input, protocol: 3 }, "cuenta1"), { message: "operational_protocol_mismatch" });
+  await assert.rejects(() => send({ ...input, protocol: 2, cursor }, "cuenta1"), { message: "operational_session_invalid" });
   const tampered = (cursor.startsWith("A") ? "B" : "A") + cursor.slice(1);
   await assert.rejects(() => send({ ...input, cursor: tampered }, "cuenta1"), { message: "operational_session_invalid" });
   await assert.rejects(() => send({ ...input, cursor }, "cuenta2"), { message: "operational_session_invalid" });

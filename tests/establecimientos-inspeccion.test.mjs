@@ -159,7 +159,7 @@ test("17 · el ANEXO solo recoge materias con incidencia", () => {
 test("18 · la categoría entra directamente en la inspección y conserva navegación atrás", async () => {
   const page = await read("app/page.tsx");
   assert.match(page, /selectedCategory\.id === "policia_administrativa_establecimientos_actividades"/);
-  assert.match(page, /<EstablishmentsInspectionView \/>/);
+  assert.match(page, /<EstablishmentsInspectionView initialControl={view\.inspectionControl} \/>/);
   assert.match(page, /selectedCategory \? \{ moduleId: view\.moduleId \}/);
   assert.doesNotMatch(await read("app/establishments.tsx"), /¿Qué quieres hacer\?|normativa autonómica[\s\S]+inspección general/i);
 });
@@ -248,7 +248,8 @@ test("30 · Otros hechos queda plegado inicialmente y es la única pregunta exte
   const other = data.controles.find((control) => control.id === "otros");
   assert.equal(other.plegado, true);
   assert.equal(data.controles.flatMap((control) => control.preguntas).filter((question) => question.tipo === "texto_largo").length, 1);
-  assert.match(render(view.EstablishmentsInspectionView), /<details class="establishment-control folded/);
+  assert.match(render(view.EstablishmentsInspectionView), /<details id="control-otros" class="establishment-control folded/);
+  assert.match(render(view.EstablishmentsInspectionView, { initialControl: "otros" }), /<details id="control-otros" open="" class="establishment-control folded/);
 });
 
 test("31 · la inspección conserva estado en la sesión sin contaminar el estado inicial", async () => {

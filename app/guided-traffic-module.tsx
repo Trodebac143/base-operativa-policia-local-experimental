@@ -29,7 +29,7 @@ import { publicPath } from "@/lib/public-path";
 type BooleanValue = boolean | null;
 type AreaId = (typeof vmpGuide.areas)[number]["id"];
 type ViewId = AreaId | "casos";
-type VmpGuideViewProps = { onOpenCase: (item: OperationalCase) => void; cases: OperationalCase[] };
+type VmpGuideViewProps = { onOpenCase: (item: OperationalCase) => void; cases: OperationalCase[]; initialView?: ViewId; initialCaseId?: string };
 const vmpAreaIcon = (id: AreaId) => vmpGuide.areas.find((area) => area.id === id)?.icono ?? "🛴";
 
 const euro = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -51,9 +51,9 @@ function localToday(): string {
   return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 }
 
-export function VmpGuideView({ onOpenCase, cases }: VmpGuideViewProps) {
-  const [view, setView] = useState<ViewId | null>(null);
-  const [practicalCaseId, setPracticalCaseId] = useState<string | null>(null);
+export function VmpGuideView({ onOpenCase, cases, initialView, initialCaseId }: VmpGuideViewProps) {
+  const [view, setView] = useState<ViewId | null>(initialView ?? null);
+  const [practicalCaseId, setPracticalCaseId] = useState<string | null>(initialCaseId ?? null);
   const [facts, setFacts] = useState<VmpClassificationInput>(initialFacts);
   const deviceToday = useSyncExternalStore(noDateSubscription, localToday, () => "");
   const [selectedDate, setAsOf] = useState<string | null>(null);

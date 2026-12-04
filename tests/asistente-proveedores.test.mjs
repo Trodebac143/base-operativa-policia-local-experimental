@@ -40,7 +40,8 @@ test("el estado del proveedor requiere sesión y autorización y no muestra cred
 });
 
 test("el vocabulario empaquetado coincide con el de la interfaz publicada", async () => {
+  await import("../scripts/empacar-asistente.mjs");
   const source = await readFile(new URL("../data/assistant-topics.mjs", import.meta.url), "utf8");
-  const edge = await readFile(new URL("../supabase/functions/consultar-fichas/assistant-topics.mjs", import.meta.url), "utf8");
+  const edge = await readFile(new URL("../work/asistente/assistant-topics.mjs", import.meta.url), "utf8");
   assert.equal(edge, source);
 });
