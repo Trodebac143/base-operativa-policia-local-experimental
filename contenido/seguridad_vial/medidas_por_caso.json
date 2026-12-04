@@ -1,0 +1,69 @@
+{
+  "TR-ITV-OP-001": {
+    "inmovilizacion": { "estado": "NO", "detalle": "No procede inmovilización por el mero hecho de tener la ITV caducada." }
+  },
+  "TR-ITV-OP-002": {
+    "inmovilizacion": { "estado": "NO", "detalle": "No procede inmovilización por el mero hecho de tener la ITV caducada." }
+  },
+  "TR-ITV-OP-003": {
+    "inmovilizacion": { "estado": "CONDICIONADA", "fundamento": "Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent", "detalle": "Solo si las deficiencias actuales constituyen un riesgo especialmente grave para la seguridad vial." },
+    "regla_sectorial": "ITV desfavorable: mantener las limitaciones sectoriales de circulación ya validadas; no equivale por sí sola a inmovilización.",
+    "retirada_sin_lugar": { "fundamento": "Arts. 105.1.c LSV y 73.1.c Ordenanza de Torrent", "detalle": "Sin lugar adecuado para practicar la inmovilización sin obstaculizar: retirada y depósito." },
+    "retirada_persistencia": { "fundamento": "Arts. 105.1.d LSV y 73.1.d Ordenanza de Torrent", "detalle": "Si la causa no cesa: retirada y depósito, aunque exista lugar adecuado." },
+    "levantamiento": "Al cesar el riesgo especialmente grave, sin ampliar la circulación permitida por la normativa ITV."
+  },
+  "TR-ITV-OP-004": {
+    "inmovilizacion": { "estado": "CONDICIONADA", "fundamento": "Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent", "detalle": "Solo si las deficiencias actuales constituyen un riesgo especialmente grave para la seguridad vial." },
+    "regla_sectorial": "ITV desfavorable: mantener las limitaciones sectoriales de circulación ya validadas; no equivale por sí sola a inmovilización.",
+    "retirada_sin_lugar": { "fundamento": "Arts. 105.1.c LSV y 73.1.c Ordenanza de Torrent", "detalle": "Sin lugar adecuado para practicar la inmovilización sin obstaculizar: retirada y depósito." },
+    "retirada_persistencia": { "fundamento": "Arts. 105.1.d LSV y 73.1.d Ordenanza de Torrent", "detalle": "Si la causa no cesa: retirada y depósito, aunque exista lugar adecuado." },
+    "levantamiento": "Al cesar el riesgo especialmente grave, sin habilitar una circulación que siga prohibida."
+  },
+  "TR-ITV-OP-005": {
+    "inmovilizacion": { "estado": "CONDICIONADA", "fundamento": "Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent", "detalle": "Solo si las deficiencias actuales constituyen un riesgo especialmente grave para la seguridad vial." },
+    "regla_sectorial": "ITV negativa: prohibida la circulación autopropulsada; transporte mediante medios ajenos. Ese transporte no es por sí solo retirada administrativa.",
+    "alternativas_inmovilizacion": [
+      {"fundamento":"Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent","detalle":"Si el defecto acreditado constituye riesgo especialmente grave para la seguridad vial."},
+      {"fundamento":"Arts. 104.1.h LSV y 72.2.h Ordenanza de Torrent","detalle":"Si se superan los niveles reglamentariamente permitidos de gases, humos o ruido."}
+    ],
+    "retirada_sin_lugar": { "fundamento": "Arts. 105.1.c LSV y 73.1.c Ordenanza de Torrent", "detalle": "Sin lugar adecuado para practicar la inmovilización sin obstaculizar: retirada y depósito." },
+    "retirada_persistencia": { "fundamento": "Arts. 105.1.d LSV y 73.1.d Ordenanza de Torrent", "detalle": "Si la causa no cesa: retirada y depósito, aunque exista lugar adecuado." },
+    "levantamiento": "Al cesar el riesgo especialmente grave; la ITV negativa mantiene la prohibición de circulación autopropulsada."
+  },
+  "TR-ITV-OP-006": {
+    "inmovilizacion": { "estado": "CONDICIONADA", "fundamento": "Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent", "detalle": "Solo si las deficiencias actuales constituyen un riesgo especialmente grave para la seguridad vial." },
+    "regla_sectorial": "ITV negativa: prohibida la circulación autopropulsada; transporte mediante medios ajenos. Ese transporte no es por sí solo retirada administrativa.",
+    "alternativas_inmovilizacion": [
+      {"fundamento":"Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent","detalle":"Si el defecto acreditado constituye riesgo especialmente grave para la seguridad vial."},
+      {"fundamento":"Arts. 104.1.h LSV y 72.2.h Ordenanza de Torrent","detalle":"Si se superan los niveles reglamentariamente permitidos de gases, humos o ruido."}
+    ],
+    "retirada_sin_lugar": { "fundamento": "Arts. 105.1.c LSV y 73.1.c Ordenanza de Torrent", "detalle": "Sin lugar adecuado para practicar la inmovilización sin obstaculizar: retirada y depósito." },
+    "retirada_persistencia": { "fundamento": "Arts. 105.1.d LSV y 73.1.d Ordenanza de Torrent", "detalle": "Si la causa no cesa: retirada y depósito, aunque exista lugar adecuado." },
+    "levantamiento": "Al cesar el riesgo especialmente grave; la ITV negativa mantiene la prohibición de circulación autopropulsada."
+  },
+  "TR-ITV-OP-007": {
+    "inmovilizacion": { "estado": "SÍ", "fundamento": "Arts. 104.1.b LSV y 72.2.b Ordenanza de Torrent", "detalle": "Las deficiencias actuales constituyen un riesgo especialmente grave para la seguridad vial." },
+    "regla_sectorial": "Si persiste una limitación ITV, respetar la prohibición de circulación autopropulsada y utilizar transporte legalmente admisible.",
+    "retirada_sin_lugar": { "fundamento": "Arts. 105.1.c LSV y 73.1.c Ordenanza de Torrent", "detalle": "Sin lugar adecuado para practicar la inmovilización sin obstaculizar: retirada y depósito." },
+    "retirada_persistencia": { "fundamento": "Arts. 105.1.d LSV y 73.1.d Ordenanza de Torrent", "detalle": "Si la causa no cesa: retirada y depósito, aunque exista lugar adecuado." },
+    "levantamiento": "Al cesar el riesgo especialmente grave, sin habilitar una circulación sectorialmente prohibida."
+  },
+  "_por_categoria": {
+    "seguridad_vial_seguro": {
+      "circulacion": { "estado": "PROHIBIDA", "fundamento": "Art. 3.1.a del Real Decreto Legislativo 8/2004, de 29 de octubre", "detalle": "El vehículo que carece del seguro obligatorio no puede continuar circulando." },
+      "inmovilizacion": { "estado": "SÍ", "fundamento": "Art. 104.1.e LSV y art. 72.2.e de la Ordenanza Municipal de Movilidad y Circulación de Torrent", "detalle": "Comprobada la carencia de seguro obligatorio, procede la inmovilización del vehículo." },
+      "lugar_inmovilizacion": { "fundamento": "Art. 104.5 LSV y art. 72.4 de la Ordenanza Municipal de Movilidad y Circulación de Torrent", "detalle": "La inmovilización se llevará a efecto en el lugar señalado por los agentes." },
+      "traslado_deposito": { "estado": "SÍ", "fundamento": "Art. 105.1.d LSV y art. 73.1.d de la Ordenanza Municipal de Movilidad y Circulación de Torrent", "detalle": "Persistiendo la causa que motivó la inmovilización, procede la retirada y traslado al depósito." },
+      "retirada_sin_lugar": { "fundamento": "Art. 105.1.c LSV y art. 73.1.c de la Ordenanza Municipal de Movilidad y Circulación de Torrent", "detalle": "Aplicable únicamente si no existe lugar adecuado para practicar la inmovilización sin obstaculizar la circulación de vehículos o personas." },
+      "regimen_especifico": { "fundamento": "Art. 3.1.b del Real Decreto Legislativo 8/2004, de 29 de octubre", "detalle": "Contempla el depósito o precinto público o domiciliario del vehículo, a cargo de su propietario, mientras no sea concertado el seguro." },
+      "levantamiento": "La medida se levanta al acreditarse seguro obligatorio en vigor y cesar la causa, sin perjuicio de otras causas independientes."
+    }
+  },
+  "TR-PERM-OP-003": {
+    "inmovilizacion": {"estado":"SÍ","fundamento":"Arts. 104.1.k LSV y 72.2.k Ordenanza de Torrent","detalle":"Vehículo que requiere permiso C o D conducido sin la autorización correspondiente."},
+    "regla_sectorial":"La falta de autorización en otros vehículos no activa esta letra por analogía.",
+    "retirada_sin_lugar":{"fundamento":"Arts. 105.1.c LSV y 73.1.c Ordenanza de Torrent","detalle":"Sin lugar adecuado para practicar la inmovilización sin obstaculizar: retirada y depósito."},
+    "retirada_persistencia":{"fundamento":"Arts. 105.1.d LSV y 73.1.d Ordenanza de Torrent","detalle":"Si la causa no cesa: retirada y depósito, aunque exista lugar adecuado."},
+    "levantamiento":"Cuando un conductor con autorización C/D válida y correcta se haga cargo o cese la causa, salvo otra causa independiente."
+  }
+}

@@ -1,0 +1,988 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "attempts": 27,
+  "rows": [
+    {
+      "n": 1,
+      "text": "Venta",
+      "expected": "VNS-OP-001",
+      "retrieved": [
+        "VNS-OP-001",
+        "VNS-OP-004",
+        "VNS-OP-006"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 672,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 1680,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 672
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 2,
+      "text": "Tengo un perro que no está vacunado ni registrado en RIVIA",
+      "expected": "AN-OP-010",
+      "retrieved": [
+        "AN-OP-001",
+        "animales_identificacion",
+        "AN-OP-002",
+        "AN-OP-005",
+        "AN-OP-003",
+        "AN-OP-010"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "AN-OP-001",
+            "checks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "result": true,
+            "warnings": [
+              0
+            ]
+          },
+          {
+            "id": "AN-OP-010",
+            "checks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "result": true,
+            "warnings": [
+              0
+            ]
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "AN-OP-001",
+            "points": [
+              "Existe posible infracción si se confirma el incumplimiento de la obligación de identificación. La identificación física (chip) y la inscripción registral forman parte del sistema de identificación.",
+              "Comprobar la existencia de microchip mediante lector.",
+              "Comprobar que la identificación está correctamente inscrita en el registro correspondiente.",
+              "No confundir falta de identificación obligatoria con mero incumplimiento censal municipal."
+            ]
+          },
+          {
+            "id": "AN-OP-010",
+            "points": [
+              "Incumplimiento de un tratamiento preventivo declarado obligatorio, cuando la vacunación antirrábica resulte exigible.",
+              "Identificar al animal y responsable.",
+              "Comprobar microchip.",
+              "Antes de denunciar, confirma en la documentación sanitaria que la vacunación antirrábica era obligatoria para ese animal y que no estaba vigente o no se había realizado. Si no puedes acreditar ambos extremos, no cierres la actuación con esta ficha."
+            ]
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1076,
+        "candidatesTokenCount": 146,
+        "totalTokenCount": 1222,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1076
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 3,
+      "text": "Tengo un vehículo circulando sin seguro y con la ITV caducada",
+      "expected": "TR-SOA-OP-001",
+      "retrieved": [
+        "TR-ITV-OP-001",
+        "seguridad_vial_itv",
+        "TR-ITV-OP-002",
+        "TR-SOA-OP-001",
+        "TR-SOA-OP-002",
+        "TR-SOA-OP-003"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "TR-ITV-OP-001",
+            "checks": [
+              0,
+              1,
+              2
+            ],
+            "result": true
+          },
+          {
+            "id": "TR-SOA-OP-001",
+            "checks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "result": true,
+            "warnings": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "TR-ITV-OP-001",
+            "points": [
+              "Vehículo circulando sin haber superado la inspección técnica periódica en el plazo debido.",
+              "Fecha máxima en que debía haber pasado lainspección técnica periódica.",
+              "Estado ITV en el Registro de Vehículos y documentación disponible."
+            ]
+          },
+          {
+            "id": "TR-SOA-OP-001",
+            "points": [
+              "Que el vehículo está sujeto a seguro obligatorio.",
+              "Consulta oficial de seguro en vigor.",
+              "Comprobada la carencia de seguro obligatorio, se prohíbe la circulación, se inmoviliza y se traslada al depósito.",
+              "No se muestra calificación leve, grave o muy grave: el régimen específico no usa esa etiqueta universal."
+            ]
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1238,
+        "candidatesTokenCount": 120,
+        "totalTokenCount": 1358,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1238
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 4,
+      "text": "Hay un establecimiento con mesas en la vía pública",
+      "expected": "policia_administrativa_terrazas",
+      "retrieved": [
+        "policia_administrativa_terrazas",
+        "TER-OP-001",
+        "TER-OP-002"
+      ],
+      "outcome": "error",
+      "error": "The operation was aborted due to timeout",
+      "status": null,
+      "usage": null
+    },
+    {
+      "n": 5,
+      "text": "Un turismo circula con la ITV caducada",
+      "expected": "TR-ITV-OP-001",
+      "retrieved": [
+        "TR-ITV-OP-001",
+        "TR-ITV-OP-002",
+        "TR-ITV-OP-005",
+        "TR-SOA-OP-001",
+        "TR-SOA-OP-005",
+        "TR-SOA-OP-003"
+      ],
+      "outcome": "error",
+      "error": "The operation was aborted due to timeout",
+      "status": null,
+      "usage": null
+    },
+    {
+      "n": 6,
+      "text": "Un coche está estacionado en la vía pública con la ITV vencida",
+      "expected": "TR-ITV-OP-002",
+      "retrieved": [
+        "TR-ITV-OP-002",
+        "TR-ITV-OP-001",
+        "TR-ITV-OP-006",
+        "TR-SOA-OP-002",
+        "TR-SOA-OP-004",
+        "TR-SOA-OP-001"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "TR-ITV-OP-002",
+            "checks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "result": true,
+            "warnings": [
+              0
+            ]
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "TR-ITV-OP-002",
+            "points": [
+              "Vehículo estacionado en vía pública sin haber superado la inspección técnica periódica en el plazo debido.",
+              "Fecha máxima en que debía haber pasado lainspección técnica periódica.",
+              "Alta y puesta en circulación del vehículo.",
+              "El mero vencimiento no permite presumir defectos técnicos actuales."
+            ]
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1323,
+        "candidatesTokenCount": 86,
+        "totalTokenCount": 1409,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1323
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 7,
+      "text": "Circula un turismo y la consulta confirma que carece de seguro obligatorio",
+      "expected": "TR-SOA-OP-001",
+      "retrieved": [
+        "TR-SOA-OP-001",
+        "TR-SOA-OP-003",
+        "TR-SOA-OP-004",
+        "seguridad_vial_vmp",
+        "AN-OP-010",
+        "AN-OP-011"
+      ],
+      "outcome": "error",
+      "error": "The operation was aborted due to timeout",
+      "status": null,
+      "usage": null
+    },
+    {
+      "n": 8,
+      "text": "Un coche estacionado carece de póliza de seguro en vigor",
+      "expected": "TR-SOA-OP-002",
+      "retrieved": [
+        "seguridad_vial_seguro",
+        "TR-SOA-OP-002",
+        "TR-SOA-OP-004",
+        "TER-OP-007",
+        "VNS-OP-010",
+        "TR-ITV-OP-002"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1108,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 2116,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1108
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 9,
+      "text": "Conduce un turismo y no tiene permiso de conducir",
+      "expected": "seguridad_vial_permisos",
+      "retrieved": [
+        "TR-PERM-OP-011",
+        "seguridad_vial_permisos",
+        "TR-SOA-OP-001",
+        "TR-PERM-OP-001",
+        "seguridad_publica_amenazas_coacciones",
+        "policia_administrativa_convivencia"
+      ],
+      "selection": {
+        "kind": "clarify",
+        "questionId": "TR-PERM-OP-001_check_1_TR-PERM-OP-011_check_1_TR-PERM-OP-011_check_0"
+      },
+      "reply": {
+        "kind": "none"
+      },
+      "outcome": "fail",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 968,
+        "candidatesTokenCount": 64,
+        "totalTokenCount": 1032,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 968
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 10,
+      "text": "Un patinete eléctrico circula por la acera",
+      "expected": "seguridad_vial_vmp",
+      "retrieved": [
+        "seguridad_vial_vmp",
+        "CONV-OP-004",
+        "TR-ITV-OP-001",
+        "TR-ITV-OP-005",
+        "TR-ITV-OP-006",
+        "TR-SOA-OP-005"
+      ],
+      "selection": {
+        "kind": "clarify",
+        "questionId": "seguridad_vial_vmp"
+      },
+      "reply": {
+        "kind": "none"
+      },
+      "outcome": "fail",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1151,
+        "candidatesTokenCount": 28,
+        "totalTokenCount": 1179,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1151
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 11,
+      "text": "En un puesto ambulante se vende sin autorización municipal",
+      "expected": "VNS-OP-001",
+      "retrieved": [
+        "VNS-OP-001",
+        "VNS-OP-003",
+        "VNS-OP-004",
+        "CONV-OP-016",
+        "TER-OP-001",
+        "AN-OP-002"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1053,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 2061,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1053
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 12,
+      "text": "Un puesto del mercadillo vende fuera del horario autorizado",
+      "expected": "VNS-OP-004",
+      "retrieved": [
+        "VNS-OP-004",
+        "VNS-OP-001",
+        "VNS-OP-003",
+        "CONV-OP-012",
+        "CONV-OP-003",
+        "TER-OP-001"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1027,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 2035,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1027
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 13,
+      "text": "Un vendedor ambulante ocupa un lugar diferente al autorizado",
+      "expected": "VNS-OP-006",
+      "retrieved": [
+        "VNS-OP-001",
+        "CONV-OP-008",
+        "CONV-OP-010",
+        "TER-OP-003",
+        "VNS-OP-006",
+        "AN-OP-006"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 937,
+        "candidatesTokenCount": 1007,
+        "totalTokenCount": 1944,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 937
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 14,
+      "text": "Una terraza de bar coloca mesas sin autorización",
+      "expected": "policia_administrativa_terrazas",
+      "retrieved": [
+        "policia_administrativa_terrazas",
+        "TER-OP-001",
+        "TER-OP-002",
+        "CONV-OP-008",
+        "CONV-OP-003",
+        "CONV-OP-010"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 844,
+        "candidatesTokenCount": 1007,
+        "totalTokenCount": 1851,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 844
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 15,
+      "text": "Un bar mantiene la terraza con mesas fuera del horario autorizado",
+      "expected": "policia_administrativa_terrazas",
+      "retrieved": [
+        "TER-OP-001",
+        "policia_administrativa_terrazas",
+        "TER-OP-002",
+        "CONV-OP-012",
+        "CONV-OP-003",
+        "CONV-OP-014"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 894,
+        "candidatesTokenCount": 1007,
+        "totalTokenCount": 1901,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 894
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 16,
+      "text": "Un perro no tiene microchip identificativo",
+      "expected": "AN-OP-001",
+      "retrieved": [
+        "AN-OP-001",
+        "animales_identificacion",
+        "AN-OP-002",
+        "AN-OP-004",
+        "AN-OP-003",
+        "AN-OP-014"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1091,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 2099,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1091
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 17,
+      "text": "Un perro está identificado pero no consta censado",
+      "expected": "AN-OP-002",
+      "retrieved": [
+        "AN-OP-002",
+        "AN-OP-001",
+        "AN-OP-003",
+        "AN-OP-004",
+        "AN-OP-014",
+        "AN-OP-017"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "AN-OP-002",
+            "checks": [
+              1
+            ],
+            "result": true,
+            "warnings": [
+              0
+            ]
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "AN-OP-002",
+            "points": [
+              "Comprobar si consta en el Censo Municipal de Animales de Compañía o sistema censal municipal aplicable.",
+              "Esta ficha solo se utiliza para la falta de censo municipal. Si el problema es la ausencia de identificación física (chip) o de inscripción registral, utiliza la ficha específica correspondiente."
+            ]
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1269,
+        "candidatesTokenCount": 71,
+        "totalTokenCount": 1340,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1269
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 18,
+      "text": "Un perro potencialmente peligroso va sin bozal",
+      "expected": "AN-OP-006",
+      "retrieved": [
+        "animales_ppp",
+        "AN-OP-003",
+        "AN-OP-006",
+        "AN-OP-014",
+        "CONV-OP-002",
+        "CONV-OP-020"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1039,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 2047,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1039
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 19,
+      "text": "Un perro va suelto sin correa por la calle",
+      "expected": "AN-OP-014",
+      "retrieved": [
+        "AN-OP-014",
+        "animales_convivencia",
+        "AN-OP-015",
+        "AN-OP-007",
+        "AN-OP-008",
+        "AN-OP-003"
+      ],
+      "outcome": "error",
+      "error": "The operation was aborted due to timeout",
+      "status": null,
+      "usage": null
+    },
+    {
+      "n": 20,
+      "text": "El responsable no recoge los excrementos de su perro",
+      "expected": "AN-OP-013",
+      "retrieved": [
+        "AN-OP-013",
+        "AN-OP-014",
+        "AN-OP-001",
+        "AN-OP-002",
+        "AN-OP-003",
+        "animales_ppp"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "AN-OP-013",
+            "checks": [
+              0,
+              1,
+              2
+            ],
+            "result": true
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "AN-OP-013",
+            "points": [
+              "Incumplimiento de la obligación municipal de impedir o retirar/limpiar los excrementos del animal.",
+              "Constatar el depósito de excrementos en zona de tránsito/uso público.",
+              "Comprobar que el responsable no los recoge o no limpia adecuadamente."
+            ]
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1127,
+        "candidatesTokenCount": 66,
+        "totalTokenCount": 1193,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1127
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 21,
+      "text": "Un perro no tiene puesta la vacuna antirrábica obligatoria",
+      "expected": "AN-OP-010",
+      "retrieved": [
+        "AN-OP-010",
+        "animales_sanidad",
+        "AN-OP-011",
+        "AN-OP-001",
+        "AN-OP-003",
+        "AN-OP-014"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "AN-OP-010",
+            "checks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "result": true,
+            "warnings": [
+              0
+            ]
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "AN-OP-010",
+            "points": [
+              "Incumplimiento de un tratamiento preventivo declarado obligatorio, cuando la vacunación antirrábica resulte exigible.",
+              "Identificar al animal y responsable.",
+              "Comprobar microchip.",
+              "Antes de denunciar, confirma en la documentación sanitaria que la vacunación antirrábica era obligatoria para ese animal y que no estaba vigente o no se había realizado. Si no puedes acreditar ambos extremos, no cierres la actuación con esta ficha."
+            ]
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1110,
+        "candidatesTokenCount": 83,
+        "totalTokenCount": 1193,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1110
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 22,
+      "text": "Un local genera ruidos de madrugada que molestan a los vecinos",
+      "expected": "policia_administrativa_convivencia",
+      "retrieved": [
+        "TER-OP-010",
+        "AN-OP-016",
+        "CONV-OP-001",
+        "CONV-OP-003",
+        "CONV-OP-002"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 952,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 1960,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 952
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 23,
+      "text": "Unas obras de reforma se realizan sin licencia municipal",
+      "expected": "policia_administrativa_urbanismo",
+      "retrieved": [
+        "policia_administrativa_urbanismo",
+        "policia_administrativa_convivencia",
+        "AN-OP-002",
+        "AN-OP-003",
+        "AN-OP-010",
+        "TR-PERM-OP-004"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "policia_administrativa_urbanismo",
+            "result": true
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "policia_administrativa_urbanismo",
+            "points": []
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1047,
+        "candidatesTokenCount": 48,
+        "totalTokenCount": 1095,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1047
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 24,
+      "text": "Una obra hace ruido a las tres de la madrugada",
+      "expected": "policia_administrativa_convivencia",
+      "retrieved": [
+        "CONV-OP-003",
+        "policia_administrativa_convivencia",
+        "CONV-OP-001",
+        "TR-PERM-OP-008",
+        "TER-OP-010",
+        "policia_administrativa_urbanismo"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 860,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 1868,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 860
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 25,
+      "text": "Un establecimiento público funciona sin la licencia de actividad",
+      "expected": "policia_administrativa_establecimientos_actividades",
+      "retrieved": [
+        "policia_administrativa_establecimientos_actividades",
+        "AN-OP-003",
+        "TR-PERM-OP-004",
+        "seguridad_vial_permisos",
+        "policia_administrativa_urbanismo",
+        "policia_administrativa_terrazas"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "policia_administrativa_establecimientos_actividades"
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "policia_administrativa_establecimientos_actividades",
+            "points": []
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 894,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 938,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 894
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 26,
+      "text": "Un conductor ha dado 0,44 mg/L en el etilómetro",
+      "expected": "seguridad_vial_alcoholemia",
+      "retrieved": [
+        "TR-PERM-OP-009",
+        "TR-PERM-OP-010",
+        "TR-PERM-OP-011",
+        "seguridad_vial_alcoholemia",
+        "seguridad_publica_amenazas_coacciones",
+        "policia_administrativa_convivencia"
+      ],
+      "selection": {
+        "kind": "answer",
+        "entries": [
+          {
+            "id": "seguridad_vial_alcoholemia"
+          }
+        ]
+      },
+      "reply": {
+        "kind": "guided",
+        "matches": [
+          {
+            "id": "seguridad_vial_alcoholemia",
+            "points": []
+          }
+        ]
+      },
+      "outcome": "pass",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 866,
+        "candidatesTokenCount": 43,
+        "totalTokenCount": 909,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 866
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "n": 27,
+      "text": "Un vehículo circula con ITV desfavorable",
+      "expected": "seguridad_vial_itv",
+      "retrieved": [
+        "seguridad_vial_itv",
+        "TR-ITV-OP-004",
+        "TR-ITV-OP-001",
+        "TR-SOA-OP-001",
+        "VNS-OP-007",
+        "TR-SOA-OP-002"
+      ],
+      "outcome": "error",
+      "error": "provider_incomplete",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1188,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 2196,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1188
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    }
+  ]
+}

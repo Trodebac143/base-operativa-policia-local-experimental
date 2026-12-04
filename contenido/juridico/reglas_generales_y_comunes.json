@@ -1,0 +1,47 @@
+[
+  {
+    "id": "GEN-JUR-001",
+    "nombre": "Preferencia de la vía penal y principio non bis in idem",
+    "tipo": "alerta_penal",
+    "contenido": "Cuando unos mismos hechos tengan relevancia administrativa y penal, formular también la denuncia administrativa y dejar su tramitación suspendida mientras se sigue la vía penal preferente. Si existe condena, archivar la vía administrativa por los mismos hechos. Si no existe condena y la infracción administrativa subsiste, continuar su tramitación respetando los hechos declarados probados judicialmente. No imponer doble sanción cuando concurra identidad de sujeto, hecho y fundamento.",
+    "activo": true
+  },
+  {
+    "id": "GEN-OP-VIS-001",
+    "nombre": "Separación entre arquitectura interna e interfaz operativa",
+    "tipo": "control_presentacion",
+    "contenido": "La interfaz destinada al agente solo muestra comprobaciones, circunstancias relevantes, actuaciones, norma y artículo, texto legal validado, competencia administrativa, destino de diligencias penales y advertencias operativas. Los identificadores técnicos, nombres de casos, fuentes o reglas, nombres de datasets e instrucciones para el motor o el desarrollador permanecen exclusivamente en la capa interna.",
+    "activo": true
+  },
+  {
+    "id": "GEN-JUR-002",
+    "nombre": "Separación de vía administrativa y destino de diligencias penales",
+    "tipo": "competencias",
+    "contenido": "La competencia sancionadora administrativa y el destino de las diligencias penales son campos distintos. El destino penal debe almacenarse como dato validado y no inferirse automáticamente.",
+    "activo": true
+  },
+  {
+    "id": "GEN-OP-ADV-002",
+    "nombre": "Umbral y actuación en advertencias penales",
+    "tipo": "control_advertencias",
+    "contenido": "Toda advertencia penal debe indicar la condición o umbral, la exclusión del encaje base cuando corresponda, la actuación concreta, el destino validado y el precepto con su texto literal validado.",
+    "activo": true
+  },
+  {
+    "id": "GEN-PEN-002",
+    "nombre": "Integridad de la rama penal",
+    "tipo": "regla_penal_general",
+    "aplica_a": "todos los módulos",
+    "contenido": "Un caso administrativo con posible delito adicional debe utilizar relevancia penal condicional, no directa. La relevancia penal directa solo se utiliza cuando el propio caso ya incluye todos los elementos básicos del supuesto penal validado. Toda rama penal debe expresar condición, actuación, destino y precepto; separar la competencia administrativa del destino de diligencias; mostrar el texto literal desde el dataset penal común; y mantener separado el bloque sobre preferencia de la vía penal y non bis in idem.",
+    "activo": true
+  },
+  {
+    "id": "TR-GEN-R-104-105-001",
+    "nombre": "Regla transversal de inmovilización, retirada y depósito",
+    "tipo": "medidas_trafico",
+    "aplica_a": "todos los casos presentes y futuros del módulo Tráfico y Seguridad Vial",
+    "contenido": "La inmovilización exige una causa concreta del artículo 104 LSV y se adopta de forma motivada, proporcional, efectiva y con la menor onerosidad posible. Se mantiene hasta que cese su causa y se levanta cuando esta desaparece, salvo otra causa independiente o una limitación sectorial. La inhabilitación derivada de ITV desfavorable o negativa no equivale por sí sola a inmovilización: en ITV negativa se aplicará 104.1.b solo ante riesgo especialmente grave para la seguridad vial y 104.1.h ante exceso reglamentario de gases, humos o ruido. La falta de autorización del conductor tampoco inmoviliza por sí sola; puede continuar otro conductor con permiso válido y de clase correcta, salvo otra causa. La excepción es el vehículo que requiere permiso C o D cuando el conductor carece de esa autorización, conforme al artículo 104.1.k. Los artículos 104.5 LSV y 72.4 de la Ordenanza de Torrent regulan únicamente el lugar señalado. La retirada y depósito requieren un supuesto propio del artículo 105: falta de lugar adecuado, conforme a 105.1.c/73.1.c, o persistencia de la causa, conforme a 105.1.d/73.1.d. El responsable puede aportar una solución compatible y segura mediante conductor habilitado, grúa o plataforma, sin circulación prohibida.",
+    "fuentes": ["TR-ITV-SRC-001", "TR-MOV-SRC-001"],
+    "activo": true
+  }
+]

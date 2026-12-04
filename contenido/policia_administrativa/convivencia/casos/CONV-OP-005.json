@@ -1,0 +1,7 @@
+{
+  "id": "CONV-OP-005", "modulo": "policia_administrativa", "categoria": "policia_administrativa_convivencia", "titulo": "Miccionar, defecar, escupir o realizar necesidades fisiológicas en espacios públicos",
+  "palabras_clave": ["miccionar", "orinar", "orina", "mear", "defecar", "escupir", "necesidades fisiológicas", "vía pública"], "que_comprobar": ["Conducta directamente observada", "Lugar"],
+  "resultado": "Infracción de limpieza viaria LEVE, salvo circunstancias que jurídicamente justifiquen otra entidad.", "norma": "Ordenanza de Residuos Urbanos y Limpieza Viaria de Torrent", "articulo": "23", "calificacion": "LEVE", "rango_max": 600,
+  "actuacion": ["Formular denuncia municipal."], "competencia_denuncia": "Policía Local de Torrent.", "competencia_resuelve": "Ayuntamiento de Torrent.", "advertencias": [], "alerta_penal": false, "fuentes": ["ORL-TORRENT"], "estado": "validado",
+  "datos_adicionales": { "convivencia": { "grupo": "Limpieza, ornato y publicidad", "orden": 10, "icono": "droplet", "tema": "limpieza" } }
+}

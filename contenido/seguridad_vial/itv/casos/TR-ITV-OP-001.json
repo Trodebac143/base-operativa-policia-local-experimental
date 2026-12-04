@@ -1,0 +1,65 @@
+{
+  "modulo": "seguridad_vial",
+  "categoria": "seguridad_vial_itv",
+  "responsable": "Titular o arrendatario a largo plazo inscrito",
+  "competencia_denuncia": "Policía Local de Torrent — órgano actuante y formulador de la denuncia",
+  "competencia_resuelve": "Jefatura Provincial de Tráfico de Valencia",
+  "alerta_penal": false,
+  "referencia_penal": null,
+  "estado": "validado",
+  "id": "TR-ITV-OP-001",
+  "titulo": "ITV vencida — circulando",
+  "palabras_clave": [
+    "ITV",
+    "caducada",
+    "vencida",
+    "circulando",
+    "5A"
+  ],
+  "que_comprobar": [
+    "Fecha máxima en que debía haber pasado lainspección técnica periódica.",
+    "Estado ITV en el Registro de Vehículos y documentación disponible.",
+    "Circulación efectiva del vehículo."
+  ],
+  "resultado": "Vehículo circulando sin haber superado la inspección técnica periódica en el plazo debido.",
+  "norma": "Reglamento General de Vehículos",
+  "articulo": "10.1",
+  "norma_infringida": "Reglamento General de Vehículos",
+  "articulo_infringido": "10.1",
+  "tipificacion_norma": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+  "tipificacion_articulo": "76.o",
+  "textoDenuncia": "NO HABERSE SOMETIDO EL VEHÍCULO RESEÑADO A LA INSPECCIÓN TÉCNICA PERIÓDICA ESTABLECIDA REGLAMENTARIAMENTE.",
+  "codificado": "VEH 10.1 5A",
+  "calificacion": "grave",
+  "importe_fijo": 200,
+  "importe_reducido": 100,
+  "inmovilizacion": "NO",
+  "motivo_inmovilizacion": "La ITV vencida, por sí sola, no habilita la inmovilización.",
+  "actuacion_breve": [
+    "Comprobar el estado ITV, formular denuncia 5A y remitirla a la Jefatura Provincial de Tráfico de Valencia."
+  ],
+  "actuacion": [
+    "Comprobar y documentar el estado ITV.",
+    "Formular denuncia con el codificado indicado y remitirla a la Jefatura Provincial de Tráfico de Valencia.",
+    "Informar de la obligación de someter el vehículo a inspección.",
+    "Comprobar por separado si existen deficiencias técnicas actuales."
+  ],
+  "medidas": [
+    "TR-MED-ITV-CHECK"
+  ],
+  "advertencias": [
+    "La ITV vencida no acredita por sí sola una deficiencia técnica ni justifica la inmovilización."
+  ],
+  "fuentes": [
+    "TR-ITV-SRC-001",
+    "TR-ITV-SRC-002",
+    "TR-ITV-SRC-003",
+    "TR-ITV-SRC-007"
+  ],
+  "fichas_juridicas": [
+    "TR-ITV-FJ-001",
+    "TR-ITV-FJ-004",
+    "TR-ITV-FJ-005",
+    "TR-ITV-FJ-006"
+  ]
+}

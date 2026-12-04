@@ -1,0 +1,50 @@
+{
+  "text": "Un local genera ruidos de madrugada que molestan a los vecinos",
+  "retrieved": [
+    "CONV-OP-001",
+    "CONV-OP-003",
+    "CONV-OP-002",
+    "AN-OP-016"
+  ],
+  "selection": {
+    "kind": "clarify",
+    "questionId": "CONV-OP-001",
+    "check": 0,
+    "entries": [
+      {
+        "id": "CONV-OP-001",
+        "checks": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "kind": "guided",
+    "matches": [
+      {
+        "id": "CONV-OP-001",
+        "points": [
+          "Conducta concreta observada",
+          "Lugar"
+        ]
+      }
+    ],
+    "question": "¿Qué conducta concreta observaron los agentes?"
+  },
+  "status": 200,
+  "usage": {
+    "promptTokenCount": 844,
+    "candidatesTokenCount": 80,
+    "totalTokenCount": 924,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 844
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

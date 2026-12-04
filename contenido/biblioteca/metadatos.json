@@ -1,0 +1,61 @@
+[
+  {
+    "id": "DOC-002",
+    "titulo": "Consulta: inmovilización por presencia de drogas",
+    "archivo": "CONSULTA INMOVILIZACION POR PRESENCIA DE DROGAS EN EL ORGANISMO.pdf",
+    "descripcion": "Consulta operativa."
+  },
+  {
+    "id": "DOC-003",
+    "titulo": "Guía operativa VMP / VPL",
+    "archivo": "GUIA OPERATIVA VMP-VPL.pdf",
+    "descripcion": "Guía de clasificación y actuación."
+  },
+  {
+    "id": "DOC-004",
+    "titulo": "Instrucción de Tráfico: ITV estacionado",
+    "archivo": "INSTRUCCION-TRAFICO-ITV-ESTACIONADO.pdf",
+    "fuenteId": "TR-ITV-SRC-004",
+    "descripcion": "Instrucción operativa."
+  },
+  {
+    "id": "DOC-005",
+    "titulo": "Instrucción SANC 2026/13: vehículos de movilidad personal",
+    "archivo": "Instrucción_SANC_2026_13_Vehículos_de_Movilidad_Personal.pdf",
+    "fuenteId": "TR-SOA-SRC-006",
+    "descripcion": "Instrucción de consulta."
+  },
+  {
+    "id": "DOC-007",
+    "titulo": "Pérdida de vigencia y suspensión judicial",
+    "archivo": "PERDIDA DE VIGENCIA Y SUSPENSION JUDICIAL.pdf",
+    "descripcion": "Documento operativo de consulta."
+  },
+  {
+    "id": "DOC-008",
+    "titulo": "Detenciones y asistencia letrada",
+    "archivo": "SOBRRE DETENCIONES Y ASISTENCIA LETRADA.pdf",
+    "descripcion": "Documento operativo de consulta."
+  },
+  {
+    "id": "DOC-009",
+    "titulo": "Instrucción SANC 2026/27 — protección de usuarios vulnerables",
+    "archivo": "Instrucción 2026-27 RD 518-2026 protección usuarios vulnerables.pdf",
+    "fuenteId": "TR-VMP-SRC-SANC-2026-27",
+    "descripcion": "PDF original aportado. Incluye el anexo de altas y bajas ARCI."
+  },
+  {
+    "id": "DOC-010",
+    "titulo": "Instrucción SANC 2026/25 — calzado cerrado y guantes",
+    "archivo": "Instruccion 2026-25 sobre utilización de calzado cerrado y guantes.pdf",
+    "fuenteId": "TR-VMP-SRC-SANC-2026-25",
+    "descripcion": "PDF original aportado para consulta de Seguridad Vial."
+  },
+  {
+    "id": "DOC-011",
+    "titulo": "Instrucción MOV 2026/28",
+    "archivo": "Instrucción MOV 2026-28.pdf",
+    "fuenteId": "TR-VMP-SRC-MOV-2026-28",
+    "descripcion": "Criterio sobre semáforos en pasos para peatones y excepciones justificadas mediante informe técnico municipal."
+  }
+]

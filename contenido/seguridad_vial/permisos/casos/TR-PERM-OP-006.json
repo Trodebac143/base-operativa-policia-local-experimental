@@ -1,0 +1,53 @@
+{
+  "id": "TR-PERM-OP-006",
+  "modulo": "seguridad_vial",
+  "categoria": "seguridad_vial_permisos",
+  "subgrupo": "permisos_perdida_vigencia",
+  "titulo": "Por pérdida total de puntos (edictal)",
+  "situacion": "Consta resolución válida y ejecutiva de pérdida de vigencia, notificada edictalmente, sin prueba de conocimiento efectivo previo por otro medio.",
+  "palabras_clave": [
+    "puntos",
+    "edictal",
+    "acta",
+    "retirada permiso"
+  ],
+  "que_comprobar": [
+    "Resolución y forma de notificación.",
+    "Buscar prueba de conocimiento efectivo previo por cualquier medio: firma, manifestación, recurso u otras actuaciones; no basta comprobar que no hubo entrega personal.",
+    "Si la persona lleva el permiso de conducir consigo."
+  ],
+  "resultado": "Con los presupuestos descritos, la sola notificación edictal no acredita el conocimiento exigido por el art. 384 CP. Si se confirma la carencia de autorización válida y ejecutiva, tramitar la vía administrativa, informar y documentar; si aparece otra prueba de conocimiento, valorar separadamente la vía penal.",
+  "via": "Administrativa",
+  "norma": "Reglamento General de Conductores",
+  "articulo": "1.1",
+  "textoDenuncia": "CONDUCIR EL VEHÍCULO RESEÑADO CARECIENDO DE AUTORIZACIÓN ADMINISTRATIVA PARA CONDUCIR POR PÉRDIDA DE VIGENCIA POR AGOTAMIENTO DEL CRÉDITO TOTAL DE PUNTOS.",
+  "codificado": "CON 1.1 5A",
+  "calificacion": "muy grave",
+  "importe_fijo": 500,
+  "importe_reducido": 250,
+  "responsable": "Conductor",
+  "actuacion": [
+    "Detener la conducción y formular denuncia 5A.",
+    "Hacer constar: Consta declaración de pérdida de vigencia dictada por el Jefe Provincial de Tráfico de [provincia], que implica la prohibición de conducir. Se informa personalmente al interesado de dicha circunstancia en este acto.",
+    "Documentar la comunicación mediante el acta disponible en Biblioteca y entregar copia. Si consta orden de retirada de la Jefatura de Tráfico, retirar el permiso conforme al artículo 37.2 RD 818/2009 y dejar constancia; su mero porte no sustituye esa comprobación.",
+    "Remitir a la Jefatura Provincial de Tráfico de Valencia e identificar la Jefatura que dictó la resolución.",
+    "Permitir conductor sustituto habilitado si no concurre otra causa."
+  ],
+  "competencia_denuncia": "Policía Local de Torrent",
+  "competencia_resuelve": "Jefatura Provincial de Tráfico de Valencia",
+  "advertencias": [
+    "Una conducción posterior, ya acreditado el conocimiento efectivo, se valorará separadamente.",
+    "La prueba del conocimiento se contrasta con el apartado X y la conclusión 13 de la Circular FGE 10/2011. El texto íntegro de la Instrucción DGT 12/C-105 sigue pendiente de cotejo."
+  ],
+  "alerta_penal": false,
+  "fuentes": [
+    "TR-PERM-SRC-001",
+    "TR-PERM-SRC-004",
+    "TR-PERM-SRC-FGE-10-2011",
+    "TR-ITV-SRC-007"
+  ],
+  "fichas_juridicas": [
+    "TR-PERM-FJ-004"
+  ],
+  "estado": "validado"
+}

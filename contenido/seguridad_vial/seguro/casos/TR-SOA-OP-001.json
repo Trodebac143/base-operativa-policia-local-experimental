@@ -1,0 +1,102 @@
+{
+  "modulo": "seguridad_vial",
+  "categoria": "seguridad_vial_seguro",
+  "norma": "Real Decreto Legislativo 8/2004",
+  "articulo": "2.1",
+  "norma_infringida": "Real Decreto Legislativo 8/2004, texto refundido de la Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor",
+  "articulo_infringido": "2.1",
+  "tipificacion_norma": "Real Decreto Legislativo 8/2004",
+  "tipificacion_articulo": "3",
+  "tipificacion_etiqueta": "Régimen sancionador",
+  "competencia_denuncia": "Policía Local de Torrent — órgano actuante y formulador",
+  "competencia_instruye": "Jefatura Provincial de Tráfico de Valencia — receptor e instructora",
+  "competencia_resuelve": "Jefe Provincial de Tráfico de Valencia",
+  "alerta_penal": false,
+  "referencia_penal": null,
+  "estado": "validado",
+  "id": "TR-SOA-OP-001",
+  "titulo": "Vehículos convencionales — circulando sin seguro",
+  "palabras_clave": [
+    "seguro",
+    "SOA",
+    "ciclomotor",
+    "motocicleta",
+    "turismo",
+    "tercera categoría",
+    "5F",
+    "5G",
+    "5H",
+    "5I"
+  ],
+  "que_comprobar": [
+    "Que el vehículo está sujeto a seguro obligatorio.",
+    "Consulta oficial de seguro en vigor.",
+    "Clase del vehículo: ciclomotor, motocicleta, turismo o tercera categoría.",
+    "Uso o conducción efectiva como medio de transporte."
+  ],
+  "resultado": "Ciclomotor, Motocicleta, Turismo, 3ª Categoría que requiere SOA, circulando sin seguro en vigor.",
+  "textoDenuncia": "CIRCULAR EL VEHÍCULO RESEÑADO SIN QUE CONSTE QUE SU PROPIETARIO TENGA SUSCRITO Y MANTENGA EN VIGOR UN CONTRATO DE SEGURO QUE CUBRA LA RESPONSABILIDAD CIVIL DERIVADA DE SU CIRCULACIÓN.",
+  "responsable": "Propietario; en vehículo inscrito, se presume propietario a quien figure en el registro.",
+  "inmovilizacion": "SÍ",
+  "motivo_inmovilizacion": "Comprobada la carencia de seguro obligatorio, procede la inmovilización del vehículo.",
+  "actuacion_breve": [
+    "Formular la variante ARCI aplicable, prohibir la continuación, inmovilizar y trasladar el vehículo al depósito."
+  ],
+  "actuacion": [
+    "Comprobar la sujeción y la inexistencia de seguro vigente.",
+    "Identificar la clase de vehículo y seleccionar la variante ARCI exacta.",
+    "Formular denuncia y remitirla a la Jefatura Provincial de Tráfico de Valencia.",
+    "Prohibir la continuación, inmovilizar y trasladar el vehículo al depósito."
+  ],
+  "medidas": [
+    "TR-MED-SOA-OPERATIVE"
+  ],
+  "advertencias": [
+    "Comprobada la carencia de seguro obligatorio, se prohíbe la circulación, se inmoviliza y se traslada al depósito.",
+    "No se muestra calificación leve, grave o muy grave: el régimen específico no usa esa etiqueta universal."
+  ],
+  "datos_adicionales": {
+    "variantes_arci": [
+      {
+        "tipo_vehiculo": "Ciclomotor",
+        "sufijo_boletin": "(CICLOMOTORES.)",
+        "codificado": "SOA 2.1 5F",
+        "importe_fijo": 1000,
+        "importe_reducido": 500
+      },
+      {
+        "tipo_vehiculo": "Motocicleta",
+        "sufijo_boletin": "(MOTOCICLETAS.)",
+        "codificado": "SOA 2.1 5G",
+        "importe_fijo": 1250,
+        "importe_reducido": 625
+      },
+      {
+        "tipo_vehiculo": "Turismo",
+        "sufijo_boletin": "(TURISMOS.)",
+        "codificado": "SOA 2.1 5H",
+        "importe_fijo": 1500,
+        "importe_reducido": 750
+      },
+      {
+        "tipo_vehiculo": "Vehículo de tercera categoría",
+        "sufijo_boletin": "(VEHÍCULOS DE TERCERA CATEGORÍA.)",
+        "codificado": "SOA 2.1 5I",
+        "importe_fijo": 2800,
+        "importe_reducido": 1400
+      }
+    ]
+  },
+  "fuentes": [
+    "TR-SOA-SRC-001",
+    "TR-SOA-SRC-003",
+    "TR-ITV-SRC-001",
+    "TR-ITV-SRC-007"
+  ],
+  "fichas_juridicas": [
+    "TR-SOA-FJ-001",
+    "TR-SOA-FJ-002",
+    "TR-SOA-FJ-003",
+    "TR-SOA-FJ-005"
+  ]
+}

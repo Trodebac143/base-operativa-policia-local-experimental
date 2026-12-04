@@ -1,0 +1,140 @@
+[
+  {
+    "name": "respuesta a aclaración",
+    "history": [
+      {
+        "user": "Un turismo tiene la ITV caducada",
+        "assistant": "¿El vehículo estaba circulando o estacionado?"
+      },
+      {
+        "user": "Estaba estacionado en la vía pública"
+      }
+    ],
+    "expected": "TR-ITV-OP-002",
+    "retrieved": [
+      "TR-ITV-OP-002",
+      "TR-ITV-OP-006",
+      "TR-SOA-OP-002",
+      "TR-SOA-OP-004",
+      "TR-ITV-OP-001",
+      "TR-SOA-OP-006"
+    ],
+    "selection": {
+      "kind": "answer",
+      "questionId": "TR-ITV-OP-002",
+      "check": 2,
+      "entries": [
+        {
+          "id": "TR-ITV-OP-002",
+          "checks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "TR-ITV-OP-002",
+          "points": [
+            "Vehículo estacionado en vía pública sin haber superado la inspección técnica periódica en el plazo debido.",
+            "Fecha máxima en que debía haber pasado lainspección técnica periódica.",
+            "Alta y puesta en circulación del vehículo.",
+            "El mero vencimiento no permite presumir defectos técnicos actuales."
+          ]
+        }
+      ]
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 1368,
+      "candidatesTokenCount": 112,
+      "totalTokenCount": 1480,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1368
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "pass": true
+  },
+  {
+    "name": "rectificación",
+    "history": [
+      {
+        "user": "Un turismo circulaba con la ITV vencida",
+        "assistant": "Ficha ITV vencida — circulando."
+      },
+      {
+        "user": "Rectifico: no circulaba, estaba estacionado en la vía pública"
+      }
+    ],
+    "expected": "TR-ITV-OP-002",
+    "retrieved": [
+      "TR-ITV-OP-006",
+      "TR-ITV-OP-001",
+      "TR-ITV-OP-002",
+      "TR-SOA-OP-001",
+      "TR-SOA-OP-005",
+      "TR-SOA-OP-003"
+    ],
+    "selection": {
+      "kind": "answer",
+      "questionId": "TR-ITV-OP-002",
+      "check": 0,
+      "entries": [
+        {
+          "id": "TR-ITV-OP-002",
+          "checks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "TR-ITV-OP-002",
+          "points": [
+            "Vehículo estacionado en vía pública sin haber superado la inspección técnica periódica en el plazo debido.",
+            "Fecha máxima en que debía haber pasado lainspección técnica periódica.",
+            "Alta y puesta en circulación del vehículo.",
+            "El mero vencimiento no permite presumir defectos técnicos actuales."
+          ]
+        }
+      ]
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 1420,
+      "candidatesTokenCount": 112,
+      "totalTokenCount": 1532,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1420
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "pass": true
+  }
+]

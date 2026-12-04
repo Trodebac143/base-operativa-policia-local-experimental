@@ -1,0 +1,46 @@
+{
+  "id": "TR-PERM-OP-007",
+  "modulo": "seguridad_vial",
+  "categoria": "seguridad_vial_permisos",
+  "subgrupo": "permisos_perdida_vigencia",
+  "titulo": "En periodo de recurso",
+  "situacion": "Se refiere un recurso, plazo de recurso o suspensión respecto de la pérdida de vigencia; todavía debe comprobarse su efecto concreto.",
+  "palabras_clave": [
+    "recurso",
+    "ejecutividad",
+    "puntos"
+  ],
+  "que_comprobar": [
+    "Resolución íntegra, fecha de notificación y prueba del conocimiento efectivo.",
+    "Si está abierto el plazo de alzada, hay alzada pendiente o se agotó la vía administrativa.",
+    "Distinguir recurso contencioso de suspensión efectivamente acordada; comprobar vigencia y ejecutividad actuales con Tráfico."
+  ],
+  "resultado": "COMPROBACIÓN PENDIENTE. La existencia de un recurso no determina por sí sola una denuncia administrativa ni excluye el art. 384 CP. La Circular FGE 10/2011 distingue el agotamiento de la vía administrativa del recurso contencioso, que por sí solo no impide la acción penal. Verificar una eventual suspensión y los restantes presupuestos antes de resolver. Solo valorar denuncia administrativa si se acredita una carencia de autorización sancionable.",
+  "via": "Pendiente de comprobar",
+  "norma": "Código Penal y Reglamento General de Conductores",
+  "articulo": "384 CP; 1.1 y 37 RGConductores, según presupuesto comprobado",
+  "responsable": "Conductor",
+  "actuacion": [
+    "Obtener y documentar resolución, notificaciones, recurso y eventual suspensión; confirmar el efecto vigente con la Jefatura de Tráfico.",
+    "Conservar los hechos e indicios y coordinar su valoración por el cauce competente, sin asignar automáticamente sanción o vía penal.",
+    "Detener la conducción cuando la autorización no sea válida y permitir conductor sustituto habilitado."
+  ],
+  "competencia_denuncia": "Policía Local de Torrent",
+  "competencia_resuelve": "Jefatura Provincial de Tráfico de Valencia",
+  "advertencias": [
+    "Verificar el efecto real del recurso; su mera presentación no equivale a suspensión.",
+    "La orientación sobre el art. 384 procede del apartado X y conclusión 13 de la Circular FGE 10/2011, no de un cotejo íntegro de la Instrucción DGT 12/C-105, todavía pendiente."
+  ],
+  "alerta_penal": false,
+  "fuentes": [
+    "TR-PERM-SRC-001",
+    "TR-PERM-SRC-004",
+    "TR-PERM-SRC-FGE-10-2011",
+    "AN-SRC-007",
+    "TR-ITV-SRC-007"
+  ],
+  "fichas_juridicas": [
+    "TR-PERM-FJ-004"
+  ],
+  "estado": "validado"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TR-MED-SOA-OPERATIVE",
+    "titulo": "Medidas por carencia de seguro",
+    "fundamento": "Art. 3.1.a y b del RDL 8/2004; art. 104.1.e y 105.1.d LSV; arts. 72.2.e y 73.1.d de la Ordenanza Municipal de Movilidad y Circulación de Torrent",
+    "activacion": "Carencia de seguro obligatorio comprobada.",
+    "automatica": true,
+    "actuaciones": [
+      "CIRCULACIÓN — PROHIBIDA: el vehículo que carece del seguro obligatorio no puede continuar circulando (art. 3.1.a RDL 8/2004).",
+      "INMOVILIZACIÓN — SÍ: comprobada la carencia de seguro obligatorio, procede la inmovilización (art. 104.1.e LSV y art. 72.2.e de la Ordenanza de Torrent).",
+      "TRASLADO A DEPÓSITO — SÍ: persistiendo la causa de inmovilización, procede la retirada y traslado al depósito (art. 105.1.d LSV y art. 73.1.d de la Ordenanza de Torrent).",
+      "SI NO EXISTE LUGAR ADECUADO: art. 105.1.c LSV y art. 73.1.c de la Ordenanza de Torrent.",
+      "RÉGIMEN ESPECÍFICO DEL SEGURO: el art. 3.1.b RDL 8/2004 contempla el depósito o precinto público o domiciliario mientras no sea concertado el seguro."
+    ],
+    "levantamiento": "Al acreditarse la existencia de un seguro obligatorio en vigor y cesar la causa de la medida."
+  },
+  {
+    "id": "TR-MED-SOA-CHECK",
+    "titulo": "Comprobación de seguro y clasificación",
+    "activacion": "Cualquier intervención por seguro obligatorio",
+    "automatica": false,
+    "actuaciones": [
+      "Consultar seguro, titularidad/propiedad y datos técnicos.",
+      "Si la clasificación no queda acreditada, no automatizar la denuncia."
+    ],
+    "levantamiento": "No es una medida restrictiva."
+  },
+  {
+    "id": "TR-MED-SOA-STOP",
+    "titulo": "Prohibición de continuación ordinaria",
+    "fundamento": "Art. 3.1.a RDL 8/2004",
+    "activacion": "Carencia de seguro obligatorio comprobada.",
+    "automatica": true,
+    "actuaciones": [
+      "El vehículo que carece del seguro obligatorio no puede continuar circulando."
+    ],
+    "levantamiento": "Tras acreditar seguro en vigor o por el medio legalmente procedente."
+  },
+  {
+    "id": "TR-MED-SOA-IMMOB",
+    "titulo": "Inmovilización por falta de seguro",
+    "fundamento": "Art. 104.1.e LSV y art. 72.2.e de la Ordenanza de Torrent",
+    "activacion": "Carencia de seguro obligatorio comprobada.",
+    "automatica": true,
+    "actuaciones": [
+      "La inmovilización se llevará a efecto en el lugar señalado por los agentes, conforme al art. 104.5 LSV y art. 72.4 de la Ordenanza de Torrent."
+    ],
+    "levantamiento": "Acreditación de seguro en vigor y desaparición del presupuesto de la medida."
+  },
+  {
+    "id": "TR-MED-SOA-PARKED",
+    "titulo": "Carencia comprobada de seguro",
+    "activacion": "Carencia de seguro obligatorio comprobada.",
+    "automatica": true,
+    "actuaciones": [
+      "Aplicar la medida común de circulación prohibida, inmovilización y traslado a depósito."
+    ],
+    "levantamiento": "Al acreditarse seguro obligatorio en vigor y cesar la causa."
+  },
+  {
+    "id": "TR-MED-SOA-REMOVE",
+    "titulo": "Retirada y traslado",
+    "fundamento": "Art. 105.1.d LSV y art. 73.1.d de la Ordenanza de Torrent",
+    "activacion": "Persistencia de la carencia de seguro tras la inmovilización.",
+    "automatica": true,
+    "actuaciones": [
+      "Retirar y trasladar al depósito al persistir la causa que motivó la inmovilización."
+    ],
+    "levantamiento": "Al acreditarse seguro obligatorio en vigor y cesar la causa."
+  },
+  {
+    "id": "TR-MED-SOA-DEPOSIT",
+    "titulo": "Depósito o precinto por carencia de seguro",
+    "fundamento": "Art. 3.1.b RDL 8/2004",
+    "activacion": "Carencia de seguro obligatorio comprobada.",
+    "automatica": true,
+    "actuaciones": [
+      "El depósito o precinto público o domiciliario se mantiene mientras no sea concertado el seguro."
+    ],
+    "levantamiento": "Acreditar seguro y, para depósito o precinto, abonar o garantizar los gastos a cargo del propietario."
+  },
+  {
+    "id": "TR-MED-SOA-RELEASE",
+    "titulo": "Levantamiento y gastos",
+    "activacion": "Cuando haya medida restrictiva",
+    "automatica": false,
+    "actuaciones": [
+      "Documentar la acreditación posterior del seguro."
+    ],
+    "levantamiento": "Los gastos exigibles corresponden al propietario en los supuestos legalmente previstos."
+  }
+]

@@ -1,0 +1,32 @@
+.vns-category .sectionhead { margin-bottom: 1.2rem; }
+.vns-group { margin: 1.5rem 0; }
+.vns-group h3, .vns-sheet h3 { color: var(--accent, #1e6373); font-size: .76rem; letter-spacing: .08em; margin: 0 0 .65rem; text-transform: uppercase; }
+.vns-group h3 { align-items: center; display: flex; gap: .5rem; }
+.vns-group-title-icon, .vns-card-icon { align-items: center; background: #e8f1f5; border: 1px solid #d4e2e8; border-radius: .6rem; color: #1e6373; display: inline-flex; flex: 0 0 auto; justify-content: center; }
+.vns-group-title-icon { height: 1.8rem; width: 1.8rem; }
+.vns-group-title-icon svg { height: 1.1rem; width: 1.1rem; }
+.vns-group-2 .vns-group-title-icon, .vns-group-2 .vns-card-icon { background: #edf3f2; border-color: #d7e5e1; color: #176256; }
+.vns-group-3 .vns-group-title-icon, .vns-group-3 .vns-card-icon { background: #f1f2f7; border-color: #dde0ea; color: #4b5f83; }
+.vns-group > div { display: grid; gap: .65rem; }
+.vns-group button { align-items: center; background: #fff; border: 1px solid #cedde3; border-radius: .85rem; display: flex; gap: .8rem; justify-content: space-between; min-height: 4.35rem; padding: .75rem .9rem; text-align: left; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.vns-group button:hover { border-color: #6d96a3; box-shadow: 0 .25rem .7rem rgb(19 55 76 / 9%); transform: translateY(-1px); }
+.vns-group button:focus-visible { border-color: #1e6373; box-shadow: 0 0 0 3px rgb(30 99 115 / 18%); outline: 0; }
+.vns-card-content { align-items: center; display: flex; gap: .75rem; min-width: 0; }
+.vns-card-icon { height: 2.35rem; width: 2.35rem; }
+.vns-card-icon svg { height: 1.3rem; width: 1.3rem; }
+.vns-group button strong { font-size: .96rem; line-height: 1.28; }
+.vns-group button b { color: #1e6373; flex: 0 0 auto; font-size: 1.35rem; }
+.vns-sheet { display: grid; gap: .8rem; }
+.vns-sheet > section { background: #fff; border: 1px solid #d8e3e5; border-radius: .8rem; padding: 1rem; }
+.vns-sheet ul { margin: 0; padding-left: 1.1rem; }
+.vns-sheet li + li { margin-top: .35rem; }
+.vns-sheet p { margin: .25rem 0; }
+.vns-facts fieldset { border: 0; margin: .7rem 0 0; padding: 0; }
+.vns-facts legend { font-weight: 650; margin-bottom: .45rem; }
+.vns-facts fieldset > div { display: grid; gap: .45rem; }
+.vns-facts button { background: #f7fafb; border: 1px solid #c8d8db; border-radius: .55rem; padding: .65rem; text-align: left; }
+.vns-facts button.selected { background: #dff2ee; border-color: #14755f; color: #075846; }
+.vns-warning { border-left: 4px solid #d68117 !important; }
+.vns-sources { margin: 0; }
+@media (min-width: 720px) { .vns-group > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vns-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vns-sheet > .sheettitle, .vns-sheet > section:first-of-type, .vns-sheet > .vns-facts, .vns-sheet > .vns-sources { grid-column: 1 / -1; } }
+@media (max-width: 430px) { .vns-group button { min-height: 4.1rem; padding: .7rem .75rem; } .vns-card-content { gap: .6rem; } .vns-card-icon { height: 2.15rem; width: 2.15rem; } .vns-group button strong { font-size: .91rem; } }

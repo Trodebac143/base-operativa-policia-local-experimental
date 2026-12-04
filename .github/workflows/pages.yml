@@ -20,11 +20,9 @@ jobs:
       contents: read
       pages: read
     steps:
-      - name: Obtener la rama experimental
+      - name: Obtener el repositorio experimental
         uses: actions/checkout@v4
         with:
-          repository: Trodebac143/base-operativa-policia-local
-          ref: experimental/ia-gemini
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -33,6 +31,7 @@ jobs:
       - run: npm ci
       - run: npm run validar:contenido
       - run: npm test
+      - run: npm run lint
       - name: Configurar GitHub Pages
         id: pages
         uses: actions/configure-pages@v5

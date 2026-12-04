@@ -1,0 +1,34 @@
+{
+  "id": "CONV-OP-003", "modulo": "policia_administrativa", "categoria": "policia_administrativa_convivencia", "titulo": "Obras fuera del horario permitido",
+  "palabras_clave": ["obras", "horario", "ruido", "autorización", "fiesta local"], "que_comprobar": ["Casco urbano y fecha", "Hora observada y periodo del año", "Perturbación acreditada en fiesta local oficial o día festivo tradicional", "Autorización especial y su alcance"],
+  "resultado": "Realización de obras fuera del horario permitido.", "norma": "Ordenanza de Convivencia de Torrent", "articulo": "10", "importe_fijo": 150,
+  "actuacion": ["Formular denuncia municipal."], "competencia_denuncia": "Policía Local de Torrent.", "competencia_resuelve": "Ayuntamiento de Torrent.", "advertencias": [], "alerta_penal": false, "fuentes": ["OCC-TORRENT"], "estado": "validado",
+  "datos_adicionales": { "convivencia": { "grupo": "Convivencia, molestias y actividades", "orden": 30, "icono": "tools", "tema": "convivencia", "condiciones": [
+    {"id":"casco","etiqueta":"¿La obra se realiza en el casco urbano?","opciones":[{"valor":"si","etiqueta":"Sí"},{"valor":"no","etiqueta":"No"},{"valor":"indeterminado","etiqueta":"No puede determinarse"}]},
+    {"id":"festivo","etiqueta":"¿Coincide con fiesta local oficial o día festivo tradicional?","ayuda":"Los sábados se aplica el horario general. La Ordenanza no establece un régimen específico para ese día.","mostrarSi":[{"casco":"si"}],"opciones":[{"valor":"si","etiqueta":"Sí"},{"valor":"no","etiqueta":"No"},{"valor":"indeterminado","etiqueta":"No puede determinarse"}]},
+    {"id":"perturbacion","etiqueta":"¿La obra puede perturbar el descanso ciudadano?","mostrarSi":[{"casco":"si","festivo":"si"}],"opciones":[{"valor":"si","etiqueta":"Sí, consta perturbación observable"},{"valor":"no","etiqueta":"No se aprecia perturbación"},{"valor":"indeterminado","etiqueta":"No puede determinarse"}]},
+    {"id":"autorizacion_festivo","etiqueta":"¿Consta autorización excepcional específica para ese supuesto?","mostrarSi":[{"casco":"si","festivo":"si","perturbacion":"si"}],"opciones":[{"valor":"si","etiqueta":"Sí"},{"valor":"no","etiqueta":"No"},{"valor":"indeterminado","etiqueta":"No puede comprobarse"}]},
+    {"id":"periodo","etiqueta":"Periodo del año","mostrarSi":[{"casco":"no"},{"casco":"si","festivo":"no"},{"casco":"si","festivo":"si","perturbacion":"no"}],"opciones":[{"valor":"invierno","etiqueta":"1 octubre – 31 marzo"},{"valor":"verano","etiqueta":"1 abril – 30 septiembre"}]},
+    {"id":"hora_invierno","etiqueta":"Hora observada","mostrarSi":[{"periodo":"invierno"}],"opciones":[{"valor":"antes","etiqueta":"Antes de 08:00"},{"valor":"dentro","etiqueta":"Entre 08:00 y 18:00"},{"valor":"despues","etiqueta":"Después de 18:00"}]},
+    {"id":"hora_verano","etiqueta":"Hora observada","mostrarSi":[{"periodo":"verano"}],"opciones":[{"valor":"antes","etiqueta":"Antes de 08:00"},{"valor":"dentro","etiqueta":"Entre 08:00 y 20:00"},{"valor":"despues","etiqueta":"Después de 20:00"}]},
+    {"id":"autorizacion_horario","etiqueta":"¿Consta autorización especial para trabajar fuera del horario?","mostrarSi":[{"hora_invierno":"antes"},{"hora_invierno":"despues"},{"hora_verano":"antes"},{"hora_verano":"despues"}],"opciones":[{"valor":"si","etiqueta":"Sí"},{"valor":"no","etiqueta":"No"},{"valor":"indeterminado","etiqueta":"No puede comprobarse"}]}
+  ], "salidas": [
+    {"cuando":{"casco":"indeterminado"},"sinInfraccion":true,"resultado":"Datos insuficientes para aplicar el régimen del art. 10."},
+    {"cuando":{"casco":"si","festivo":"indeterminado"},"sinInfraccion":true,"resultado":"Datos insuficientes para determinar si concurre el supuesto del art. 10.2."},
+    {"cuando":{"casco":"si","festivo":"si","perturbacion":"indeterminado"},"sinInfraccion":true,"resultado":"Debe acreditarse la perturbación del descanso para aplicar el supuesto del art. 10.2."},
+    {"cuando":{"casco":"si","festivo":"si","perturbacion":"si","autorizacion_festivo":"si"},"sinInfraccion":true,"resultado":"Consta autorización excepcional específica. Comprobar su alcance: no se presume que deje sin efecto el art. 10.2."},
+    {"cuando":{"casco":"si","festivo":"si","perturbacion":"si","autorizacion_festivo":"no"},"articulo":"10.2","resultado":"Obras en casco urbano durante fiesta local oficial o día festivo tradicional con perturbación acreditada.","sancion":{"tipo":"fija","texto":"150 €"}},
+    {"cuando":{"casco":"si","festivo":"si","perturbacion":"si","autorizacion_festivo":"indeterminado"},"sinInfraccion":true,"resultado":"No puede determinarse el alcance de una eventual autorización excepcional en el supuesto del art. 10.2."},
+    {"cuando":{"hora_invierno":"dentro"},"sinInfraccion":true,"resultado":"No se aprecia infracción por horario: la obra está entre 08:00 y 18:00."},
+    {"cuando":{"hora_verano":"dentro"},"sinInfraccion":true,"resultado":"No se aprecia infracción por horario: la obra está entre 08:00 y 20:00."},
+    {"cuando":{"hora_invierno":"antes","autorizacion_horario":"no"},"sancion":{"tipo":"fija","texto":"150 €"}},
+    {"cuando":{"hora_invierno":"despues","autorizacion_horario":"no"},"sancion":{"tipo":"fija","texto":"150 €"}},
+    {"cuando":{"hora_verano":"antes","autorizacion_horario":"no"},"sancion":{"tipo":"fija","texto":"150 €"}},
+    {"cuando":{"hora_verano":"despues","autorizacion_horario":"no"},"sancion":{"tipo":"fija","texto":"150 €"}},
+    {"cuando":{"hora_invierno":"antes","autorizacion_horario":"si"},"sinInfraccion":true,"resultado":"Consta autorización especial para trabajar fuera de horario. Comprobar su alcance y medidas para minimizar molestias."},
+    {"cuando":{"hora_invierno":"despues","autorizacion_horario":"si"},"sinInfraccion":true,"resultado":"Consta autorización especial para trabajar fuera de horario. Comprobar su alcance y medidas para minimizar molestias."},
+    {"cuando":{"hora_verano":"antes","autorizacion_horario":"si"},"sinInfraccion":true,"resultado":"Consta autorización especial para trabajar fuera de horario. Comprobar su alcance y medidas para minimizar molestias."},
+    {"cuando":{"hora_verano":"despues","autorizacion_horario":"si"},"sinInfraccion":true,"resultado":"Consta autorización especial para trabajar fuera de horario. Comprobar su alcance y medidas para minimizar molestias."},
+    {"cuando":{"autorizacion_horario":"indeterminado"},"sinInfraccion":true,"resultado":"No puede asignarse una infracción automática mientras no se compruebe la autorización especial."}
+  ] } }
+}

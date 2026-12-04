@@ -1,0 +1,21 @@
+{
+  "id": "CONV-OP-004", "modulo": "policia_administrativa", "categoria": "policia_administrativa_convivencia", "titulo": "Bultos u objetos que impiden la libre circulación",
+  "palabras_clave": ["obstáculo", "bulto", "acera", "calzada", "ocupación"], "que_comprobar": ["Impedimento real al paso", "Objeto y actividad a la que está vinculado", "Licencia de ocupación cuando se trate de comercio o actividad"],
+  "resultado": "Obstaculización de la vía o del espacio de uso público.", "norma": "Ordenanza de Convivencia de Torrent", "articulo": "8.f", "importe_fijo": 60.10,
+  "actuacion": ["Formular denuncia municipal."], "competencia_denuncia": "Policía Local de Torrent.", "competencia_resuelve": "Ayuntamiento de Torrent.", "advertencias": [], "alerta_penal": false, "fuentes": ["OCC-TORRENT"], "estado": "validado",
+  "datos_adicionales": { "convivencia": { "grupo": "Uso y seguridad del espacio público", "orden": 10, "icono": "furniture", "tema": "espacio-publico", "condiciones": [
+    {"id":"impide","etiqueta":"¿El bulto u objeto impide realmente la libre circulación?","opciones":[{"valor":"si","etiqueta":"Sí, bloquea o impide el paso normal","icono":"barrier"},{"valor":"no","etiqueta":"No, la circulación permanece libre"},{"valor":"indeterminado","etiqueta":"No puede determinarse"}]},
+    {"id":"vinculo","etiqueta":"¿A qué está vinculado el objeto u ocupación?","mostrarSi":[{"impide":"si"}],"opciones":[{"valor":"particular","etiqueta":"Objeto o bulto particular, sin actividad asociada","icono":"barrier"},{"valor":"terraza","etiqueta":"Terraza","icono":"cafe"},{"valor":"obra","etiqueta":"Obra / materiales de obra","icono":"tools"},{"valor":"actividad","etiqueta":"Comercio o actividad","icono":"shop"},{"valor":"indeterminado","etiqueta":"No puede determinarse"}]},
+    {"id":"licencia","etiqueta":"¿Consta licencia o autorización municipal para esta ocupación de la vía pública?","mostrarSi":[{"vinculo":"actividad"}],"opciones":[{"valor":"si","etiqueta":"Sí"},{"valor":"no","etiqueta":"No"},{"valor":"indeterminado","etiqueta":"No puede comprobarse"}]}
+  ], "salidas": [
+    {"cuando":{"impide":"no"},"sinInfraccion":true,"resultado":"No se acredita el supuesto del art. 8.f porque el objeto no impide la libre circulación."},
+    {"cuando":{"impide":"indeterminado"},"sinInfraccion":true,"resultado":"Datos insuficientes para aplicar el art. 8.f sin acreditar un impedimento real de la libre circulación."},
+    {"cuando":{"impide":"si","vinculo":"particular"},"articulo":"8.f","resultado":"Bulto u objeto particular que impide la libre circulación.","sancion":{"tipo":"fija","texto":"60,10 €"}},
+    {"cuando":{"impide":"si","vinculo":"terraza"},"regulacionEspecifica":{"nombre":"Regulación aplicable: Ordenanza de terrazas de Torrent.","explicacion":"Al tratarse de una terraza, la afección al paso peatonal debe comprobarse conforme a su regulación específica.","destino":{"tipo":"caso","caseId":"TER-OP-005"},"etiquetaBoton":"Abrir «Anchura libre de paso»"}},
+    {"cuando":{"impide":"si","vinculo":"obra"},"regulacionEspecifica":{"nombre":"Continuar en Urbanismo → Obras que afectan a la vía pública.","explicacion":"La ocupación está vinculada a una obra. Deben comprobarse el tipo de elemento, autorización, seguridad, paso peatonal y afección al tráfico conforme a la regulación aplicable a la obra.","destino":{"tipo":"urbanismo","routeId":"via_publica"},"etiquetaBoton":"Abrir «Obras que afectan a la vía pública»"}},
+    {"cuando":{"impide":"si","vinculo":"actividad","licencia":"no"},"articulo":"23","resultado":"Ocupar la vía pública con una actividad sin licencia de ocupación.","sancion":{"tipo":"fija","texto":"180,00 €"}},
+    {"cuando":{"impide":"si","vinculo":"actividad","licencia":"si"},"sinInfraccion":true,"resultado":"La licencia consta. No se aplica automáticamente el art. 23 sin acreditar que la ocupación incumple sus condiciones."},
+    {"cuando":{"impide":"si","vinculo":"actividad","licencia":"indeterminado"},"sinInfraccion":true,"resultado":"No puede asignarse automáticamente el art. 23 mientras no se compruebe la licencia de ocupación."},
+    {"cuando":{"impide":"si","vinculo":"indeterminado"},"sinInfraccion":true,"resultado":"Debe determinarse si el objeto es particular o está vinculado a una actividad antes de asignar una vía administrativa."}
+  ] } }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "TER-OP-009",
+  "modulo": "policia_administrativa",
+  "categoria": "policia_administrativa_terrazas",
+  "titulo": "🪑 Retirada al finalizar",
+  "palabras_clave": [
+    "mobiliario",
+    "toldo",
+    "retirada",
+    "horario",
+    "recogido"
+  ],
+  "que_comprobar": [
+    "Finalización del horario aplicable",
+    "Retirada del mobiliario al interior",
+    "Toldos recogidos y completamente enrollados"
+  ],
+  "resultado": "Permite reflejar toldo y mobiliario simultáneamente sin generar doble sanción automática.",
+  "norma": "Ordenanza de terrazas de Torrent",
+  "articulo": "14.6, 27.2.j, 27.2.k y 28",
+  "responsable": "Persona física o jurídica titular de la instalación (art. 26).",
+  "actuacion": [
+    "Confirmar que el horario aplicable ha finalizado.",
+    "Describir los elementos que permanecen en el exterior.",
+    "Reflejar todas las conductas concurrentes en los hechos."
+  ],
+  "competencia_denuncia": "Policía Local de Torrent.",
+  "competencia_resuelve": "Junta de Gobierno Local, con posibilidad de delegación en el concejal que tenga atribuidas las competencias indicadas en la ordenanza (art. 30).",
+  "advertencias": [],
+  "alerta_penal": false,
+  "fuentes": [
+    "TER-TORRENT"
+  ],
+  "estado": "validado",
+  "datos_adicionales": {
+    "terrazas": {
+      "icon": "🪑",
+      "group": "Funcionamiento y convivencia",
+      "order": 90,
+      "summary": "Comprueba qué elementos permanecen fuera una vez finalizado el horario.",
+      "information": [
+        "Al finalizar el horario, el espacio debe quedar libre, todo el mobiliario dentro del local y los toldos recogidos y completamente enrollados (art. 14.6).",
+        "Toldo no retirado o recogido: art. 27.2.j; mobiliario no retirado: art. 27.2.k."
+      ],
+      "fields": [
+        {
+          "id": "horario_finalizado",
+          "label": "¿Ha finalizado el horario aplicable?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "si",
+              "label": "Sí"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "conductas",
+          "label": "¿Qué permanece sin retirar?",
+          "type": "multi",
+          "visible_when": [
+            {
+              "field": "horario_finalizado",
+              "equals": "si"
+            }
+          ],
+          "options": [
+            {
+              "value": "toldo",
+              "label": "Toldo no retirado o recogido"
+            },
+            {
+              "value": "mobiliario",
+              "label": "Mobiliario de terraza no retirado al interior"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "toldo",
+          "title": "Toldo no retirado o recogido",
+          "when": [
+            {
+              "field": "conductas",
+              "includes": "toldo"
+            }
+          ],
+          "status": "infraccion",
+          "classification": "GRAVE",
+          "article": "27.2.j",
+          "amount": 300,
+          "detail": "El toldo no está recogido y completamente enrollado cuando corresponde."
+        },
+        {
+          "id": "mobiliario",
+          "title": "Mobiliario no retirado",
+          "when": [
+            {
+              "field": "conductas",
+              "includes": "mobiliario"
+            }
+          ],
+          "status": "infraccion",
+          "classification": "GRAVE",
+          "article": "27.2.k",
+          "amount": 300,
+          "detail": "El mobiliario permanece en el exterior al finalizar el horario."
+        },
+        {
+          "id": "en_horario",
+          "title": "El horario no ha finalizado",
+          "when": [
+            {
+              "field": "horario_finalizado",
+              "equals": "no"
+            }
+          ],
+          "status": "sin_infraccion",
+          "detail": "No se aplica este supuesto de retirada al finalizar el horario."
+        }
+      ],
+      "final_note": "Consigna conjuntamente el toldo y el mobiliario cuando concurran; esa concurrencia no implica por sí sola una doble sanción."
+    }
+  }
+}

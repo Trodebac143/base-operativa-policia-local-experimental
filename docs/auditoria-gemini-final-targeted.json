@@ -1,0 +1,364 @@
+[
+  {
+    "text": "Tengo un perro que no está vacunado ni registrado en RIVIA",
+    "retrieved": [
+      "AN-OP-001",
+      "animales_identificacion",
+      "AN-OP-002",
+      "AN-OP-010",
+      "animales_sanidad",
+      "AN-OP-011"
+    ],
+    "selection": {
+      "kind": "answer",
+      "questionId": "AN-OP-001",
+      "check": 1,
+      "entries": [
+        {
+          "id": "AN-OP-001",
+          "checks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        },
+        {
+          "id": "AN-OP-010",
+          "checks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "AN-OP-001",
+          "points": [
+            "Existe posible infracción si se confirma el incumplimiento de la obligación de identificación. La identificación física (chip) y la inscripción registral forman parte del sistema de identificación.",
+            "Comprobar la existencia de microchip mediante lector.",
+            "Comprobar que la identificación está correctamente inscrita en el registro correspondiente.",
+            "No confundir falta de identificación obligatoria con mero incumplimiento censal municipal."
+          ]
+        },
+        {
+          "id": "AN-OP-010",
+          "points": [
+            "Incumplimiento de un tratamiento preventivo declarado obligatorio, cuando la vacunación antirrábica resulte exigible.",
+            "Identificar al animal y responsable.",
+            "Comprobar microchip.",
+            "Antes de denunciar, confirma en la documentación sanitaria que la vacunación antirrábica era obligatoria para ese animal y que no estaba vigente o no se había realizado. Si no puedes acreditar ambos extremos, no cierres la actuación con esta ficha."
+          ]
+        }
+      ]
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 967,
+      "candidatesTokenCount": 147,
+      "totalTokenCount": 1114,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 967
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "text": "Tengo un vehículo circulando sin seguro y con la ITV caducada",
+    "retrieved": [
+      "TR-ITV-OP-001",
+      "TR-SOA-OP-001",
+      "seguridad_vial_itv",
+      "TR-ITV-OP-002",
+      "TR-SOA-OP-002",
+      "TR-SOA-OP-003"
+    ],
+    "selection": {
+      "kind": "answer",
+      "questionId": "TR-ITV-OP-001",
+      "check": 2,
+      "entries": [
+        {
+          "id": "TR-ITV-OP-001",
+          "checks": [
+            0,
+            1,
+            2
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        },
+        {
+          "id": "TR-SOA-OP-001",
+          "checks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "result": true,
+          "warnings": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "TR-ITV-OP-001",
+          "points": [
+            "Vehículo circulando sin haber superado la inspección técnica periódica en el plazo debido.",
+            "Fecha máxima en que debía haber pasado lainspección técnica periódica.",
+            "Estado ITV en el Registro de Vehículos y documentación disponible.",
+            "La ITV vencida no acredita por sí sola una deficiencia técnica ni justifica la inmovilización."
+          ]
+        },
+        {
+          "id": "TR-SOA-OP-001",
+          "points": [
+            "Que el vehículo está sujeto a seguro obligatorio.",
+            "Consulta oficial de seguro en vigor.",
+            "Comprobada la carencia de seguro obligatorio, se prohíbe la circulación, se inmoviliza y se traslada al depósito.",
+            "No se muestra calificación leve, grave o muy grave: el régimen específico no usa esa etiqueta universal."
+          ]
+        }
+      ]
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 1250,
+      "candidatesTokenCount": 177,
+      "totalTokenCount": 1427,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1250
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "text": "Hay un establecimiento con mesas en la vía pública",
+    "retrieved": [
+      "policia_administrativa_terrazas",
+      "TER-OP-001",
+      "TER-OP-002"
+    ],
+    "selection": {
+      "kind": "clarify",
+      "questionId": "TER-OP-001",
+      "check": 0,
+      "entries": [
+        {
+          "id": "TER-OP-001",
+          "checks": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "TER-OP-002",
+          "checks": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "TER-OP-001",
+          "points": [
+            "Existencia de autorización municipal",
+            "Periodo autorizado y fecha de la comprobación"
+          ]
+        },
+        {
+          "id": "TER-OP-002",
+          "points": [
+            "Horario que rige la autorización",
+            "Hora de cese exigible y hora comprobada"
+          ]
+        }
+      ],
+      "question": "Para precisar el supuesto, ¿qué has comprobado en este punto? Existencia de autorización municipal"
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 518,
+      "candidatesTokenCount": 109,
+      "totalTokenCount": 627,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 518
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "text": "Un local genera ruidos de madrugada que molestan a los vecinos",
+    "retrieved": [
+      "CONV-OP-001",
+      "CONV-OP-003",
+      "CONV-OP-002",
+      "TER-OP-010",
+      "AN-OP-016"
+    ],
+    "selection": {
+      "kind": "clarify",
+      "questionId": "CONV-OP-001",
+      "check": 0,
+      "entries": [
+        {
+          "id": "CONV-OP-001",
+          "checks": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "TER-OP-010",
+          "checks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "CONV-OP-001",
+          "points": [
+            "Conducta concreta observada",
+            "Lugar"
+          ]
+        },
+        {
+          "id": "TER-OP-010",
+          "points": [
+            "Naturaleza y afectados",
+            "Comprobación por agentes"
+          ]
+        }
+      ],
+      "question": "Para precisar el supuesto, ¿qué has comprobado en este punto? Conducta concreta observada"
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 964,
+      "candidatesTokenCount": 117,
+      "totalTokenCount": 1081,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 964
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "text": "Un perro está sin microchip y además suelto por la calle",
+    "retrieved": [
+      "AN-OP-014",
+      "AN-OP-001",
+      "animales_convivencia",
+      "AN-OP-002",
+      "animales_identificacion",
+      "AN-OP-015"
+    ],
+    "selection": {
+      "kind": "answer",
+      "questionId": "AN-OP-014",
+      "check": 1,
+      "entries": [
+        {
+          "id": "AN-OP-014",
+          "checks": [
+            1
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        },
+        {
+          "id": "AN-OP-001",
+          "checks": [
+            0
+          ],
+          "result": true,
+          "warnings": [
+            0
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "kind": "guided",
+      "matches": [
+        {
+          "id": "AN-OP-014",
+          "points": [
+            "Posible infracción municipal por llevar un perro ordinario suelto en vía pública fuera de los supuestos autorizados.",
+            "Comprobar que el perro está completamente suelto fuera de zona/condición autorizada.",
+            "Si el perro es PPP, no uses esta ficha: selecciona la rama PPP."
+          ]
+        },
+        {
+          "id": "AN-OP-001",
+          "points": [
+            "Existe posible infracción si se confirma el incumplimiento de la obligación de identificación. La identificación física (chip) y la inscripción registral forman parte del sistema de identificación.",
+            "Comprobar la existencia de microchip mediante lector.",
+            "No confundir falta de identificación obligatoria con mero incumplimiento censal municipal."
+          ]
+        }
+      ]
+    },
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 1088,
+      "candidatesTokenCount": 145,
+      "totalTokenCount": 1233,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1088
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  }
+]

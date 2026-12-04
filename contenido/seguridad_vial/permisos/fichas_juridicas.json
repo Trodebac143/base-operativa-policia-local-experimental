@@ -1,0 +1,10 @@
+[
+  {"id":"TR-PERM-FJ-001","titulo":"Vigencia y prórroga","regla":"El permiso caducado no autoriza a conducir hasta su prórroga."},
+  {"id":"TR-PERM-FJ-002","titulo":"Clase de autorización","regla":"La autorización debe habilitar para la categoría concreta del vehículo."},
+  {"id":"TR-PERM-FJ-003","titulo":"Artículo 384 del Código Penal","regla":"Comprende pérdida total de puntos conocida y ejecutiva, privación judicial vigente y conducción sin haber obtenido nunca permiso o licencia."},
+  {"id":"TR-PERM-FJ-004","titulo":"Conocimiento efectivo y recursos en pérdida de vigencia","regla":"La sola notificación edictal no prueba el conocimiento efectivo; este puede acreditarse por otros medios. El apartado X y conclusión 13 de la Circular FGE 10/2011 distinguen agotamiento de la vía administrativa y recurso contencioso. Comprobar resolución, notificación y eventual suspensión; no deducir automáticamente una sanción de que exista un recurso."},
+  {"id":"TR-PERM-FJ-005","titulo":"Privación judicial cumplida","regla":"Cumplida la privación, la falta de recuperación se trata administrativamente; una privación de exactamente dos años se encuadra en el tramo de hasta dos años."},
+  {"id":"TR-PERM-FJ-006","titulo":"Permisos UE/EEE","regla":"Un permiso UE/EEE válido y en vigor no queda sujeto al plazo general de seis meses del artículo 21."},
+  {"id":"TR-PERM-FJ-007","titulo":"Permisos de terceros países","regla":"Comprobar vía documental reconocida, vigencia, edad, residencia o entrada regular, plazo general de seis meses y especialidades del convenio."},
+  {"id":"TR-PERM-FJ-008","titulo":"Permiso internacional","regla":"Es complementario y debe acompañarse del permiso nacional extranjero de base, identidad y categorías vigentes."}
+]

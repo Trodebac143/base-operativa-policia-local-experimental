@@ -1,0 +1,270 @@
+{
+  "id": "TR-ALC-V1",
+  "titulo": "Alcoholemia",
+  "subtitulo": "Referencia operativa — aire espirado",
+  "tabla_limites": [
+    {
+      "tipo": "General",
+      "limite_mg_l": "0.25",
+      "texto": "No puede superar 0,25 mg/L."
+    },
+    {
+      "tipo": "Profesional",
+      "limite_mg_l": "0.15",
+      "texto": "Tasa reducida de 0,15 mg/L únicamente en los supuestos de vehículos/servicios del art. 20 RGC.",
+      "detalle": "Mercancías MMA >3.500 kg; viajeros >9 plazas; servicio público; transporte escolar y de menores; mercancías peligrosas; servicio de urgencia; transportes especiales."
+    },
+    {
+      "tipo": "Novel",
+      "limite_mg_l": "0.15",
+      "texto": "Durante los dos años siguientes a la obtención del permiso o licencia habilitante."
+    },
+    {
+      "tipo": "Menor de edad",
+      "limite_mg_l": "0.00",
+      "texto": "Tasa 0,00 mg/L."
+    },
+    {
+      "tipo": "Umbral penal objetivo",
+      "limite_mg_l": "0.60",
+      "comparador": ">",
+      "texto": "Art. 379.2 CP: tasa de aire espirado superior a 0,60 mg/L. Tras aplicar el EMP al valor exacto, la tasa penal operativa se expresa con dos decimales mediante redondeo ordinario."
+    },
+    {
+      "tipo": "Negativa a las pruebas",
+      "limite_mg_l": null,
+      "texto": "Art. 383 CP. Incluye la negativa a la segunda medición legalmente exigida conforme a la jurisprudencia del Tribunal Supremo."
+    }
+  ],
+  "tabla_sancion_administrativa": {
+    "regla_general": "Infracción muy grave por conducir con tasa superior a la permitida.",
+    "multa_base_euros": 500,
+    "multa_agravada_euros": 1000,
+    "multa_agravada_cuando": [
+      "El conductor ya hubiera sido sancionado en el año inmediatamente anterior por exceder la tasa permitida.",
+      "La tasa supera el doble de la permitida."
+    ],
+    "puntos": {
+      "general": [
+        { "rango": ">0,25 y <=0,50 mg/L", "puntos": 4 },
+        { "rango": ">0,50 mg/L", "puntos": 6 }
+      ],
+      "profesional_novel": [
+        { "rango": ">0,15 y <=0,30 mg/L", "puntos": 4 },
+        { "rango": ">0,30 mg/L", "puntos": 6 }
+      ],
+      "menor": {
+        "regla": "No inferir puntos automáticamente para todos los positivos de menores. Aplicar el codificado ARCI vigente según tramo y condición; el tramo específico de tasa 0,00 puede tener 0 puntos.",
+        "implementacion_v1": "Mostrar tasa 0,00 y resultado administrativo. No automatizar puntos de menores salvo que el codificado ARCI vigente ya incorporado en la aplicación lo permita."
+      }
+    }
+  },
+  "emp": {
+    "nombre_ui": "Calculadora de tasa corregida — EMP",
+    "unidad": "mg/L",
+    "modo_por_defecto": "servicio_periodica",
+    "modos": {
+      "servicio_periodica": {
+        "etiqueta": "Etilómetro en servicio / verificación periódica (habitual)",
+        "reglas": [
+          { "desde": "0.0", "hasta_inclusive": "0.4", "tipo": "absoluto", "valor": "0.03", "etiqueta_ui": "EMP absoluto de 0,030 mg/L", "explicacion_ui": "Etilómetro en servicio o verificación periódica; lectura hasta 0,400 mg/L inclusive." },
+          { "desde_exclusive": "0.4", "hasta_inclusive": "2.0", "tipo": "porcentaje", "valor": "7.5", "etiqueta_ui": "EMP porcentual del 7,5 %", "explicacion_ui": "Etilómetro en servicio o verificación periódica; lectura superior a 0,400 mg/L y hasta 2,000 mg/L inclusive." },
+          { "desde_exclusive": "2.0", "tipo": "formula", "formula": "3*lectura/4 - 1.35", "etiqueta_ui": "EMP mediante fórmula metrológica", "explicacion_ui": "Etilómetro en servicio o verificación periódica; lectura superior a 2,000 mg/L." }
+        ]
+      },
+      "puesta_servicio_o_post_reparacion": {
+        "etiqueta": "Puesta en servicio / verificación tras reparación o modificación",
+        "reglas": [
+          { "desde": "0.0", "hasta_inclusive": "0.4", "tipo": "absoluto", "valor": "0.02", "etiqueta_ui": "EMP absoluto de 0,020 mg/L", "explicacion_ui": "Puesta en servicio o verificación tras reparación o modificación; lectura hasta 0,400 mg/L inclusive." },
+          { "desde_exclusive": "0.4", "hasta_inclusive": "2.0", "tipo": "porcentaje", "valor": "5.0", "etiqueta_ui": "EMP porcentual del 5 %", "explicacion_ui": "Puesta en servicio o verificación tras reparación o modificación; lectura superior a 0,400 mg/L y hasta 2,000 mg/L inclusive." },
+          { "desde_exclusive": "2.0", "tipo": "formula", "formula": "lectura/2 - 0.9", "etiqueta_ui": "EMP mediante fórmula metrológica", "explicacion_ui": "Puesta en servicio o verificación tras reparación o modificación; lectura superior a 2,000 mg/L." }
+        ]
+      }
+    },
+    "aviso": "Cálculo orientativo operativo basado en el EMP aplicable. Debe conservarse la identificación y situación metrológica del etilómetro utilizado."
+  },
+  "tabla_rapida_servicio_periodica": [
+    { "lectura": "0.14", "corregido_interno": "0.11", "tasa_penal_2_dec": "0.11", "zona": "Bajo 0,15", "color": "verde", "uso": "No supera 0,15 tras EMP" },
+    { "lectura": "0.18", "corregido_interno": "0.15", "tasa_penal_2_dec": "0.15", "zona": "En 0,15", "color": "verde", "uso": "No procede denuncia para límite 0,15" },
+    { "lectura": "0.19", "corregido_interno": "0.16", "tasa_penal_2_dec": "0.16", "zona": ">0,15", "color": "ambar", "uso": "Procede denuncia para límite 0,15; consignar 0,19" },
+    { "lectura": "0.28", "corregido_interno": "0.25", "tasa_penal_2_dec": "0.25", "zona": "En 0,25", "color": "verde", "uso": "No procede denuncia para límite 0,25" },
+    { "lectura": "0.29", "corregido_interno": "0.26", "tasa_penal_2_dec": "0.26", "zona": ">0,25", "color": "ambar", "uso": "Procede denuncia para límite 0,25; consignar 0,29" },
+    { "lectura": "0.40", "corregido_interno": "0.37", "tasa_penal_2_dec": "0.37", "zona": "EMP absoluto", "color": "ambar", "uso": "Última lectura con EMP absoluto de 0,030" },
+    { "lectura": "0.41", "corregido_interno": "0.37925", "tasa_penal_2_dec": "0.38", "zona": "EMP 7,5 %", "color": "ambar", "uso": "Primera lectura por encima de 0,400; cambia el tipo de EMP" },
+    { "lectura": "0.50", "corregido_interno": "0.4625", "tasa_penal_2_dec": "0.46", "zona": "Hasta 0,50", "color": "ambar", "uso": "Graduación administrativa por tasa del ticket: tramo hasta 0,50" },
+    { "lectura": "0.51", "corregido_interno": "0.47175", "tasa_penal_2_dec": "0.47", "zona": ">0,50", "color": "naranja", "uso": "Graduación administrativa por tasa del ticket: tramo superior a 0,50" },
+    { "lectura": "0.64", "corregido_interno": "0.592", "tasa_penal_2_dec": "0.59", "zona": "Bajo 0,60 penal", "color": "rojo_suave", "uso": "No supera el umbral penal objetivo por tasa" },
+    { "lectura": "0.65", "corregido_interno": "0.60125", "tasa_penal_2_dec": "0.60", "zona": "En 0,60 penal", "color": "rojo_suave", "uso": "No supera el umbral penal objetivo por tasa" },
+    { "lectura": "0.66", "corregido_interno": "0.6105", "tasa_penal_2_dec": "0.61", "zona": ">0,60 penal", "color": "rojo", "uso": "Supera el umbral penal objetivo por tasa" }
+  ],
+  "nota_correccion_tabla_visual": "Para comprobar si se supera el límite administrativo se aplica el EMP a la lectura. Si procede denuncia, se consigna la lectura del ticket y con ella se determina el tramo de multa y puntos. Solo para valorar la tasa objetiva penal se expresa el resultado tras EMP con dos decimales mediante redondeo ordinario.",
+  "resultado_operativo_agrupado": [
+    {
+      "id": "ALC-RES-001",
+      "titulo": "Sin superación de tasa",
+      "color": "verde",
+      "regla": "La tasa tras aplicar el EMP no supera el límite aplicable.",
+      "advertencia": "Una tasa por debajo del límite no excluye por sí sola un posible delito por conducción bajo la influencia si existen elementos probatorios suficientes."
+    },
+    {
+      "id": "ALC-RES-002",
+      "titulo": "Vía administrativa",
+      "color": "ambar",
+      "regla": "El valor corregido exacto supera el límite aplicable y no concurren elementos de delito. En la denuncia se consigna la tasa del ticket.",
+      "actuacion": [
+        "Aplicar la infracción administrativa correspondiente.",
+        "Mostrar cuantía y puntos solo cuando estén determinados por los codificados validados aplicables.",
+        "Aplicar medidas sobre el vehículo conforme a RGC art. 25 y a la regla transversal del proyecto, sin duplicar lógica."
+      ]
+    },
+    {
+      "id": "ALC-RES-003",
+      "titulo": "Posible delito por influencia",
+      "color": "rojo",
+      "regla": "Art. 379.2 CP: conducción de vehículo a motor o ciclomotor bajo la influencia de bebidas alcohólicas.",
+      "advertencia": "No existe un umbral numérico alternativo automático. La aplicación no debe inferir influencia solo por alcanzar una cifra concreta.",
+      "actuacion": [
+        "Documentar conducción, signos externos, accidente/infracciones y demás elementos objetivos.",
+        "Si los hechos revisten caracteres delictivos, activar la vía penal preferente."
+      ]
+    },
+    {
+      "id": "ALC-RES-004",
+      "titulo": "Delito por tasa objetiva",
+      "color": "rojo",
+      "regla": "Art. 379.2 CP cuando la tasa penal operativa, redondeada a dos decimales tras aplicar el EMP al valor exacto, supera 0,60 mg/L.",
+      "actuacion": [
+        "Vía penal preferente.",
+        "Formular también la denuncia administrativa correspondiente y dejarla paralizada/suspendida hasta pronunciamiento judicial conforme a la regla transversal del proyecto."
+      ]
+    },
+    {
+      "id": "ALC-RES-005",
+      "titulo": "Negativa a las pruebas",
+      "color": "rojo",
+      "regla": "Art. 383 CP cuando, tras requerimiento legal, el conductor se niega a las pruebas legalmente establecidas.",
+      "incluye": "Negativa a la segunda medición legalmente exigida.",
+      "actuacion": [
+        "Vía penal preferente.",
+        "Aplicar la medida de inmovilización cuando proceda conforme al art. 25.2 RGC y reglas transversales."
+      ]
+    }
+  ],
+  "practica_pruebas": {
+    "segunda_prueba": "Segunda prueba conforme al art. 23.1 RGC.",
+    "intervalo": "Entre la primera y la segunda prueba deberá mediar un tiempo mínimo de 10 minutos. La persona no puede fumar, comer ni beber entre prueba y prueba.",
+    "derechos": [
+      "Informar del derecho a controlar el intervalo mínimo.",
+      "Informar del derecho a formular alegaciones u observaciones.",
+      "Informar del derecho a contrastar resultados mediante análisis adecuados."
+    ]
+  },
+  "medidas_vehiculo": {
+    "regla": "No duplicar reglas generales 104/105 LSV existentes en el proyecto.",
+    "referencia": "TR-GEN-R-104-105-001",
+    "especifica_rgc_25": [
+      "Resultado positivo: el agente puede inmovilizar inmediatamente, salvo que pueda hacerse cargo otra persona debidamente habilitada.",
+      "Negativa: también puede inmovilizarse.",
+      "Levantar cuando desaparezca la causa o sustituya al conductor otra persona habilitada que ofrezca garantía suficiente."
+    ]
+  },
+  "fuentes_juridicas_validadas": [
+    "TR-ITV-SRC-001",
+    "ALC-SRC-RGC",
+    "AN-SRC-007",
+    "ALC-SRC-ICT-155-2020",
+    "ALC-SRC-OIML-R126",
+    "ALC-SRC-TS-EMP",
+    "ALC-SRC-STS-210-2017",
+    "ALC-SRC-DGT-ALCOHOL"
+  ],
+  "selector_vehiculo": {
+    "titulo": "Vehículo conducido",
+    "ubicacion": "Antes del tipo de conductor y de la interpretación del resultado; no afecta al cálculo EMP.",
+    "opciones": [
+      { "id": "motor_ciclomotor", "label": "Motor / ciclomotor", "icono": "🚗", "orden": 1, "visible": true, "descripcion": "Turismo, motocicleta, ciclomotor y demás vehículos jurídicamente clasificados como vehículo a motor o ciclomotor." },
+      { "id": "bicicleta_epac", "label": "Bicicleta / EPAC", "icono": "🚲", "orden": 2, "visible": true, "descripcion": "Incluye bicicleta de pedaleo asistido que cumpla la definición reglamentaria." },
+      { "id": "vmp", "label": "VMP", "icono": "🛴", "orden": 3, "visible": true, "descripcion": "VMP que realmente encaja en la definición reglamentaria." },
+      { "id": "clasificacion_pendiente", "label": "Eléctrico no VMP / clasificación dudosa", "icono": "⚠️", "orden": 4, "visible": true, "descripcion": "No resolver la vía penal hasta clasificar técnicamente el aparato." }
+    ],
+    "advertencia_vmp": "No clasificar por apariencia. Si un supuesto patinete no es realmente VMP y resulta vehículo a motor o ciclomotor, selecciona esa clase de vehículo antes de resolver."
+  },
+  "presentacion": {
+    "calculo_operativo": {
+      "subtitulo_calculadora": "Aplicación del error máximo permitido",
+      "ayuda_entrada": "Admite coma o punto decimal. La aplicación conserva todos los decimales y solo muestra dos decimales para valorar la tasa objetiva penal.",
+      "etiqueta_resultado_emp": "TASA TRAS APLICAR EL EMP",
+      "ayuda_resultado_emp": "Se utiliza para comprobar si se supera el límite administrativo. No sustituye la lectura del ticket que se consigna en la denuncia.",
+      "etiqueta_ticket": "TASA DEL TICKET",
+      "ayuda_ticket": "Tasa medida que figura en el ticket del etilómetro.",
+      "ayuda_ticket_penal": "Tasa medida por el etilómetro y que debe constar en las diligencias.",
+      "etiqueta_denuncia": "TASA A CONSIGNAR EN DENUNCIA",
+      "ayuda_denuncia": "Tasa que figura en el ticket del etilómetro.",
+      "etiqueta_penal": "TASA A EFECTOS DEL UMBRAL PENAL",
+      "ayuda_penal": "Resultado tras aplicar el EMP y el criterio de redondeo a dos decimales del Tribunal Supremo.",
+      "como_se_ha_calculado": "Cómo se ha calculado",
+      "etiqueta_emp": "EMP aplicado",
+      "etiqueta_operacion_exacta": "Cálculo del EMP",
+      "etiqueta_criterio": "Cómo se usa cada tasa",
+      "etiqueta_resultado": "Resultado operativo",
+      "criterio_administrativo": "Para comprobar si se supera el límite permitido se aplica el EMP. Si se supera, la denuncia se formula con la lectura del ticket; esa misma lectura fija el tramo de multa y puntos, sin descontar el EMP para cambiar de tramo. Por ello, una lectura general superior a 0,50 mg/L corresponde al tramo administrativo superior aunque no alcance por tasa objetiva la vía penal. Criterio de la Instrucción DGT 14/S-134.",
+      "criterio_penal": "Para la tasa objetiva del art. 379.2 CP se aplica el EMP y el resultado se expresa con dos decimales mediante redondeo ordinario, conforme a la jurisprudencia incorporada. Es distinto de la conducción bajo la influencia, que exige valorar signos y los demás elementos probatorios.",
+      "conclusion_penal_supera": "Supera por tasa el umbral objetivo superior a 0,60 mg/L del art. 379.2 CP.",
+      "conclusion_penal_no_supera": "No supera por tasa el umbral objetivo superior a 0,60 mg/L del art. 379.2 CP.",
+      "nota_tabla_correccion": "La tasa tras EMP conserva todos los decimales. La tasa mostrada a dos decimales sirve únicamente para valorar el umbral penal objetivo; no se usa para decidir ni graduar la denuncia administrativa."
+    },
+    "secciones_secundarias": [
+      { "id": "tasas", "titulo": "Tasas en aire espirado", "icono": "📊", "orden": 1, "abierto_por_defecto": false, "visible": true },
+      { "id": "correccion", "titulo": "Cuadro rápido de corrección", "icono": "🧮", "orden": 2, "abierto_por_defecto": false, "visible": true },
+      { "id": "actuacion", "titulo": "Actuación, pruebas y medidas", "icono": "🧭", "orden": 3, "abierto_por_defecto": false, "visible": true },
+      { "id": "advertencias", "titulo": "Advertencias", "icono": "⚠️", "orden": 4, "abierto_por_defecto": false, "visible": true },
+      { "id": "fuentes", "titulo": "Fuentes jurídicas", "icono": "📚", "orden": 5, "abierto_por_defecto": false, "visible": true, "mostrar_conteo": true }
+    ]
+  },
+  "limites_por_vehiculo": {
+    "motor_ciclomotor": { "adulto_general": "0.25", "profesional_novel": "0.15", "menor": "0.00", "penal_posible": true, "puntos_posibles": true },
+    "bicicleta_epac": { "adulto": "0.25", "menor": "0.00", "profesional_novel_no_aplica": true, "penal_posible": false, "puntos": 0 },
+    "vmp": { "adulto": "0.25", "menor": "0.00", "profesional_novel_no_aplica": true, "penal_posible": false, "puntos": 0 }
+  },
+  "salida_administrativa_v2_consolidada": {
+    "titulo": "DENUNCIA ADMINISTRATIVA",
+    "codificados": {
+      "general": [
+        { "rango": ">0,25 y <=0,50", "opcion": "CIR 020.1 5E", "importe": 500, "reducido": 250, "puntos_si_vehiculo_exige_permiso": 4 },
+        { "rango": ">0,50", "opcion": "CIR 020.1 5I", "importe": 1000, "reducido": 500, "puntos_si_vehiculo_exige_permiso": 6 },
+        { "rango": ">0,25 y <=0,50 + sanción firme alcohol año anterior", "opcion": "CIR 020.1 5M", "importe": 1000, "reducido": 500, "puntos_si_vehiculo_exige_permiso": 4 }
+      ],
+      "profesional_novel": [
+        { "rango": ">0,15 y <=0,30", "opcion": "CIR 020.1 5G", "importe": 500, "reducido": 250, "puntos_si_vehiculo_exige_permiso": 4 },
+        { "rango": ">0,30", "opcion": "CIR 020.1 5K", "importe": 1000, "reducido": 500, "puntos_si_vehiculo_exige_permiso": 6 },
+        { "rango": ">0,15 y <=0,30 + sanción firme alcohol año anterior", "opcion": "CIR 020.1 5Ñ", "importe": 1000, "reducido": 500, "puntos_si_vehiculo_exige_permiso": 4 }
+      ],
+      "menor_tramo_cero": [
+        { "condicion": "positivo >0 dentro del tramo específico, sin antecedente", "opcion": "LSV 014.1 5B", "importe": 500, "reducido": 250, "puntos": 0 },
+        { "condicion": "positivo >0 dentro del tramo específico, con sanción firme alcohol año anterior", "opcion": "LSV 014.1 5C", "importe": 1000, "reducido": 500, "puntos": 0 }
+      ],
+      "negativa_administrativa_no_motor": { "opcion": "CIR 021.1 5F", "tipificacion": "LSV 77.d — Muy grave", "importe": 1000, "reducido": 500, "puntos_bicicleta_epac_vmp": 0, "responsable": "Conductor / usuario requerido" }
+    }
+  },
+  "regla_puntos": {
+    "formula": "puntos_mostrados = codificado.puntos solo si el vehículo conducido exige permiso/licencia; en bicicleta/ciclo/EPAC/VMP = 0",
+    "fundamento": "LSV art. 65.3",
+    "ui": "Puntos: 0 — este vehículo no exige permiso/licencia de conducción"
+  },
+  "regla_antecedente": {
+    "pregunta": "¿Existe sanción firme por alcoholemia en el año inmediatamente anterior?",
+    "efecto": "Resolver automáticamente 5E↔5M, 5G↔5Ñ o 5B↔5C.",
+    "prioridad": "Si ya se supera el doble de la tasa permitida, aplicar 5I/5K sin necesidad de usar el codificado de antecedente."
+  },
+  "fuentes_v3": [
+    "ALC-SRC-RGC",
+    "TR-ITV-SRC-001",
+    "AN-SRC-007",
+    "ALC-SRC-FISCALIA-VMP",
+    "ALC-SRC-DGT-VMP-2019",
+    "TR-SOA-SRC-006",
+    "ALC-SRC-DGT-14S134",
+    "ALC-SRC-TS-EMP",
+    "TR-ITV-SRC-007"
+  ]
+}

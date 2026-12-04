@@ -1,0 +1,123 @@
+{
+  "id": "TER-OP-005",
+  "modulo": "policia_administrativa",
+  "categoria": "policia_administrativa_terrazas",
+  "titulo": "🚶 Anchura libre de paso",
+  "palabras_clave": [
+    "anchura",
+    "paso",
+    "peatones",
+    "reducción",
+    "diez por ciento",
+    "veinticinco por ciento"
+  ],
+  "que_comprobar": [
+    "Anchura autorizada o reflejada en plano",
+    "Anchura realmente libre",
+    "Porcentaje de reducción"
+  ],
+  "resultado": "La reducción se contrasta únicamente con los tramos literales de la ordenanza.",
+  "norma": "Ordenanza de terrazas de Torrent",
+  "articulo": "12.1.a, 13.5, 27.2.h, 27.3.h y 28",
+  "responsable": "Persona física o jurídica titular de la instalación (art. 26).",
+  "actuacion": [
+    "Identificar la anchura exigible según la ubicación y el plano.",
+    "Medir la anchura realmente libre.",
+    "Documentar el porcentaje y seleccionar únicamente el tramo literal aplicable."
+  ],
+  "competencia_denuncia": "Policía Local de Torrent.",
+  "competencia_resuelve": "Junta de Gobierno Local, con posibilidad de delegación en el concejal que tenga atribuidas las competencias indicadas en la ordenanza (art. 30).",
+  "advertencias": [],
+  "alerta_penal": false,
+  "fuentes": [
+    "TER-TORRENT"
+  ],
+  "estado": "validado",
+  "datos_adicionales": {
+    "terrazas": {
+      "icon": "🚶",
+      "group": "Autorización y espacio",
+      "order": 50,
+      "summary": "Compara la anchura autorizada con el paso realmente libre.",
+      "calculation": "passage_reduction_percent",
+      "information": [
+        "Regla general: paso libre mínimo de 1,80 m (art. 12.1.a).",
+        "Calles o paseos peatonales y plazas de los arts. 13.3 y 13.4: paso libre mínimo de 3,50 m (art. 13.5).",
+        "Reducción en más del 10 % y menos del 25 %: grave (art. 27.2.h); en más del 25 %: muy grave (art. 27.3.h)."
+      ],
+      "fields": [
+        {
+          "id": "anchura_autorizada",
+          "label": "Anchura autorizada o reflejada en plano",
+          "type": "number",
+          "unit": "m",
+          "placeholder": "0,00"
+        },
+        {
+          "id": "anchura_libre",
+          "label": "Anchura realmente libre",
+          "type": "number",
+          "unit": "m",
+          "placeholder": "0,00"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "grave",
+          "title": "Reducción en más del 10 % y menos del 25 %",
+          "when": [
+            {
+              "field": "_band",
+              "equals": "mas_10_menos_25"
+            }
+          ],
+          "status": "infraccion",
+          "classification": "GRAVE",
+          "article": "27.2.h",
+          "amount": 300,
+          "detail": "Tramo literal grave."
+        },
+        {
+          "id": "muy_grave",
+          "title": "Reducción en más del 25 %",
+          "when": [
+            {
+              "field": "_band",
+              "equals": "mas_25"
+            }
+          ],
+          "status": "infraccion",
+          "classification": "MUY GRAVE",
+          "article": "27.3.h",
+          "amount": 600,
+          "detail": "Tramo literal muy grave."
+        },
+        {
+          "id": "limite",
+          "title": "Resultado situado exactamente en un límite literal",
+          "when": [
+            {
+              "field": "_band",
+              "equals": "limite_literal"
+            }
+          ],
+          "status": "pendiente",
+          "detail": "Los puntos exactos del 10 % y del 25 % no se incluyen por analogía; documenta las mediciones para su valoración."
+        },
+        {
+          "id": "fuera",
+          "title": "Resultado fuera de los tramos sancionadores literales",
+          "when": [
+            {
+              "field": "_band",
+              "equals": "fuera_tramos"
+            }
+          ],
+          "status": "sin_infraccion",
+          "detail": "La reducción medida no encaja en los tramos sancionadores literales descritos."
+        }
+      ],
+      "final_note": "Los límites del 10 % y del 25 % se mantienen literalmente, sin completar por analogía los puntos exactos no expresados."
+    }
+  }
+}

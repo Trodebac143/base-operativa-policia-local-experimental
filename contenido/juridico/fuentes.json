@@ -1,0 +1,1120 @@
+[
+  {
+    "id": "AN-SRC-001",
+    "nombre": "Ley 7/2025 CV, perros de asistencia",
+    "nombreCorto": "Ley valenciana de perros de asistencia",
+    "tipo": "Ley",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-992"
+  },
+  {
+    "id": "AN-SRC-004",
+    "nombre": "Ley 50/1999, animales potencialmente peligrosos",
+    "nombreCorto": "Ley de animales potencialmente peligrosos",
+    "tipo": "Ley",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://www.boe.es/eli/es/l/1999/12/23/50/con",
+    "estado_vigencia_auditoria": "vigente"
+  },
+  {
+    "id": "AN-SRC-005",
+    "nombre": "Real Decreto 287/2002, desarrollo de la Ley 50/1999",
+    "nombreCorto": "Reglamento de animales potencialmente peligrosos",
+    "tipo": "Real Decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de la Presidencia",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2002/03/22/287/con"
+  },
+  {
+    "id": "AN-SRC-007",
+    "nombre": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal",
+    "nombreCorto": "Código Penal",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/1995/11/23/10/con",
+    "estado_vigencia_auditoria": "vigente",
+    "preceptos": [
+      "8.4",
+      "13",
+      "13.4",
+      "33",
+      "50.4",
+      "62",
+      "74",
+      "148.1",
+      "153",
+      "169",
+      "171",
+      "172",
+      "173.2",
+      "178",
+      "179",
+      "180",
+      "181",
+      "182",
+      "183",
+      "183 bis",
+      "191",
+      "194 bis",
+      "234",
+      "235",
+      "237",
+      "238",
+      "239",
+      "240",
+      "241",
+      "242",
+      "248",
+      "250",
+      "252",
+      "253",
+      "254",
+      "263",
+      "266",
+      "267",
+      "268",
+      "368",
+      "379.2",
+      "383",
+      "384",
+      "468",
+      "495",
+      "550",
+      "556",
+      "563"
+    ],
+    "uso": "Código Penal consolidado utilizado por los motores penal, sexual, relacional, patrimonial y de seguridad vial.",
+    "referencias": [
+      "Código Penal",
+      "Código Penal · art. 563.",
+      "Código Penal · art. 148.1, como dependencia futura limitada a la derivación indicada."
+    ]
+  },
+  {
+    "id": "AN-SRC-016",
+    "nombre": "Real Decreto 409/2025, perros de asistencia",
+    "nombreCorto": "Reglamento estatal de perros de asistencia",
+    "tipo": "Real Decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de Derechos Sociales, Consumo y Agenda 2030",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2025/05/27/409/con"
+  },
+  {
+    "id": "AN-SRC-018",
+    "nombre": "Ley 2/2023 CV, protección, bienestar y tenencia de animales de compañía",
+    "nombreCorto": "Ley valenciana de bienestar animal",
+    "tipo": "Ley",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://www.boe.es/eli/es-vc/l/2023/03/13/2/con",
+    "estado_vigencia_auditoria": "vigente"
+  },
+  {
+    "id": "AN-SRC-023",
+    "nombre": "Orden de 25/09/1996, identificación de animales de compañía",
+    "tipo": "Orden",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "animales",
+    "estado_vigencia_auditoria": "pendiente: el ELI anterior devuelve un error y no se ha localizado un PDF oficial público directo de esta orden",
+    "consultaPendiente": "Localizar el documento oficial directo de la Orden de 25/09/1996 del DOGV; no usar el ELI defectuoso como enlace documental.",
+    "verificacionDocumental": {
+      "documento": "Orden de 25/09/1996, sistema de identificación de animales de compañía",
+      "versionOFecha": "25/09/1996; comprobación 30/10/2026",
+      "procedencia": "DOGV: referencia indirecta en legislación consolidada; no se obtuvo el texto oficial de la orden",
+      "acceso": "publicacion_oficial_pendiente",
+      "alcance": "Texto íntegro pendiente. La obligación y la infracción relativas a la identificación del perro se apoyan además en la Ley 2/2023 CV; no se atribuyen a esta orden requisitos técnicos no cotejados.",
+      "respuestasAfectadas": ["AN-OP-001"]
+    }
+  },
+  {
+    "id": "AN-SRC-026",
+    "nombre": "Orden 3/2016 CV, tratamientos sanitarios obligatorios",
+    "tipo": "Orden",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://dogv.gva.es/es/eli/es-vc/o/2016/03/04/3/"
+  },
+  {
+    "id": "AN-SRC-027",
+    "nombre": "Decreto 145/2000 CV, animales potencialmente peligrosos",
+    "tipo": "Decreto",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "animales",
+    "urlOficial": "https://dogv.gva.es/es/eli/es-vc/d/2000/09/26/145/"
+  },
+  {
+    "id": "OTA-TORRENT",
+    "nombre": "Ordenanza Municipal sobre Tenencia de Animales de Torrent",
+    "nombreCorto": "Ordenanza de tenencia de animales de Torrent",
+    "tipo": "Ordenanza",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://www.torrent.es/torrentPublic/docroot/repositorio/Serveis%20admin/Normativa/Ordenances/Ordenanca_C_Tenencia%20Animales.pdf",
+    "estado_vigencia_auditoria": "vigente con aplicación condicionada por normativa posterior"
+  },
+  {
+    "id": "OCC-TORRENT",
+    "nombre": "Ordenanza de Convivencia Ciudadana de Torrent",
+    "nombreCorto": "Ordenanza de convivencia de Torrent",
+    "tipo": "Ordenanza",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://www.torrent.es/torrentPublic/docroot/repositorio/Serveis%20admin/Normativa/Ordenances/Ordenanca_C_Convivencia%20Ciudadana.pdf",
+    "estado_vigencia_auditoria": "reglas operativas aportadas y validadas para esta intervención",
+    "preceptos": [
+      "7.a",
+      "7.b",
+      "7.c",
+      "7.g",
+      "8.f",
+      "8.h",
+      "9",
+      "10"
+    ],
+    "uso": "Catálogo municipal de convivencia y uso del espacio público; el art. 9 mantiene su alcance acústico separado."
+  },
+  {
+    "id": "ORL-TORRENT",
+    "nombre": "Ordenanza Municipal de Residuos Urbanos y Limpieza Viaria de Torrent",
+    "nombreCorto": "Ordenanza de residuos y limpieza viaria de Torrent",
+    "tipo": "Ordenanza",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://www.torrent.es/torrentPublic/docroot/repositorio/Serveis%20admin/Normativa/Ordenances/Ordenanca_C_Residuos%20Urbanos%20y%20Limpieza%20Viaria.pdf",
+    "estado_vigencia_auditoria": "reglas operativas aportadas y validadas para esta intervención",
+    "preceptos": [
+      "22",
+      "23",
+      "24"
+    ],
+    "uso": "Conductas de limpieza viaria y residuos; los rangos se muestran exclusivamente para los supuestos aportados."
+  },
+  {
+    "id": "TER-TORRENT",
+    "nombre": "Ordenanza reguladora de la instalación y funcionamiento de las terrazas de veladores de hostelería de Torrent",
+    "nombreCorto": "Ordenanza de terrazas de Torrent",
+    "tipo": "Ordenanza",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://www.torrent.es/torrentPublic/docroot/repositorio/Serveis%20admin/Normativa/Ordenances/Ordenanca_C_Vetladors%20terrasses%20hosteleria.pdf",
+    "estado_vigencia_auditoria": "validado para esta operativa",
+    "preceptos": [
+      "3",
+      "5",
+      "7",
+      "8",
+      "9",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "19",
+      "22",
+      "24",
+      "26",
+      "27",
+      "28",
+      "30"
+    ],
+    "uso": "Control operativo de terrazas de veladores de hostelería. Ficha municipal oficial: https://torrent.es/normativas/ordenanza-reguladora-de-la-instalacion-y-funcionamiento-de-las-terrazas-de-veladores-de-hosteleria/"
+  },
+  {
+    "id": "VNS-TORRENT",
+    "nombre": "Ordenanza reguladora de la Venta No Sedentaria en el término municipal de Torrent",
+    "nombreCorto": "Ordenanza de Venta No Sedentaria de Torrent",
+    "tipo": "Ordenanza",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://torrent.es/wp-content/uploads/2023/08/SECR-Ordenanza-venta-no-sedentaria-Torrent.pdf",
+    "estado_vigencia_auditoria": "reglas operativas aportadas y validadas para esta intervención",
+    "preceptos": [
+      "13",
+      "37",
+      "39",
+      "40",
+      "41"
+    ],
+    "uso": "Catálogo operativo municipal de venta no sedentaria, con competencia sancionadora del Ayuntamiento de Torrent conforme al art. 37."
+  },
+  {
+    "id": "PA-EST-SRC-LEY-14-2010",
+    "nombre": "Ley 14/2010, de 3 de diciembre, de espectáculos públicos, actividades recreativas y establecimientos públicos",
+    "nombreCorto": "Ley 14/2010 de establecimientos públicos",
+    "tipo": "Ley autonómica",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://www.boe.es/eli/es-vc/l/2010/12/03/14/con",
+    "estado_vigencia_auditoria": "reglas operativas aportadas y validadas para esta intervención",
+    "preceptos": [
+      "15",
+      "18",
+      "19",
+      "20",
+      "34",
+      "50.2",
+      "50.3",
+      "50.4",
+      "50.8",
+      "50.9",
+      "50.10",
+      "51.1",
+      "51.2",
+      "51.3",
+      "51.6",
+      "51.7",
+      "51.9",
+      "51.10",
+      "51.11",
+      "51.12",
+      "51.13",
+      "51.14",
+      "51.15",
+      "51.18",
+      "51.24",
+      "51.28",
+      "51.30",
+      "51.34",
+      "52.3",
+      "52.4",
+      "52.8",
+      "52.9",
+      "56",
+      "56.6"
+    ],
+    "uso": "Base de la inspección de supervisión, tipificaciones expresamente validadas y reglas de competencia. Leves: Ayuntamiento de Torrent. Graves y muy graves: Generalitat Valenciana, sin delegación sancionadora a Torrent."
+  },
+  {
+    "id": "PA-EST-SRC-DECRETO-143-2015",
+    "nombre": "Decreto 143/2015, de 11 de septiembre, del Consell, por el que se aprueba el Reglamento de desarrollo de la Ley 14/2010",
+    "nombreCorto": "Decreto 143/2015",
+    "tipo": "Decreto autonómico",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://dogv.gva.es/es/eli/es-vc/d/2015/09/11/143/",
+    "estado_vigencia_auditoria": "alcance operativo aportado para esta intervención",
+    "preceptos": [
+      "299 y siguientes"
+    ],
+    "uso": "Criterios para inspecciones de supervisión y descripción precisa de hechos directamente observados en el acta y su anexo."
+  },
+  {
+    "id": "PA-EST-SRC-ORDEN-3-2025",
+    "nombre": "Orden 3/2025, de 24 de noviembre, reguladora de horarios de espectáculos públicos, actividades recreativas y establecimientos públicos para 2026",
+    "nombreCorto": "Orden 3/2025 de horarios para 2026",
+    "tipo": "Orden autonómica",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Generalitat Valenciana",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://dogv.gva.es/datos/2025/12/22/pdf/2025_48041_es.pdf",
+    "estado_vigencia_auditoria": "PDF DOGV oficial identificado por fecha, número de diario y CVE DOGV-C-2025-48041",
+    "uso": "Horario autonómico aplicable en 2026; Torrent no ha publicado una regulación general propia que lo sustituya o modifique."
+  },
+  {
+    "id": "PA-EST-SRC-LEY-28-2005",
+    "nombre": "Ley 28/2005, de 26 de diciembre, de medidas sanitarias frente al tabaquismo",
+    "nombreCorto": "Ley 28/2005 de tabaquismo",
+    "tipo": "Ley estatal",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://www.boe.es/eli/es/l/2005/12/26/28/con",
+    "estado_vigencia_auditoria": "preceptos aportados y validados para esta intervención",
+    "preceptos": [
+      "19.2.a",
+      "19.3.b",
+      "21.2"
+    ],
+    "uso": "Fumar en interior prohibido y responsabilidad de quien permite fumar; tramitación sanitaria autonómica."
+  },
+  {
+    "id": "TR-ITV-SRC-001",
+    "nombre": "Real Decreto Legislativo 6/2015, de 30 de octubre, Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+    "nombreCorto": "Ley sobre Tráfico y Seguridad Vial",
+    "tipo": "Real decreto legislativo",
+    "ambito": "Estatal",
+    "organismo": "Ministerio del Interior",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+    "estado_vigencia_auditoria": "validado",
+    "preceptos": [
+      "14.1",
+      "65.3",
+      "77.c",
+      "77.d",
+      "80.1",
+      "80.2.a",
+      "Anexo II"
+    ],
+    "uso": "Tasa 0,00 de menores y regla de pérdida de puntos."
+  },
+  {
+    "id": "TR-ITV-SRC-002",
+    "nombre": "Real Decreto 2822/1998, de 23 de diciembre, Reglamento General de Vehículos",
+    "nombreCorto": "Reglamento General de Vehículos",
+    "tipo": "Real decreto / reglamento estatal",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de la Presidencia",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-ITV-SRC-003",
+    "nombre": "Real Decreto 920/2017, de 23 de octubre, por el que se regula la inspección técnica de vehículos",
+    "nombreCorto": "Regulación de la ITV",
+    "tipo": "Real decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de la Presidencia y para las Administraciones Territoriales",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2017/10/23/920/con",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-ITV-SRC-004",
+    "nombre": "Nota DGT de 3 de noviembre de 2021 sobre ITV de vehículo estacionado",
+    "tipo": "Criterio interpretativo oficial",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "validado compatible"
+  },
+  {
+    "id": "TR-ITV-SRC-007",
+    "nombre": "Guía codificada de infracciones DGT (ARCI), versión de 7 de octubre de 2026",
+    "nombreCorto": "Guía ARCI DGT",
+    "tipo": "Codificado oficial",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "fichero XLS íntegro descargado del enlace público DGT el 30/10/2026; hoja ARCI_20261007, encabezada Madrid, 7 de octubre del 2026",
+    "uso": "Cotejo documental de códigos e importes existentes de ITV, permisos, seguro y alcohol; no equivale a validar cada supuesto jurídico.",
+    "urlOficial": "https://sede.dgt.gob.es/export/sites/dgt/.galleries/multas/ARCI/Guia-codificada-de-infracciones-actualizada-01-10-2026.xls",
+    "enlacesAdicionales": [{ "titulo": "Página oficial de descarga ARCI", "url": "https://www.dgt.es/nuestros-servicios/para-ayuntamientos-y-otras-administraciones/intermediacion-de-datos-y-descarga-de-ficheros/descarga-de-ficheros-move-padron-y-arci/index.html" }],
+    "verificacionDocumental": {
+      "documento": "Fichero XLS de la guía ARCI, hoja ARCI_20261007",
+      "versionOFecha": "07/10/2026; descarga y cotejo 30/10/2026",
+      "procedencia": "Enlace público de descarga de la página oficial DGT, sin autenticación",
+      "acceso": "verificado",
+      "alcance": "Fichero íntegro de 975 filas obtenido. Cotejados códigos e importes fijos de 20 fichas y las opciones de alcohol. El informe de corrección detalla filas, huella y límites del cotejo; no certifica jurídicamente todos los usos.",
+      "respuestasAfectadas": ["Herramienta de alcoholemia", "TR-ITV-OP-001 a TR-ITV-OP-007", "TR-PERM-OP-001 a TR-PERM-OP-012, TR-PERM-OP-015 y TR-PERM-OP-016", "TR-SOA-OP-001 y TR-SOA-OP-002"]
+    }
+  },
+  {
+    "id": "TR-SOA-SRC-001",
+    "nombre": "Real Decreto Legislativo 8/2004, Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor",
+    "nombreCorto": "Ley del seguro obligatorio de vehículos",
+    "tipo": "Real decreto legislativo",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de Economía y Hacienda",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rdlg/2004/10/29/8/con",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-SOA-SRC-002",
+    "nombre": "Ley 5/2025, de 24 de julio, modificación del régimen de seguro obligatorio",
+    "nombreCorto": "Ley 5/2025 de seguro obligatorio",
+    "tipo": "Ley",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/l/2025/07/24/5/con",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-SOA-SRC-003",
+    "nombre": "Real Decreto 1507/2008, Reglamento del seguro obligatorio",
+    "nombreCorto": "Reglamento del seguro obligatorio",
+    "tipo": "Real decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de la Presidencia",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2008/09/12/1507/con",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-SOA-SRC-005",
+    "nombre": "Real Decreto 52/2026, desarrollo del régimen de vehículos personales ligeros",
+    "nombreCorto": "Real Decreto 52/2026 de VPL",
+    "tipo": "Real decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio del Interior",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2026/01/28/52",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-SOA-SRC-006",
+    "nombre": "Instrucción DGT SANC 2026/13, vehículos de movilidad personal",
+    "nombreCorto": "Instrucción SANC 2026/13",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "PDF local verificado; no se ha localizado una URL pública DGT directa y se elimina el enlace CSV de cotejo anterior",
+    "consultaPendiente": "Localizar una publicación DGT directa de la Instrucción SANC 2026/13; el CSV de cotejo no es el documento.",
+    "uso": "La clasificación VMP para alcoholemia es independiente de su tratamiento en Seguro."
+  },
+  {
+    "id": "TR-SOA-SRC-007",
+    "nombre": "DGT, Registro de Vehículos Personales Ligeros",
+    "nombreCorto": "Registro DGT de VPL",
+    "tipo": "Información oficial",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/vehiculos-de-movilidad-personal-vmp/",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-MOV-SRC-001",
+    "nombre": "Ordenanza Municipal de Movilidad y Circulación de Torrent",
+    "nombreCorto": "Ordenanza de movilidad de Torrent",
+    "tipo": "Ordenanza municipal",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://torrent.es/wp-content/uploads/2022/12/Ordenanza-C-movilidad-circulacion-1.pdf",
+    "estado_vigencia_auditoria": "validado",
+    "preceptos": ["1", "39 bis.2", "39 bis.3", "72", "73", "Anexo I"],
+    "uso": "Circulación VMP en vías y zonas peatonales de Torrent, junto a medidas locales compatibles. Contrastar los preceptos afectados por RD 518/2026."
+  },
+  {
+    "id": "TR-VMP-SRC-001",
+    "nombre": "Manual de Intervención Policial con Vehículos de Movilidad Personal (VMP), Policía Local de Torrent, versión 1.0",
+    "nombreCorto": "Manual de Intervención VMP",
+    "tipo": "Manual / protocolo operativo interno",
+    "ambito": "Torrent · interno",
+    "organismo": "Policía Local de Torrent",
+    "grupoBiblioteca": "seguridad_vial",
+    "clasificacion_repositorio": "fuente operativa interna; no norma jurídica autónoma",
+    "estado_vigencia_auditoria": "contenido facilitado y validado externamente",
+    "criterio_incorporacion": "Fuente de apoyo operativo. Las contradicciones detectadas se conservan como incidencias y se resuelven mediante criterios ya validados o correcciones expresas del encargo.",
+    "verificacionDocumental": {
+      "documento": "Manual de Intervención VMP, versión 1.0",
+      "versionOFecha": "28/07/2026",
+      "procedencia": "PDF original conservado en repositorio privado de GitHub",
+      "acceso": "acceso_restringido",
+      "alcance": "Manual interno de apoyo operativo. El original se consulta solo mediante cuentas GitHub autorizadas; las reglas VMP/VPL publicadas se conservan.",
+      "respuestasAfectadas": []
+    }
+  },
+  {
+    "id": "TR-PERM-SRC-001",
+    "nombre": "Real Decreto 818/2009, Reglamento General de Conductores",
+    "nombreCorto": "Reglamento General de Conductores",
+    "tipo": "Real decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio del Interior",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-PERM-SRC-003",
+    "nombre": "Consulta Fiscalía General del Estado 1/2026 sobre conducción tras privación judicial cumplida",
+    "nombreCorto": "Consulta FGE 1/2026",
+    "tipo": "Criterio interpretativo oficial",
+    "ambito": "Estatal",
+    "organismo": "Fiscalía General del Estado",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/buscar/abrir_fiscalia.php?id=FIS-Q-2026-00001.pdf",
+    "estado_vigencia_auditoria": "fuente oficial BOE verificada; se retiró la asociación al PDF interno no coincidente"
+  },
+  {
+    "id": "TR-PERM-SRC-004",
+    "nombre": "Instrucción DGT 12/C-105 sobre pérdida de vigencia notificada edictalmente",
+    "nombreCorto": "Instrucción DGT 12/C-105",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "pendiente: no se ha localizado una URL pública oficial DGT directa de la Instrucción 12/C-105",
+    "consultaPendiente": "Localizar la publicación oficial directa de la Instrucción DGT 12/C-105; no hay PDF DGT público verificable identificado.",
+    "verificacionDocumental": {
+      "documento": "Instrucción DGT 12/C-105 sobre pérdida de vigencia notificada edictalmente",
+      "versionOFecha": "comprobación 30/10/2026",
+      "procedencia": "Registro de fuentes del proyecto; búsqueda de publicación oficial DGT sin resultado documental directo",
+      "acceso": "publicacion_oficial_pendiente",
+      "alcance": "Texto íntegro pendiente. El conocimiento efectivo y el agotamiento de la vía administrativa se contrastan separadamente con la Circular FGE 10/2011 (apartado X y conclusión 13). La ficha de recurso conserva una salida pendiente y no una denuncia automática.",
+      "respuestasAfectadas": ["TR-PERM-OP-006", "TR-PERM-OP-007"]
+    }
+  },
+  {
+    "id": "TR-PERM-SRC-FGE-10-2011",
+    "nombre": "Circular FGE 10/2011, criterios de actuación especializada en Seguridad Vial",
+    "nombreCorto": "Circular FGE 10/2011 · apartado X y conclusión 13",
+    "tipo": "Criterio interpretativo oficial",
+    "ambito": "Estatal",
+    "organismo": "Fiscalía General del Estado",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/buscar/doc.php?id=FIS-C-2011-00010",
+    "uso": "Solo apartado X y conclusión 13: prueba del conocimiento de la pérdida de vigencia, vía administrativa y recurso contencioso. Sus referencias administrativas históricas no sustituyen la legislación vigente.",
+    "verificacionDocumental": {
+      "documento": "Circular FGE 10/2011, de 17 de noviembre",
+      "versionOFecha": "17/11/2011; cotejo del apartado X y conclusión 13 el 30/10/2026",
+      "procedencia": "Base oficial de doctrina de Fiscalía publicada por BOE",
+      "acceso": "verificado",
+      "alcance": "Criterio interpretativo sobre el art. 384 CP. No es el texto de la Instrucción DGT 12/C-105 ni una validación del resto de la circular.",
+      "respuestasAfectadas": ["TR-PERM-OP-006", "TR-PERM-OP-007", "TR-PERM-FJ-004", "TR-PERM-R-005"]
+    }
+  },
+  {
+    "id": "TR-PERM-SRC-005",
+    "nombre": "DGT — países con convenio de canje",
+    "nombreCorto": "Países con convenio de canje",
+    "tipo": "Información oficial dinámica",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/permisos-extranjeros-y-de-fuerzas-y-cuerpos-de-seguridad/canjes-de-permisos/canjes-de-permisos-extranjeros/",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "TR-PERM-SRC-006",
+    "nombre": "DGT — permisos de conducir extranjeros",
+    "nombreCorto": "Permisos extranjeros en España",
+    "tipo": "Información oficial dinámica",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/antes-de-conducir-por-espana/",
+    "estado_vigencia_auditoria": "validado"
+  },
+  {
+    "id": "SP-SRC-CE",
+    "nombre": "Constitución Española",
+    "tipo": "Constitución",
+    "ambito": "Estatal",
+    "organismo": "Cortes Generales",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/c/1978/12/27/(1)/con",
+    "referencias": [
+      "Constitución Española · arts. 17 y 18.2"
+    ]
+  },
+  {
+    "id": "SP-SRC-LO-2-1986",
+    "nombre": "Ley Orgánica 2/1986, de 13 de marzo, de Fuerzas y Cuerpos de Seguridad",
+    "nombreCorto": "Ley de Fuerzas y Cuerpos de Seguridad",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/1986/03/13/2/con",
+    "referencias": [
+      "LO 2/1986 · art. 53"
+    ]
+  },
+  {
+    "id": "SP-SRC-LO-4-2015",
+    "nombre": "Ley Orgánica 4/2015, de 30 de marzo, de protección de la seguridad ciudadana",
+    "nombreCorto": "Ley de protección de la seguridad ciudadana",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/2015/03/30/4/con",
+    "referencias": [
+      "LO 4/2015",
+      "Ley Orgánica 4/2015 · art. 37.2.",
+      "Ley Orgánica 4/2015 · arts. 18, 19.2, 36.10 y 39.1."
+    ]
+  },
+  {
+    "id": "SP-SRC-LECRIM",
+    "nombre": "Real Decreto de 14 de septiembre de 1882 por el que se aprueba la Ley de Enjuiciamiento Criminal",
+    "nombreCorto": "Ley de Enjuiciamiento Criminal",
+    "tipo": "Ley procesal",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de Gracia y Justicia",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/rd/1882/09/14/(1)/con",
+    "estado_vigencia_auditoria": "vigente",
+    "preceptos": [
+      "105",
+      "490",
+      "492",
+      "493",
+      "495"
+    ],
+    "uso": "Procedibilidad, flagrancia y valoración individualizada de la detención.",
+    "referencias": [
+      "LECrim"
+    ]
+  },
+  {
+    "id": "SP-SRC-LO-1-2004",
+    "nombre": "Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género",
+    "nombreCorto": "LO 1/2004 de violencia de género",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/2004/12/28/1/con",
+    "estado_vigencia_auditoria": "vigente",
+    "preceptos": [
+      "1"
+    ],
+    "uso": "Delimitación del ámbito de violencia de género por sexo y relación de pareja o expareja, aun sin convivencia.",
+    "referencias": [
+      "LO 1/2004",
+      "LO 1/2004 · art. 1"
+    ]
+  },
+  {
+    "id": "SP-SRC-LO-10-2022",
+    "nombre": "Ley Orgánica 10/2022, de 6 de septiembre, de garantía integral de la libertad sexual",
+    "nombreCorto": "LO 10/2022 de libertad sexual",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/2022/09/06/10/con",
+    "estado_vigencia_auditoria": "vigente",
+    "uso": "Marco integral de protección y atención frente a las violencias sexuales.",
+    "referencias": [
+      "LO 10/2022"
+    ]
+  },
+  {
+    "id": "SP-SRC-LO-1-2025",
+    "nombre": "Ley Orgánica 1/2025, de 2 de enero, de medidas en materia de eficiencia del Servicio Público de Justicia",
+    "nombreCorto": "LO 1/2025 de eficiencia judicial",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/2025/01/02/1/con",
+    "estado_vigencia_auditoria": "vigente",
+    "uso": "Competencia de las Secciones de Violencia sobre la Mujer en delitos sexuales con víctima mujer desde la fecha validada para el proyecto.",
+    "referencias": [
+      "LO 1/2025"
+    ]
+  },
+  {
+    "id": "SP-SRC-LO-1-2026",
+    "nombre": "Ley Orgánica 1/2026, de 8 de abril, en materia de multirreincidencia",
+    "nombreCorto": "LO 1/2026 de multirreincidencia",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/2026/04/08/1",
+    "estado_vigencia_auditoria": "vigente",
+    "preceptos": [
+      "Modificación de los arts. 234, 235, 248 y 250 CP",
+      "Disposición transitoria"
+    ],
+    "uso": "Redacción vigente de reglas de multirreincidencia patrimonial, art. 235.1.10 CP y límite temporal de la reforma para hechos anteriores o continuados.",
+    "referencias": [
+      "LO 1/2026",
+      "multirreincidencia"
+    ]
+  },
+  {
+    "id": "SP-SRC-VIOGEN-2",
+    "nombre": "Sistema VioGén 2 y protocolo operativo vigente de valoración policial del riesgo",
+    "nombreCorto": "VioGén 2 / Protocolo 2025",
+    "tipo": "Protocolo oficial",
+    "ambito": "Estatal",
+    "organismo": "Ministerio del Interior",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/paginas/2025/150125-marlaska-redondo-sistema-viogen-2.aspx",
+    "estado_vigencia_auditoria": "validado para el proyecto",
+    "uso": "Protección y valoración policial del riesgo, separadas de la decisión procesal de detención.",
+    "referencias": [
+      "VioGén 2",
+      "Protocolo 2025"
+    ]
+  },
+  {
+    "id": "SP-SRC-SES-10-2025",
+    "nombre": "Instrucción SES 10/2025, actualización del procedimiento integral de la detención policial",
+    "nombreCorto": "Instrucción SES 10/2025",
+    "tipo": "Instrucción",
+    "ambito": "Estatal",
+    "organismo": "Secretaría de Estado de Seguridad",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.interior.gob.es/opencms/documentacion/Portal-de-Transparencia/ResolucionesDenegatorias_2025/4T/001-108163.pdf",
+    "consultaPendiente": "Interior confirma la Instrucción SES 10/2025, de 15/09/2025, sobre detención policial. La resolución enlazada no contiene el texto íntegro de la instrucción.",
+    "verificacionDocumental": {
+      "documento": "Referencia oficial a la Instrucción SES 10/2025 en resolución de transparencia 001-108163",
+      "versionOFecha": "Instrucción de 15/09/2025; referencia cotejada 30/10/2026",
+      "procedencia": "Ministerio del Interior, resolución de la Dirección General de la Policía",
+      "acceso": "referencia_oficial_parcial",
+      "alcance": "Confirma denominación y objeto sobre detención policial, no su articulado. Los derechos mostrados se apoyan en LECrim y LO 5/2000; no se atribuyen requisitos adicionales ni el protocolo VioGén a este documento.",
+      "respuestasAfectadas": ["Contenido transversal de Seguridad Pública: garantías de detención"]
+    },
+    "referencias": [
+      "Instrucción SES 10/2025"
+    ]
+  },
+  {
+    "id": "SP-SRC-FGE-CIRCULAR-1-2015",
+    "nombre": "Circular 1/2015, de 19 de junio, sobre pautas para el ejercicio de la acción penal en relación con los delitos leves tras la reforma penal operada por la Ley Orgánica 1/2015",
+    "nombreCorto": "Circular FGE 1/2015 · delitos leves",
+    "tipo": "Circular",
+    "ambito": "Estatal",
+    "organismo": "Fiscalía General del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/buscar/doc.php?id=FIS-C-2015-00001",
+    "estado_vigencia_auditoria": "fuente oficial BOE verificada",
+    "preceptos": [
+      "3.3"
+    ],
+    "uso": "Criterio de clasificación de penas compuestas, conjuntas o alternativas: el apartado 3.3 exige que todas incluyan tramo leve para integrar delito leve."
+  },
+  {
+    "id": "SP-SRC-RD-137-1993",
+    "nombre": "Real Decreto 137/1993, de 29 de enero, por el que se aprueba el Reglamento de Armas",
+    "nombreCorto": "Reglamento de Armas",
+    "tipo": "Real decreto / reglamento estatal",
+    "ambito": "Estatal",
+    "organismo": "Ministerio del Interior",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/rd/1993/01/29/137/con",
+    "referencias": [
+      "Real Decreto 137/1993, Reglamento de Armas · arts. 4.1.f, 5.3, 146 y 147."
+    ]
+  },
+  {
+    "id": "SP-SRC-STC-24-2004",
+    "nombre": "Sentencia del Tribunal Constitucional 24/2004, de 24 de febrero",
+    "nombreCorto": "STC 24/2004",
+    "tipo": "Jurisprudencia constitucional",
+    "ambito": "Estatal",
+    "organismo": "Tribunal Constitucional",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://hj.tribunalconstitucional.es/es-ES/Resolucion/Show/5029",
+    "referencias": [
+      "STC 24/2004, de 24 de febrero."
+    ]
+  },
+  {
+    "id": "SP-SRC-STC-51-2005",
+    "nombre": "Sentencia del Tribunal Constitucional 51/2005, de 14 de marzo",
+    "nombreCorto": "STC 51/2005",
+    "tipo": "Jurisprudencia constitucional",
+    "ambito": "Estatal",
+    "organismo": "Tribunal Constitucional",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://hj.tribunalconstitucional.es/es-ES/Resolucion/Show/5311",
+    "referencias": [
+      "STC 51/2005, de 14 de marzo."
+    ]
+  },
+  {
+    "id": "SP-SRC-STS-312-2003",
+    "nombre": "Sentencia del Tribunal Supremo 312/2003, de 5 de marzo",
+    "nombreCorto": "STS 312/2003",
+    "tipo": "Jurisprudencia",
+    "ambito": "Estatal",
+    "organismo": "Tribunal Supremo",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.poderjudicial.es/search/AN/openDocument/c5ffc75b3ed145d8/20030516",
+    "referencias": [
+      "STS 312/2003, de 5 de marzo."
+    ]
+  },
+  {
+    "id": "ALC-SRC-RGC",
+    "nombre": "Real Decreto 1428/2003, de 21 de noviembre, Reglamento General de Circulación",
+    "nombreCorto": "Reglamento General de Circulación",
+    "tipo": "Real decreto / reglamento estatal",
+    "ambito": "Estatal",
+    "organismo": "Ministerio del Interior",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2003/11/21/1428/con",
+    "preceptos": [
+      "20",
+      "20.1",
+      "20.2",
+      "20.3",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "uso": "Límites de aire espirado, práctica de pruebas, diligencias e inmovilización."
+  },
+  {
+    "id": "ALC-SRC-ICT-155-2020",
+    "nombre": "Orden ICT/155/2020, de 7 de febrero",
+    "nombreCorto": "Orden de control metrológico de etilómetros",
+    "tipo": "Orden",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de Industria, Comercio y Turismo",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/o/2020/02/07/ict155/con",
+    "preceptos": [
+      "Anexo XIII, apartados 1 a 6 y apéndices III-IV"
+    ],
+    "uso": "Control metrológico de etilómetros y remisión a OIML R 126 vigente."
+  },
+  {
+    "id": "ALC-SRC-OIML-R126",
+    "nombre": "OIML R 126-1:2021",
+    "tipo": "Recomendación metrológica internacional",
+    "ambito": "Internacional",
+    "organismo": "Organisation Internationale de Métrologie Légale",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.oiml.org/en/files/pdf_r/r126-e21.pdf",
+    "preceptos": [
+      "6.3",
+      "6.6.1",
+      "6.6.2"
+    ],
+    "uso": "EMP vigentes y escala/decimales de analizadores evidenciales."
+  },
+  {
+    "id": "ALC-SRC-TS-EMP",
+    "nombre": "SSTS 788/2023 y 789/2023, de 25 de octubre, Sala Segunda",
+    "nombreCorto": "SSTS 788/2023 y 789/2023",
+    "tipo": "Jurisprudencia",
+    "ambito": "Estatal",
+    "organismo": "Tribunal Supremo",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.poderjudicial.es/search/AN/openDocument/7f5addb0f7223ea0a0a8778d75e36f0d/20231110",
+    "preceptos": [
+      "STS 789/2023",
+      "ROJ STS 4441/2023",
+      "ECLI:ES:TS:2023:4441",
+      "STS 788/2023 · ROJ STS 4596/2023 · ECLI:ES:TS:2023:4596"
+    ],
+    "enlacesAdicionales": [
+      {
+        "titulo": "Consultar STS 788/2023",
+        "url": "https://www.poderjudicial.es/search/AN/openDocument/c1742cf11d548706a0a8778d75e36f0d/20231117"
+      }
+    ],
+    "uso": "Redondeo ordinario a dos decimales del valor corregido exacto para valorar el umbral penal objetivo."
+  },
+  {
+    "id": "ALC-SRC-STS-210-2017",
+    "nombre": "STS 210/2017, Sala Segunda, Pleno",
+    "tipo": "Jurisprudencia",
+    "ambito": "Estatal",
+    "organismo": "Tribunal Supremo",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.poderjudicial.es/search/AN/openDocument/f2637e53e8868f71/20170403",
+    "uso": "La negativa a la segunda medición legalmente exigida puede integrar el art. 383 CP."
+  },
+  {
+    "id": "ALC-SRC-DGT-ALCOHOL",
+    "nombre": "DGT — información oficial de tasas de alcohol, julio de 2026",
+    "nombreCorto": "Tasas de alcohol DGT",
+    "tipo": "Información oficial",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.dgt.es/comunicacion/notas-de-prensa/20260713-intensificacion-controles-alcohol-drogas",
+    "uso": "Referencia de límites vigentes aportada por el paquete validado."
+  },
+  {
+    "id": "ALC-SRC-FISCALIA-VMP",
+    "nombre": "Fiscalía de Seguridad Vial — Dictamen 2/2021",
+    "nombreCorto": "Dictamen 2/2021 sobre VMP",
+    "tipo": "Criterio interpretativo oficial",
+    "ambito": "Estatal",
+    "organismo": "Fiscalía General del Estado",
+    "grupoBiblioteca": "seguridad_vial",
+    "consultaPendiente": "La memoria oficial enlazada confirma el Dictamen 2/2021, pero no reproduce su texto íntegro. El enlace anterior a la nota redirige a autenticación; continúa pendiente el dictamen completo.",
+    "urlOficial": "https://www.fiscal.es/memorias/memoria2022/FISCALIA_SITE/capitulo_III/cap_III_5_2.html",
+    "uso": "Referencia interpretativa contextual sobre VMP; no sustituye la clasificación técnica ni el texto normativo aplicable.",
+    "verificacionDocumental": {
+      "documento": "Memoria FGE 2022, capítulo III, apartado 5.2: referencia al Dictamen 2/2021",
+      "versionOFecha": "Memoria 2022; comprobación 30/10/2026",
+      "procedencia": "Fiscalía General del Estado",
+      "acceso": "referencia_oficial_parcial",
+      "alcance": "La memoria confirma existencia y objeto del dictamen; no contiene su texto íntegro. El enlace anterior a la nota de prensa redirige a autenticación y no se ofrece como acceso documental abierto.",
+      "respuestasAfectadas": ["Herramienta de alcoholemia", "Guía VMP"]
+    }
+  },
+  {
+    "id": "ALC-SRC-DGT-VMP-2019",
+    "nombre": "DGT — Instrucción 2019/S-149 TV-108",
+    "nombreCorto": "Instrucción DGT 2019/S-149",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/S-sanciones/Intruccion-VMP-y-otros-vehiculos-ligeros.pdf",
+    "uso": "EPAC como bicicleta y VMP sin detracción de puntos."
+  },
+  {
+    "id": "ALC-SRC-DGT-14S134",
+    "nombre": "DGT — Instrucción 14/S-134",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/S-sanciones/14-S-134-Denuncia-sancion-y-detraccion-de-puntos-en-infracciones-de-alcohol.pdf",
+    "preceptos": [
+      "Denuncia, sanción y detracción de puntos en infracciones de alcohol"
+    ],
+    "uso": "El EMP determina la procedencia de la denuncia; la tasa del ticket se consigna en el boletín y sirve de referencia para sanción y puntos."
+  },
+  {
+    "id": "PA-URB-SRC-TRLOTUP",
+    "nombre": "Decreto Legislativo 1/2021, de 18 de junio, del Consell, texto refundido de la Ley de ordenación del territorio, urbanismo y paisaje",
+    "nombreCorto": "TRLOTUP — Decreto Legislativo 1/2021",
+    "tipo": "Decreto legislativo",
+    "ambito": "Comunitat Valenciana",
+    "organismo": "Consell de la Generalitat Valenciana",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://www.boe.es/buscar/act.php?id=DOGV-r-2021-90283",
+    "estado_vigencia_auditoria": "texto consolidado",
+    "preceptos": [
+      "232",
+      "233",
+      "241",
+      "252",
+      "260",
+      "289",
+      "290"
+    ],
+    "uso": "Marco de títulos urbanísticos, suspensión, restauración e inspección; delimita la colaboración policial sin sustituir la valoración técnica."
+  },
+  {
+    "id": "PA-URB-SRC-DR-OBRAS-TORRENT",
+    "nombre": "Ayuntamiento de Torrent — Obras sujetas a declaración responsable",
+    "nombreCorto": "Declaración responsable de obras — Torrent",
+    "tipo": "Trámite municipal",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://torrent.es/tramites/obras-sujetas-a-declaracion-responsable/",
+    "estado_vigencia_auditoria": "fuente oficial consultable",
+    "uso": "Comprobación de la posible existencia de declaración responsable para obras."
+  },
+  {
+    "id": "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+    "nombre": "Ayuntamiento de Torrent — Licencia urbanística de edificación (obra mayor)",
+    "nombreCorto": "Licencia urbanística de edificación — Torrent",
+    "tipo": "Trámite municipal",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://torrent.es/tramites/licencia-urbanistica-de-edificacion-obra-mayor/",
+    "estado_vigencia_auditoria": "fuente oficial consultable",
+    "uso": "Comprobación de títulos municipales relativos a obras de edificación."
+  },
+  {
+    "id": "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+    "nombre": "Ayuntamiento de Torrent — Ocupación de la vía pública",
+    "nombreCorto": "Ocupación de la vía pública — Torrent",
+    "tipo": "Trámite municipal",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://torrent.es/tramites/ocupacion-de-la-via-publica/",
+    "estado_vigencia_auditoria": "fuente oficial consultable",
+    "uso": "Comprobación administrativa de autorizaciones de ocupación de la vía pública."
+  },
+  {
+    "id": "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+    "nombre": "Ayuntamiento de Torrent — Licencia de obras que afecte a dominio público, subsuelo o vuelo",
+    "nombreCorto": "Obras en dominio público — Torrent",
+    "tipo": "Trámite municipal",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "policia_administrativa",
+    "urlOficial": "https://torrent.es/tramites/licencia-de-obra-que-afecte-a-dominio-publico-canalizaciones-instalacion-de-tendidos-aereos-obras-en-via-publica/",
+    "estado_vigencia_auditoria": "fuente oficial consultable",
+    "uso": "Comprobación administrativa de obras en vía pública, canalizaciones, subsuelo y vuelo."
+  },
+  {
+    "id": "TR-VMP-SRC-RD518-2026",
+    "nombre": "Real Decreto 518/2026, de 24 de junio, de protección de usuarios vulnerables de la vía",
+    "nombreCorto": "RD 518/2026",
+    "tipo": "Real decreto",
+    "ambito": "Estatal",
+    "organismo": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+    "grupoBiblioteca": "seguridad_vial",
+    "urlOficial": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+    "estado_vigencia_auditoria": "vigente desde 01/10/2026",
+    "uso": "Modificación del Reglamento General de Circulación: arts. 38.4, 118.3 y 4, 151 a 155 y disposición transitoria tercera."
+  },
+  {
+    "id": "TR-VMP-SRC-SANC-2026-27",
+    "nombre": "Instrucción DGT SANC 2026/27 — RD 518/2026 y relación de infracciones",
+    "nombreCorto": "Instrucción SANC 2026/27",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "PDF original aportado; publicación pública no localizada",
+    "uso": "Anexo de altas y bajas ARCI para la reforma de usuarios vulnerables."
+  },
+  {
+    "id": "TR-VMP-SRC-SANC-2026-25",
+    "nombre": "Instrucción DGT SANC 2026/25 — calzado cerrado y guantes",
+    "nombreCorto": "Instrucción SANC 2026/25",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "PDF original aportado; publicación pública no localizada",
+    "uso": "Consulta documental de cambios sobre calzado cerrado y guantes."
+  },
+  {
+    "id": "TR-VMP-SRC-MOV-2026-28",
+    "nombre": "Instrucción DGT MOV 2026/28 — semáforos en pasos para peatones",
+    "nombreCorto": "Instrucción MOV 2026/28",
+    "tipo": "Instrucción DGT",
+    "ambito": "Estatal",
+    "organismo": "Dirección General de Tráfico",
+    "grupoBiblioteca": "seguridad_vial",
+    "estado_vigencia_auditoria": "PDF original aportado; publicación pública no localizada",
+    "uso": "Criterio sobre la coincidencia de luz amarilla intermitente para vehículos y luz verde no intermitente para peatones; posibles excepciones justificadas mediante informe técnico municipal."
+  },
+  {
+    "id": "PA-URB-SRC-ZANJAS-CALAS-TORRENT",
+    "nombre": "Ordenanza municipal reguladora de zanjas y calas en la vía pública de Torrent",
+    "nombreCorto": "Ordenanza de zanjas y calas — Torrent",
+    "tipo": "Ordenanza municipal",
+    "ambito": "Torrent",
+    "organismo": "Ayuntamiento de Torrent",
+    "grupoBiblioteca": "ordenanzas_municipales",
+    "urlOficial": "https://torrent.es/normativas/ordenanza-de-zanjas-y-calas-via-publica/",
+    "estado_vigencia_auditoria": "fuente oficial consultable",
+    "uso": "Condiciones municipales aplicables a zanjas, calas y obras que afectan al dominio público."
+  },
+  {
+    "id": "SP-SRC-LO-5-2000",
+    "nombre": "Ley Orgánica 5/2000, de 12 de enero, reguladora de la responsabilidad penal de los menores",
+    "nombreCorto": "Ley de responsabilidad penal de los menores",
+    "tipo": "Ley orgánica",
+    "ambito": "Estatal",
+    "organismo": "Jefatura del Estado",
+    "grupoBiblioteca": "seguridad_publica",
+    "urlOficial": "https://www.boe.es/eli/es/lo/2000/01/12/5/con",
+    "estado_vigencia_auditoria": "vigente",
+    "preceptos": ["1", "3", "17"],
+    "uso": "Tramos de edad, protección de menores de 14 años y garantías de la detención de 14 a 17 años.",
+    "referencias": ["LO 5/2000", "responsabilidad penal de los menores"]
+  }
+]
