@@ -4,7 +4,7 @@
 
 Supabase registró seis POST 502 de `consultar-fichas` entre las 12:13:08 y las 18:51:20, hora de Madrid. Uno correspondió a la versión 4 y cinco a la versión 5. El último fue en la versión 5, duró 2218 ms y consta con `EDGE_FUNCTION_ERROR`. El registro de Auth inmediatamente anterior devolvió HTTP 200 al consultar la sesión. Los registros de la función en esa ventana no contienen un error de aplicación que identifique la etapa o el estado de Gemini. [Registros de Edge Functions](https://supabase.com/dashboard/project/fykjtidlqkqmlyiuyugl/functions/consultar-fichas/logs)
 
-El código desplegado recoge las excepciones HTTP, de conexión, de formato y de selección en un único `catch` que devuelve 502, salvo excepciones expresas de cuota o configuración. Una ficha desconocida o duplicada abortaba todo el turno. Una aclaración cuyo índice no era válido o ya se había enunciado podía sustituir todas las fichas del turno por una abstención. Los registros históricos no permiten atribuir el incidente a un rechazo de Gemini, a una salida truncada, a JSON inválido o a referencias inválidas. Los 2218 ms de la última ejecución quedan por debajo del timeout local de 20 segundos.
+El código desplegado recoge las excepciones HTTP, de conexión, de formato y de selección en un único `catch` que devuelve 502, salvo excepciones expresas de cuota o configuración. Una ficha desconocida o duplicada abortaba todo el turno. Una aclaración cuyo índice no era válido o ya se había enunciado podía sustituir todas las fichas del turno por una abstención. Los registros históricos no permiten atribuir el incidente a un rechazo de Gemini, a una salida truncada, a JSON inválido o a referencias inválidas. Los 2218 ms de la última ejecución quedan por debajo del timeout local de 20 segundos. Al repetir la recuperación con el código y el índice empaquetados en la v5 desplegada, ambas fichas estaban entre las seis candidatas. La de identificación aparecía primera y la de vacunación quinta, acompañadas de cuatro fichas de menor pertinencia. Esa prueba tampoco reproduce la salida histórica de Gemini.
 
 ## Contrato de respuesta y diagnóstico
 
@@ -22,6 +22,7 @@ La batería contiene 36 supuestos ficticios y 41 turnos, con hechos concurrentes
 | --- | --- |
 | Recuperación contra el catálogo publicado en la base de código | 36/36 supuestos y 41 turnos |
 | Pruebas del backend y del contrato, con fallos y salidas simulados | 12/12 |
+| Validación de la entrada empaquetada de la Edge Function | `deno check` correcto en Deno 2.1.4 |
 | Pruebas de la aplicación base con el cambio de interfaz | 538/538 y exportación estática completada |
 | Interfaz en Chromium con respuestas HTTP controladas | 4/4: 502 de la versión anterior, catálogo del backend, sesión caducada y respuesta parcial |
 | Consulta real a `gemini-3.1-flash-lite` | Pendiente. El entorno de auditoría no tiene una credencial de nivel gratuito verificada. Se realizaron 0 llamadas. |
