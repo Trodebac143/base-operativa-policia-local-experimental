@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Trodebac143/base-operativa-policia-local
-          ref: 973baee846d6e180173d349adcf6d9c52c2124ba
+          ref: experimental/ia-gemini
           path: base
           persist-credentials: false
       - name: Aplicar los cambios exclusivos del piloto

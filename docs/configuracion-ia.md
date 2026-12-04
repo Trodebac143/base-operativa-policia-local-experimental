@@ -1,6 +1,6 @@
 # Configuración de IA en Supabase
 
-El backend multiproveedor de `consultar-fichas` se mantiene en la rama `backend/consultar-fichas` de `Trodebac143/base-operativa-policia-local-experimental`. La rama `main` de ese repositorio conserva la automatización de Pages. La interfaz y el contenido operativo proceden de `experimental/ia-gemini` del repositorio original. Los cambios de interfaz del piloto se guardan en `frontend/asistente.patch` y se aplican sobre el commit comprobado `973baee846d6e180173d349adcf6d9c52c2124ba`.
+El backend multiproveedor de `consultar-fichas` se mantiene en la rama `backend/consultar-fichas` de `Trodebac143/base-operativa-policia-local-experimental`. La rama `main` de ese repositorio conserva la automatización de Pages. La interfaz y el contenido operativo proceden de `experimental/ia-gemini` del repositorio original. Los cambios de interfaz del piloto se guardan en `frontend/asistente.patch` y se aplican sobre la rama de referencia al compilar Pages. La revisión utilizada en esta auditoría fue `973baee846d6e180173d349adcf6d9c52c2124ba`.
 
 ## Selección y restauración
 
