@@ -1,6 +1,7 @@
 import { createRetriever, groundedReply } from "./retrieval.mjs";
 
 import { questions } from "./assistant-contract.mjs";
+import { ProviderError, providerDiagnostic } from "./provider-http.mjs";
 
 export function buildCatalog(cases) {
   const traffic = new Set(["seguridad_vial_itv", "seguridad_vial_seguro", "seguridad_vial_permisos"]);
@@ -44,18 +45,25 @@ async function readConversation(request) {
 }
 
 export function validateSelection(output, catalog) {
-  if (output?.kind === "clarify" && Object.hasOwn(questions, output.question)) {
+  if (output?.kind === "clarify" && typeof output.question === "string" && Object.hasOwn(questions, output.question)) {
     return { kind: "clarify", question: questions[output.question] };
   }
   if (output?.kind === "none") return { kind: "none" };
-  if (output?.kind === "matches" && Array.isArray(output.ids) && output.ids.length >= 1 && output.ids.length <= 3 &&
-      output.ids.every((id) => catalog.some((item) => item.id === id))) {
-    return { kind: "matches", ids: [...new Set(output.ids)] };
+  if (output?.kind === "matches" && Array.isArray(output.ids)) {
+    const known = new Set(catalog.map(({ id }) => id));
+    const ids = [...new Set(output.ids)].filter((id) => known.has(id)).slice(0, 3);
+    if (ids.length) return { kind: "matches", ids, ...(ids.length !== output.ids.length && { partial: true }) };
   }
-  throw new Error("invalid_provider_selection");
+  throw new ProviderError("provider_invalid_selection");
 }
 
-export function createHandler({ origins, authorize, select, catalog, knowledge = [], answer, providerStatus, retrieve = createRetriever(knowledge) }) {
+export function createHandler({
+  origins, authorize, select, catalog, knowledge = [], answer, providerStatus, log = console.warn,
+  retrieve = createRetriever(knowledge), now = Date.now,
+}) {
+  const local = createRetriever(knowledge.length ? knowledge : catalog.map(({ id, titulo, categoria, palabras_clave }) => ({
+    id, title: titulo, category: categoria, keywords: palabras_clave, checks: [], warnings: [],
+  })));
   const lastRequest = new Map();
   return async (request) => {
     const origin = request.headers.get("origin");
@@ -71,6 +79,11 @@ export function createHandler({ origins, authorize, select, catalog, knowledge =
     if (request.method !== "POST") return reply({ error: "method" }, 405);
     const token = request.headers.get("authorization")?.match(/^Bearer (\S{1,8192})$/i)?.[1];
     if (!token) return reply({ error: "unauthorized" }, 401);
+    const requestId = crypto.randomUUID();
+    let stage = "auth";
+    const diagnostic = (code, details = {}) => {
+      log(JSON.stringify({ event: "consultar_fichas", requestId, stage, code, ...details }));
+    };
     try {
       const user = await authorize(token);
       if (!user || user.is_anonymous !== false || user.role !== "authenticated") {
@@ -80,23 +93,62 @@ export function createHandler({ origins, authorize, select, catalog, knowledge =
 
       const conversation = await readConversation(request);
       if (!conversation) return reply({ error: "invalid_input" }, 400);
-      if (conversation.providerStatus) return providerStatus ? reply(providerStatus()) : reply({ error: "invalid_input" }, 400);
-      const now = Date.now();
-      for (const [id, at] of lastRequest) if (now - at >= 3000) lastRequest.delete(id);
+      if (conversation.providerStatus) {
+        stage = "configuration";
+        return providerStatus ? reply(providerStatus()) : reply({ error: "invalid_input" }, 400);
+      }
+      const time = now();
+      for (const [id, at] of lastRequest) if (time - at >= 3000) lastRequest.delete(id);
       if (lastRequest.has(user.id)) return reply({ error: "rate_limit" }, 429);
-      lastRequest.set(user.id, now);
-      if (conversation.history) {
-        const retrieved = await retrieve(conversation.history);
-        if (!retrieved.length) return reply({ kind: "none" });
-        return reply(groundedReply(await answer(conversation.history, retrieved), retrieved, conversation.history));
+      lastRequest.set(user.id, time);
+
+      const history = conversation.history ?? conversation.turns.map((text) => ({ user: text }));
+      let search = retrieve;
+      let retrieved;
+      stage = "retrieval";
+      try {
+        retrieved = await search(history);
+      } catch {
+        diagnostic("catalog_retrieval_failed");
+        search = local;
+        retrieved = local(history);
       }
-      return reply(validateSelection(await select(conversation.turns, catalog), catalog));
+      const fallback = async () => {
+        stage = "catalog_fallback";
+        let suggestions;
+        try {
+          suggestions = await search(history, { limit: 6, candidates: false });
+        } catch {
+          diagnostic("catalog_retrieval_failed");
+          suggestions = local(history, { limit: 6, candidates: false });
+        }
+        return reply({ kind: "catalog", ids: [...new Set(suggestions.map(({ id }) => id))].slice(0, 6), requestId });
+      };
+      if (conversation.history && !retrieved.length) return reply({ kind: "none" });
+      try {
+        stage = "provider";
+        const selected = conversation.history
+          ? await answer(history, retrieved)
+          : await select(conversation.turns, catalog);
+        stage = "grounding";
+        const result = conversation.history
+          ? groundedReply(selected, retrieved, history)
+          : validateSelection(selected, catalog);
+        if (result.partial) diagnostic("provider_partial_selection");
+        return reply(result);
+      } catch (error) {
+        const { code, ...details } = providerDiagnostic(error);
+        diagnostic(code, details);
+        return await fallback();
+      }
     } catch (error) {
-      if (error?.message === "provider_quota") return reply({ error: "provider_quota" }, 429);
-      if (["provider_configuration", "provider_paid_disabled", "provider_credentials_missing"].includes(error?.message)) {
-        return reply({ error: "assistant_configuration" }, 503);
+      const { code, ...details } = providerDiagnostic(error);
+      if (stage === "configuration") {
+        diagnostic(code, details);
+        return reply({ error: "assistant_configuration", requestId }, 503);
       }
-      return reply({ error: "assistant_unavailable" }, 502);
+      diagnostic(stage === "auth" ? "auth_unavailable" : code, details);
+      return reply({ error: stage === "auth" ? "auth_unavailable" : "assistant_unavailable", requestId }, 503);
     }
   };
 }

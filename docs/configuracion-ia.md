@@ -1,6 +1,6 @@
 # Configuración de IA en Supabase
 
-El backend multiproveedor de `consultar-fichas` se mantiene en la rama `backend/consultar-fichas` de `Trodebac143/base-operativa-policia-local-experimental`. La rama `main` de ese repositorio conserva la automatización de Pages. La interfaz y el contenido operativo proceden de `experimental/ia-gemini` del repositorio original. La base de esta actualización fue el backend v4 publicado desde `757bc1d`.
+El backend multiproveedor de `consultar-fichas` se mantiene en la rama `backend/consultar-fichas` de `Trodebac143/base-operativa-policia-local-experimental`. La rama `main` de ese repositorio conserva la automatización de Pages. La interfaz y el contenido operativo proceden de `experimental/ia-gemini` del repositorio original. Los cambios de interfaz del piloto se guardan en `frontend/asistente.patch` y se aplican sobre el commit comprobado `973baee846d6e180173d349adcf6d9c52c2124ba`.
 
 ## Selección y restauración
 
@@ -18,7 +18,7 @@ Google ofrece modalidad gratuita para los modelos admitidos `gemini-3.1-flash-li
 
 El adaptador OpenAI admite `gpt-4.1-mini` y `gpt-4o-mini` mediante Responses API con salida estructurada estricta. Requeriría autorización expresa del propietario, `AI_PROVIDER=openai`, uno de esos modelos, `AI_ALLOW_PAID=true` y una clave válida en `OPENAI_API_KEY`. Durante la implementación se probó solo con respuestas simuladas. [Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs)
 
-`AI_ALLOW_PAID` es un control interno. La facturación y las cuotas de la cuenta se comprueban en el proveedor. Una clave de Gemini con facturación activa puede consumir cuota de pago aunque el modelo figure en la modalidad gratuita. La función devuelve un error de cuota sin cambiar de proveedor o modelo. Conserva el límite por usuario e instancia, el límite de contexto, un máximo de 512 tokens de salida y un timeout de 20 segundos por llamada al modelo.
+`AI_ALLOW_PAID` es un control interno. La facturación y las cuotas de la cuenta se comprueban en el proveedor. Una clave de Gemini con facturación activa puede consumir cuota de pago aunque el modelo figure en la modalidad gratuita. Si el proveedor devuelve un error de cuota, la consulta devuelve sugerencias del catálogo sin cambiar de proveedor o modelo. El límite local por usuario sigue devolviendo HTTP 429 con `rate_limit`. Conserva el límite por usuario e instancia, el límite de contexto, un máximo de 512 tokens de salida y un timeout de 20 segundos por llamada al modelo.
 
 ## Comprobar el modelo activo sin consumir cuota
 
@@ -43,4 +43,4 @@ La función verifica la sesión y el permiso antes de consultar la configuració
 3. Desde el repositorio de este backend, ejecuta `node scripts/empacar-consultar-fichas.mjs /ruta/al/catalog-source.json`. El directorio ignorado `work/consultar-fichas/` contiene la entrada `index.mjs`, sus dependencias y el índice generado.
 4. Despliega esos archivos en `consultar-fichas`. Conserva `verify_jwt=false` en la pasarela y la comprobación de cada token mediante Supabase Auth dentro de la función, incluido el permiso `base_operativa_ia`. Para revertir el código, despliega el paquete anterior a partir del commit de origen indicado en el primer párrafo y su índice.
 
-La batería [consultas-ficticias.json](../tests/consultas-ficticias.json) permite repetir los mismos casos al comparar modelos. Reinicia la conversación entre casos y registra aparte la ficha, la aclaración, las fuentes y el estado de cuota. Usa exclusivamente datos ficticios y fuentes públicas.
+La [auditoría de consultas](auditoria-consultas.md) incluye el diagnóstico del incidente, el contrato de recuperación y los comandos para verificar el piloto.

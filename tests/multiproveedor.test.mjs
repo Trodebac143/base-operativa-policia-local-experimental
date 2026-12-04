@@ -6,11 +6,13 @@ import { createHandler } from "../supabase/functions/consultar-fichas/core.mjs";
 import { configuredProvider } from "../supabase/functions/consultar-fichas/provider.mjs";
 
 const battery = JSON.parse(await readFile(new URL("consultas-ficticias.json", import.meta.url), "utf8"));
-const history = [{ user: battery.find(({ id }) => id === "itv-directa").mensajes[0] }];
+const history = [{ user: battery.find(({ id }) => id === "itv-circulando").turnos[0].mensaje }];
 const item = {
   id: "TR-ITV-OP-001", title: "ITV vencida — circulando", category: "itv", categoryTitle: "ITV",
   keywords: ["itv"], checks: ["Circulación efectiva del vehículo."], warnings: [],
 };
+const { id, title, category, categoryTitle, checks, warnings } = item;
+const providerItem = { id, title, category, categoryTitle, checks, warnings };
 const selection = { kind: "answer", entries: [{ id: item.id, checks: [0] }] };
 const config = (env, fetcher) => configuredProvider((name) => env[name], fetcher);
 const gemini = (value) => Response.json({
@@ -27,9 +29,9 @@ test("Gemini es el valor inicial y el modelo se selecciona solo mediante el back
     const body = JSON.parse(options.body);
     assert.equal(options.headers["x-goog-api-key"], "clave-ficticia");
     assert.equal(body.generationConfig.maxOutputTokens, 512);
-    assert.equal(body.generationConfig.responseSchema.properties.entries.items.type, "OBJECT");
+    assert.equal(body.generationConfig.responseJsonSchema.properties.entries.items.type, "object");
     assert.equal(body.tools, undefined);
-    assert.deepEqual(JSON.parse(body.contents[0].parts[0].text), { history, candidates: [item] });
+    assert.deepEqual(JSON.parse(body.contents[0].parts[0].text), { history, candidates: [providerItem] });
     return gemini(selection);
   };
   const env = { GEMINI_API_KEY: "clave-ficticia" };
@@ -62,7 +64,7 @@ test("OpenAI simulado usa Responses API y el mismo contrato con JSON Schema estr
       assert.equal(body.tools, undefined);
       assert.equal(body.text.format.strict, true);
       assert.equal(body.text.format.type, "json_schema");
-      assert.deepEqual(JSON.parse(body.input), { history, candidates: [item] });
+      assert.deepEqual(JSON.parse(body.input), { history, candidates: [providerItem] });
       const { schema } = body.text.format;
       assert.deepEqual(schema.required, ["kind", "questionId", "check", "entries"]);
       assert.deepEqual(schema.properties.questionId.type, ["string", "null"]);
@@ -95,13 +97,14 @@ function request(payload, token = "autorizado") {
   });
 }
 
-function handler(env, fetcher) {
+function handler(env, fetcher, { log = () => {}, ...overrides } = {}) {
   const provider = () => config(env, fetcher);
   return createHandler({
-    origins: [origin], catalog: [item], knowledge: [item], providerStatus: () => provider().status,
+    origins: [origin], catalog: [item], knowledge: [item], log, providerStatus: () => provider().status,
     authorize: (token) => ({ autorizado: user, anonimo: { ...user, is_anonymous: true },
       denegado: { ...user, app_metadata: {} } })[token],
     ...createAssistantContract((input) => provider().request(input)),
+    ...overrides,
   });
 }
 
@@ -125,31 +128,46 @@ test("ambos adaptadores comparten la validación de referencias y el contrato HT
     const accepted = await service(selection)(request(query));
     assert.deepEqual(await accepted.json(), { kind: "guided", matches: [{ id: item.id, points: item.checks }] });
     const invented = await service({ kind: "answer", entries: [{ id: "ART-999" }] })(request(query));
-    assert.equal(invented.status, 502);
-    assert.deepEqual(await invented.json(), { error: "assistant_unavailable" });
+    assert.equal(invented.status, 200);
+    const fallback = await invented.json();
+    assert.equal(fallback.kind, "catalog");
+    assert.deepEqual(fallback.ids, [item.id]);
+    assert.match(fallback.requestId, /^[a-f0-9-]{36}$/);
     const legacy = await service({ kind: "matches", ids: [item.id] })(request({ turns: [history[0].user] }));
     assert.deepEqual(await legacy.json(), { kind: "matches", ids: [item.id] });
   }
 });
 
-test("cuota, configuración, rechazo e interrupción conservan errores acotados, sin reintentos", async () => {
+test("los fallos conservan diagnóstico acotado y activan el catálogo sin reintentos", async () => {
   const geminiEnv = { GEMINI_API_KEY: "ficticia" };
   const openaiEnv = { AI_PROVIDER: "openai", AI_MODEL: "gpt-4.1-mini", AI_ALLOW_PAID: "true", OPENAI_API_KEY: "ficticia" };
-  for (const [env, reply, status, error, callsExpected] of [
-    [{}, () => assert.fail("Sin credenciales"), 503, "assistant_configuration", 0],
-    [geminiEnv, () => new Response(null, { status: 429 }), 429, "provider_quota", 1],
-    [openaiEnv, () => new Response(null, { status: 429 }), 429, "provider_quota", 1],
-    [openaiEnv, () => Response.json({ status: "incomplete" }), 502, "assistant_unavailable", 1],
+  for (const [env, reply, code, upstreamStatus, callsExpected = 1] of [
+    [{}, () => assert.fail("Sin credenciales"), "provider_credentials_missing", undefined, 0],
+    [geminiEnv, () => new Response("secreto-interno-ficticio", { status: 429 }), "provider_quota", 429],
+    [geminiEnv, () => new Response("secreto-interno-ficticio", { status: 400 }), "provider_request_rejected", 400],
+    [geminiEnv, () => new Response(null, { status: 403 }), "provider_auth", 403],
+    [geminiEnv, () => new Response(null, { status: 404 }), "provider_model_unavailable", 404],
+    [geminiEnv, () => new Response(null, { status: 503 }), "provider_upstream", 503],
+    [geminiEnv, () => new Response("inválido"), "provider_invalid_envelope"],
+    [geminiEnv, () => Response.json({ candidates: [{ finishReason: "MAX_TOKENS" }] }), "provider_truncated"],
+    [geminiEnv, () => Response.json({ promptFeedback: { blockReason: "SAFETY" } }), "provider_blocked"],
+    [geminiEnv, () => Response.json({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "{" }] } }] }), "provider_invalid_json"],
+    [geminiEnv, () => { throw new DOMException("secreto-interno-ficticio", "TimeoutError"); }, "provider_timeout"],
+    [openaiEnv, () => Response.json({ status: "incomplete" }), "provider_incomplete"],
     [openaiEnv, () => Response.json({ status: "completed", output: [{
       role: "assistant", type: "message", content: [{ type: "refusal", refusal: "ficticio" }],
-    }] }), 502, "assistant_unavailable", 1],
-    [geminiEnv, () => { throw new Error("secreto-interno-ficticio"); }, 502, "assistant_unavailable", 1],
+    }] }), "provider_blocked"],
+    [geminiEnv, () => { throw new Error("secreto-interno-ficticio"); }, "provider_network"],
   ]) {
     let calls = 0;
-    const service = handler(env, () => { calls++; return reply(); });
+    const logs = [];
+    const service = handler(env, () => { calls++; return reply(); }, { log: (event) => logs.push(JSON.parse(event)) });
     const response = await service(request({ history }));
-    assert.equal(response.status, status);
-    assert.deepEqual(await response.json(), { error });
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.deepEqual(result, { kind: "catalog", ids: [item.id], requestId: result.requestId });
+    assert.deepEqual(logs, [{ event: "consultar_fichas", stage: "provider", requestId: result.requestId, code,
+      ...(upstreamStatus && { upstreamStatus }) }]);
     assert.equal(calls, callsExpected);
   }
 });
@@ -157,7 +175,84 @@ test("cuota, configuración, rechazo e interrupción conservan errores acotados,
 test("una salida JSON con tipos inválidos se distingue de una abstención válida", async () => {
   const env = { GEMINI_API_KEY: "ficticia" };
   const broken = await handler(env, () => gemini({ kind: "answer", entries: "incorrecto" }))(request({ history }));
-  assert.equal(broken.status, 502);
+  assert.equal((await broken.json()).kind, "catalog");
   const none = await handler(env, () => gemini({ kind: "none" }))(request({ history }));
   assert.deepEqual(await none.json(), { kind: "none" });
+});
+
+test("una ficha o aclaración inválida conserva las fichas y los puntos válidos", async () => {
+  const other = { ...item, id: "TR-SOA-OP-001", title: "Circula sin seguro", category: "seguro", keywords: ["seguro"],
+    checks: ["Consulta oficial del seguro."], result: "Resultado normativo publicado." };
+  const logs = [];
+  const response = await handler({ GEMINI_API_KEY: "ficticia" }, () => gemini({
+    kind: "clarify", questionId: "ART-999", check: 300, entries: [
+      { id: "ART-999", result: true },
+      { id: item.id, checks: [0, 40], result: "texto no permitido" },
+      { id: other.id, result: true, checks: [0] },
+      { id: other.id, checks: [0] },
+    ],
+  }), { knowledge: [item, other], log: (event) => logs.push(JSON.parse(event)) })(request({
+    history: [{ user: "Circula sin seguro y con la ITV vencida." }],
+  }));
+  assert.deepEqual(await response.json(), {
+    kind: "guided", partial: true, matches: [
+      { id: item.id, points: item.checks },
+      { id: other.id, points: other.checks },
+    ],
+  });
+  assert.equal(logs[0].code, "provider_partial_selection");
+});
+
+test("retiene la aclaración pero omite el resultado de su materia y de una ficha condicional", async () => {
+  const other = { ...item, id: "TR-SOA-OP-001", title: "Circula sin seguro", category: "seguro", keywords: ["seguro"],
+    checks: ["Consulta oficial del seguro."], result: "Resultado normativo publicado.", conditional: true };
+  const first = { ...item, result: "Resultado requiere aclaración." };
+  const response = await handler({ GEMINI_API_KEY: "ficticia" }, () => gemini({
+    kind: "clarify", questionId: first.id, check: 0, entries: [
+      { id: first.id, result: true, checks: [0] }, { id: other.id, result: true, checks: [0] },
+    ],
+  }), { knowledge: [first, other] })(request({ history: [{ user: "Circula sin seguro y con la ITV vencida." }] }));
+  assert.deepEqual(await response.json(), {
+    kind: "guided", matches: [{ id: first.id, points: first.checks }, { id: other.id, points: other.checks }],
+    question: `Para precisar el supuesto, ¿qué has comprobado en este punto? ${first.checks[0]}`,
+  });
+});
+
+test("la búsqueda no concede acceso y el límite local no se confunde con la cuota de Gemini", async () => {
+  const service = handler({ GEMINI_API_KEY: "ficticia" }, () => new Response(null, { status: 429 }));
+  assert.equal((await service(request({ history }, ""))).status, 401);
+  assert.equal((await service(request({ history }, "denegado"))).status, 403);
+  assert.equal((await (await service(request({ history }))).json()).kind, "catalog");
+  const limited = await service(request({ history }));
+  assert.equal(limited.status, 429);
+  assert.deepEqual(await limited.json(), { error: "rate_limit" });
+});
+
+test("si falla la recuperación dinámica, usa el índice empaquetado con el mismo contrato", async () => {
+  const logs = [];
+  const service = handler({ GEMINI_API_KEY: "ficticia" }, () => gemini(selection), {
+    retrieve: () => { throw new Error("datos-internos"); },
+    log: (event) => logs.push(JSON.parse(event)),
+  });
+  const reply = await service(request({ history }));
+  assert.deepEqual(await reply.json(), { kind: "guided", matches: [{ id: item.id, points: item.checks }] });
+  assert.deepEqual(logs.map(({ stage, code }) => ({ stage, code })), [{ stage: "retrieval", code: "catalog_retrieval_failed" }]);
+});
+
+test("una actualización de Pages inválida registra el motivo y conserva el catálogo local", async () => {
+  const { cachedRetriever } = await import("../supabase/functions/consultar-fichas/retrieval.mjs");
+  const logs = [];
+  let requests = 0;
+  const retrieve = cachedRetriever([item], {
+    url: "https://example.test/catalog.json",
+    fetcher: async () => {
+      requests++;
+      return Response.json({ knowledge: [{ ...item, result: { private: "contenido-ficticio" } }] });
+    },
+    log: (event) => logs.push(JSON.parse(event)),
+  });
+  const result = await Promise.all([retrieve(history), retrieve(history)]);
+  assert.deepEqual(result, [[item], [item]]);
+  assert.equal(requests, 1);
+  assert.deepEqual(logs, [{ event: "consultar_fichas", stage: "catalog_refresh", code: "catalog_invalid_index" }]);
 });

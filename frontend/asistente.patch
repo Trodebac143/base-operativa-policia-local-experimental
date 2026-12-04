@@ -1,0 +1,198 @@
+diff --git a/app/assistant.tsx b/app/assistant.tsx
+index 8c9ddb4..8d6e95e 100644
+--- a/app/assistant.tsx
++++ b/app/assistant.tsx
+@@ -6,6 +6,7 @@ import { modules } from "@/data/modules";
+ import { operationalToolSearchEntries } from "@/data/operational-tools";
+ import { seguridadPublicaSearchEntries } from "@/data/seguridad-publica";
+ import type { Category, OperationalCase } from "@/data/types";
++import { createCatalogMatcher } from "@/lib/assistant-catalog-match.mjs";
+ import { recognizeAlcoholemia } from "@/lib/assistant-alcoholemia.mjs";
+ import { conversationReply, createTopicIndex, hasPilotAccess, planConsultation } from "@/lib/assistant-conversation.mjs";
+ import "./assistant.css";
+@@ -17,7 +18,8 @@ export const assistantEnabled = Boolean(publishableKey);
+ type BackendReply =
+   | { kind: "none" }
+   | { kind: "clarify"; question: string }
+-  | { kind: "guided"; matches: Array<{ id: string; points: string[] }>; question?: string };
++  | { kind: "guided"; matches: Array<{ id: string; points: string[] }>; question?: string; partial?: boolean }
++  | { kind: "catalog"; ids: string[]; requestId?: string };
+ type Plan = ReturnType<typeof planConsultation>;
+ type Reply = BackendReply | Plan["fallback"] | { kind: "alcoholemia"; reading: string | null };
+
+@@ -34,6 +36,12 @@ type Props = {
+
+ export function Assistant({ cases, categories, openCase, openCategory, openModule, openAlcoholemia }: Props) {
+   const topicIndex = useMemo(() => createTopicIndex({ modules, categories, cases, tools }), [categories, cases]);
++  const catalogMatch = useMemo(() => createCatalogMatcher(cases.filter(({ estado, fuentes }) =>
++    estado === "validado" && fuentes.length).map((item) => ({
++    id: item.id, title: item.titulo, category: item.categoria,
++    categoryTitle: categories.find(({ id }) => id === item.categoria)?.nombre,
++    keywords: item.palabras_clave, checks: item.que_comprobar, guided: false,
++  }))), [cases, categories]);
+   const [token, setToken] = useState("");
+   const [turns, setTurns] = useState<string[]>([]);
+   const [replies, setReplies] = useState<Reply[]>([]);
+@@ -82,6 +90,7 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
+   function replyContext(reply: Reply) {
+     if (reply.kind === "clarify") return reply.question;
+     if (reply.kind === "alcoholemia") return "Ofrecí la calculadora de alcoholemia.";
++    if (reply.kind === "catalog") return "Ofrecí una búsqueda directa en el catálogo.";
+     if (reply.kind === "none") return "No encontré apoyo suficiente en la Base.";
+     if ("subjects" in reply) {
+       return [...reply.subjects.map(({ name }) => name), reply.question].filter(Boolean).join(". ");
+@@ -111,48 +120,95 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
+     setError("");
+     try {
+       const headers = { apikey: publishableKey, Authorization: `Bearer ${token}` };
+-      const response = plan.useModel ? await fetch(`${endpoint}/functions/v1/consultar-fichas`, {
+-        method: "POST",
+-        headers: { ...headers, "Content-Type": "application/json" },
+-        body: JSON.stringify({ history: [
+-          ...turns.slice(start).map((user, index) => ({ user, assistant: replyContext(replies[start + index]) })),
+-          { user: message },
+-        ] }),
+-        signal: AbortSignal.timeout(30000),
+-      }) : await fetch(`${endpoint}/auth/v1/user`, {
+-        headers,
+-        cache: "no-store",
+-        signal: AbortSignal.timeout(10000),
+-      });
+-      if (response.status === 401) {
+-        setToken("");
+-        reset();
+-        setError("La sesión ha caducado. Vuelve a iniciar sesión.");
+-      } else if (response.status === 403 || (!plan.useModel && response.ok && !hasPilotAccess(await response.json()))) {
+-        setError("El acceso al asistente está reservado a las cuentas y entornos autorizados.");
+-      } else if (response.status === 429) {
+-        const failure = await response.json().catch(() => null);
+-        setError(failure?.error === "provider_quota"
+-          ? "Se ha alcanzado la cuota del proveedor. Inténtalo más tarde o consulta los módulos."
+-          : "Espera unos segundos antes de volver a enviar la consulta.");
+-      } else if (!response.ok) {
+-        setError("El asistente no pudo procesar la consulta. Puedes volver a intentarlo o buscar en los módulos.");
++      const history = [
++        ...turns.slice(start).map((user, index) => ({ user, assistant: replyContext(replies[start + index]) })),
++        { user: message },
++      ];
++      async function verifyPilot() {
++        const response = await fetch(`${endpoint}/auth/v1/user`, {
++          headers, cache: "no-store", signal: AbortSignal.timeout(10000),
++        });
++        if (response.status === 401) {
++          setToken("");
++          reset();
++          setError("La sesión ha caducado. Vuelve a iniciar sesión.");
++          return false;
++        }
++        if (response.status === 403 || (response.ok && !hasPilotAccess(await response.json()))) {
++          setError("El acceso al asistente está reservado a las cuentas y entornos autorizados.");
++          return false;
++        }
++        if (!response.ok) setError("No se pudo verificar el acceso al asistente.");
++        return response.ok;
++      }
++
++      let reply: Reply;
++      if (!plan.useModel) {
++        if (!await verifyPilot()) return;
++        reply = plan.fallback;
+       } else {
+-        const reply = plan.useModel ? conversationReply(plan, await response.json() as BackendReply) : plan.fallback;
+-        if (reply.kind === "guided" && !reply.matches.every(({ id }) =>
+-          cases.some((item) => item.id === id) || categories.some((item) => item.id === id))) {
+-          setError("El catálogo del asistente y el de la aplicación tienen versiones diferentes.");
++        const response = await fetch(`${endpoint}/functions/v1/consultar-fichas`, {
++          method: "POST",
++          headers: { ...headers, "Content-Type": "application/json" },
++          body: JSON.stringify({ history }),
++          signal: AbortSignal.timeout(30000),
++        }).catch(() => null);
++        const body = await response?.json().catch(() => null);
++        if (response?.status === 401) {
++          setToken("");
++          reset();
++          setError("La sesión ha caducado. Vuelve a iniciar sesión.");
++          return;
++        }
++        if (response?.status === 403) {
++          setError("El acceso al asistente está reservado a las cuentas y entornos autorizados.");
++          return;
++        }
++        if (response?.status === 429 && body?.error !== "provider_quota") {
++          setError("Espera unos segundos antes de volver a enviar la consulta.");
++          return;
++        }
++        if (response?.ok && body?.kind === "catalog") {
++          const ids = Array.isArray(body.ids) ? body.ids.filter((id: unknown) =>
++            cases.some((item) => item.id === id && item.estado === "validado" && item.fuentes.length) ||
++            categories.some((item) => item.id === id && item.activo)) : [];
++          reply = {
++            kind: "catalog",
++            ids: [...new Set<string>(ids)].slice(0, 6),
++            requestId: typeof body.requestId === "string" && /^[a-f0-9-]{36}$/.test(body.requestId) ? body.requestId : undefined,
++          };
++        } else if (response?.ok && ["guided", "clarify", "none"].includes(body?.kind)) {
++          const result = conversationReply(plan, body as BackendReply);
++          if (result.kind === "guided") {
++            const matches = Array.isArray(result.matches) ? result.matches.filter(({ id }) =>
++              cases.some((item) => item.id === id && item.estado === "validado") ||
++              categories.some((item) => item.id === id && item.activo)) : [];
++            if (!matches.length && !result.question && result.matches?.length) {
++              reply = { kind: "catalog", ids: catalogMatch(history, { limit: 6, candidates: false }).map(({ id }) => id) };
++            } else {
++              reply = { ...result, matches, partial: result.partial || matches.length !== result.matches?.length };
++            }
++          } else {
++            reply = result;
++          }
++        } else if (!response || response.status >= 500 || body?.error === "provider_quota" || response.ok) {
++          // Una caída del backend no sustituye la verificación de la cuenta piloto.
++          if (!await verifyPilot()) return;
++          reply = { kind: "catalog", ids: catalogMatch(history, { limit: 6, candidates: false }).map(({ id }) => id) };
++        } else {
++          setError("El asistente no pudo procesar la consulta. Revisa el supuesto y vuelve a enviarlo.");
+           return;
+         }
+-        setTurns(next);
+-        setReplies([...replies, reply]);
+-        const asked = "question" in reply && reply.question ? [...plan.context.asked, reply.question] : plan.context.asked;
+-        const ids = reply.kind === "guided" && !plan.context.ids.length
+-          ? [...new Set(reply.matches.map(({ id }) => cases.find((item) => item.id === id)?.categoria ?? id))]
+-          : plan.context.ids;
+-        setScope({ start, context: reply.kind === "none" ? null : { ...plan.context, ids, asked } });
+-        setDraft("");
+       }
++
++      setTurns(next);
++      setReplies([...replies, reply]);
++      const asked = "question" in reply && reply.question ? [...plan.context.asked, reply.question] : plan.context.asked;
++      const ids = reply.kind === "guided" && !plan.context.ids.length
++        ? [...new Set(reply.matches.map(({ id }) => cases.find((item) => item.id === id)?.categoria ?? id))]
++        : plan.context.ids;
++      setScope({ start, context: reply.kind === "none" ? null : { ...plan.context, ids, asked } });
++      setDraft("");
+     } catch {
+       setError("No se pudo conectar con el asistente.");
+     } finally {
+@@ -196,9 +252,17 @@ export function Assistant({ cases, categories, openCase, openCategory, openModul
+                 </button>)}
+               </div>
+             </>}
+-            {reply.kind === "guided" && <>
+-              {reply.question && <p>{reply.question}</p>}
+-              {reply.matches.map(({ id, points }) => {
++            {reply.kind === "catalog" && <>
++              <p><strong>Búsqueda directa en el catálogo</strong></p>
++              <p>{reply.ids.length
++                ? "El asistente de IA no está disponible. Estas fichas pueden ayudarte a comprobar el supuesto."
++                : "El asistente de IA no está disponible y la búsqueda directa no ha encontrado fichas relacionadas."}</p>
++              {reply.requestId && <p>Referencia de la consulta <code>{reply.requestId}</code></p>}
++            </>}
++            {reply.kind === "guided" && reply.partial && <p>Respuesta parcial. Revisa las fichas y concreta los hechos pendientes.</p>}
++            {(reply.kind === "guided" || reply.kind === "catalog") && <>
++              {reply.kind === "guided" && reply.question && <p>{reply.question}</p>}
++              {(reply.kind === "guided" ? reply.matches : reply.ids.map((id) => ({ id, points: [] }))).map(({ id, points }) => {
+                 const item = cases.find((entry) => entry.id === id);
+                 const category = categories.find((entry) => entry.id === id);
+                 return <section className="ia-match" key={id}>

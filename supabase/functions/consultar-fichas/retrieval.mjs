@@ -1,51 +1,7 @@
-const stop = new Set("que cual como por para con sin una uno del las los este esta esto caso supuesto puede tengo hay sobre dice fue eran estaba estaban hacer dime quiero necesito hecho ficticio ficticia".split(" "));
+import { createCatalogMatcher } from "./catalog-match.mjs";
+import { ProviderError } from "./provider-http.mjs";
 
-function terms(text) {
-  return new Set(text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-    .match(/[a-z0-9]{3,}/g)?.filter((word) => !stop.has(word)).map((word) => {
-      if (word.length >= 5 && word.endsWith("s")) word = word.slice(0, -1);
-      return word.length >= 7 ? word.slice(0, 6) : word;
-    }) ?? []);
-}
-
-function overlap(left, right) {
-  let count = 0;
-  for (const word of left) if (right.has(word)) count++;
-  return count;
-}
-
-export function createRetriever(catalog) {
-  const searchable = catalog.map((entry) => ({
-    entry,
-    strong: terms([entry.title, ...entry.keywords].join(" ")),
-    weak: terms([entry.categoryTitle, ...entry.checks].join(" ")),
-  }));
-
-  return (history) => {
-    const current = terms(history.at(-1).user);
-    const previous = terms(history.slice(0, -1).map(({ user }) => user).join(" "));
-    const context = terms(history.at(-2)?.assistant ?? "");
-    const candidates = searchable.map(({ entry, strong, weak }) => ({
-      entry,
-      score: 6 * overlap(current, strong) + 2 * overlap(current, weak) +
-        3 * overlap(previous, strong) + overlap(previous, weak) + Number(overlap(context, strong) >= 2),
-    })).filter(({ score }) => score >= 3).sort((a, b) => b.score - a.score);
-
-    const counts = new Map();
-    const selected = [];
-    let size = 0;
-    for (const { entry } of candidates) {
-      if ((counts.get(entry.category) ?? 0) >= 3) continue;
-      const length = JSON.stringify(entry).length;
-      if (size + length > 36000) continue;
-      selected.push(entry);
-      counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
-      size += length;
-      if (selected.length === 6) break;
-    }
-    return selected;
-  };
-}
+export const createRetriever = createCatalogMatcher;
 
 export function clarificationText(check) {
   return `Para precisar el supuesto, ¿qué has comprobado en este punto? ${check}`;
@@ -53,71 +9,110 @@ export function clarificationText(check) {
 
 export function groundedReply(selection, retrieved, history) {
   if (selection?.kind === "none") return { kind: "none" };
-  if (selection?.kind !== "answer" && selection?.kind !== "clarify") throw new Error("invalid_provider_selection");
-  const entries = Array.isArray(selection.entries) ? selection.entries : [];
-  if (entries.length > 4) throw new Error("invalid_provider_selection");
+  if (selection?.kind !== "answer" && selection?.kind !== "clarify") throw new ProviderError("provider_schema");
+  if (selection.entries != null && !Array.isArray(selection.entries)) throw new ProviderError("provider_schema");
+
   const offered = new Map(retrieved.map((entry) => [entry.id, entry]));
   const questionEntry = offered.get(selection.questionId);
-  const check = Number.isInteger(selection.check) ? questionEntry?.checks[selection.check] : undefined;
+  const check = validIndex(selection.check, questionEntry?.checks ?? []) ? questionEntry.checks[selection.check] : undefined;
   const question = check ? clarificationText(check) : undefined;
+  const isClarifying = selection.kind === "clarify";
   const repeated = question && history.some(({ assistant }) => assistant?.includes(question));
-  if (selection.kind === "clarify" && (!question || repeated)) return { kind: "none" };
-  const ids = new Set();
+  const usableQuestion = isClarifying && question && !repeated ? question : undefined;
+  const entries = selection.entries ?? [];
+  let rejected = Number(entries.length > 4) + Number(isClarifying && !usableQuestion);
+  const seen = new Set();
   const matches = [];
   for (const choice of entries) {
+    if (matches.length >= 4) break;
     const entry = offered.get(choice?.id);
-    if (!entry || ids.has(entry.id)) throw new Error("invalid_provider_selection");
-    ids.add(entry.id);
-    // An unresolved condition prevents presenting a result for the affected entry.
-    const result = choice.result === true && !entry.guided && !entry.conditional &&
-      !(selection.kind === "clarify" && questionEntry.category === entry.category);
+    if (!entry || seen.has(entry.id)) {
+      rejected++;
+      continue;
+    }
+    const checks = checkedIndices(choice.checks, entry.checks);
+    const warnings = checkedIndices(choice.warnings, entry.warnings);
+    const invalid = checks.invalid || warnings.invalid || (choice.result != null && typeof choice.result !== "boolean");
+    if (invalid) {
+      rejected++;
+      if (!checks.points.length && !warnings.points.length) continue;
+    }
+    seen.add(entry.id);
+    // Una aclaración inválida o pendiente nunca habilita el resultado de la materia afectada.
+    const result = choice.result === true && !invalid && !entry.guided && !entry.conditional &&
+      (!isClarifying || (questionEntry && questionEntry.category !== entry.category));
     const points = [
       ...(result && entry.result ? [entry.result] : []),
-      ...indices(choice.checks, entry.checks),
-      ...indices(choice.warnings, entry.warnings),
+      ...checks.points,
+      ...warnings.points,
     ];
     matches.push({ id: entry.id, points: [...new Set(points)].slice(0, 4) });
   }
-  if (selection.kind === "clarify") return { kind: "guided", matches, question };
-  return matches.length ? { kind: "guided", matches } : { kind: "none" };
+  if (!matches.length && !usableQuestion) throw new ProviderError("provider_invalid_selection");
+  return { kind: "guided", matches, ...(usableQuestion && { question: usableQuestion }), ...(rejected > 0 && { partial: true }) };
 }
 
-function indices(values, options) {
-  return Array.isArray(values) ? values.slice(0, 2).flatMap((value) =>
-    Number.isInteger(value) && typeof options[value] === "string" ? [options[value]] : []) : [];
+function validIndex(value, options) {
+  return Number.isInteger(value) && value >= 0 && typeof options[value] === "string" && Boolean(options[value].trim());
 }
 
-export function cachedRetriever(initial, { url, fetcher = fetch, now = Date.now }) {
-  let retrieve = createRetriever(initial);
+function checkedIndices(values, options) {
+  if (values == null) return { points: [], invalid: false };
+  if (!Array.isArray(values)) return { points: [], invalid: true };
+  const valid = values.slice(0, 2).filter((value) => validIndex(value, options));
+  return { points: valid.map((value) => options[value]), invalid: valid.length !== values.length };
+}
+
+export function cachedRetriever(initial, { url, fetcher = fetch, now = Date.now, log = console.warn }) {
+  let retrieve = createCatalogMatcher(initial);
   let refreshAfter = 0;
   let etag = "";
   let pending;
-  return async (history) => {
+  const report = (code, details = {}) => log(JSON.stringify({
+    event: "consultar_fichas", stage: "catalog_refresh", code, ...details,
+  }));
+  return async (history, options) => {
     if (now() >= refreshAfter) {
       pending ??= (async () => {
+        const signal = AbortSignal.timeout(2500);
         try {
           const headers = etag ? { "If-None-Match": etag } : {};
-          const response = await fetcher(url, { headers, redirect: "error", signal: AbortSignal.timeout(2500) });
+          const response = await fetcher(url, { headers, redirect: "error", signal });
           if (response.status === 304) return;
-          if (!response.ok) return;
+          if (!response.ok) {
+            report("catalog_http_error", { upstreamStatus: response.status });
+            return;
+          }
           const body = await response.text();
-          if (body.length > 2000000) return;
-          const { knowledge } = JSON.parse(body);
+          let knowledge;
+          try {
+            if (body.length <= 2000000) ({ knowledge } = JSON.parse(body));
+          } catch {
+            // La copia empaquetada o la última actualización válida siguen disponibles.
+          }
           if (!Array.isArray(knowledge) || !knowledge.length || knowledge.length > 2000 ||
             knowledge.some((entry) => !entry || typeof entry.id !== "string" ||
               typeof entry.title !== "string" || typeof entry.category !== "string" ||
+              (entry.categoryTitle != null && typeof entry.categoryTitle !== "string") ||
+              (entry.result != null && typeof entry.result !== "string") ||
+              (entry.guided != null && typeof entry.guided !== "boolean") ||
+              (entry.conditional != null && typeof entry.conditional !== "boolean") ||
               ![entry.keywords, entry.checks, entry.warnings].every((values) =>
-                Array.isArray(values) && values.every((value) => typeof value === "string")))) return;
-          retrieve = createRetriever(knowledge);
+                Array.isArray(values) && values.every((value) => typeof value === "string"))) ||
+            new Set(knowledge.map(({ id }) => id)).size !== knowledge.length) {
+            report("catalog_invalid_index");
+            return;
+          }
+          retrieve = createCatalogMatcher(knowledge);
           etag = response.headers.get("etag") ?? "";
         } catch {
-          // Keep the last working index when Pages is unavailable.
+          report(signal.aborted ? "catalog_timeout" : "catalog_network");
         } finally {
           refreshAfter = now() + 300000;
         }
       })().finally(() => { pending = undefined; });
       await pending;
     }
-    return retrieve(history);
+    return retrieve(history, options);
   };
 }

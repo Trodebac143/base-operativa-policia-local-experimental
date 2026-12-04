@@ -1,14 +1,9 @@
-import { MAX_OUTPUT_TOKENS, parseProviderOutput, postProvider } from "./provider-http.mjs";
+import { MAX_OUTPUT_TOKENS, parseProviderOutput, postProvider, ProviderError } from "./provider-http.mjs";
 
-function geminiSchema(schema) {
-  const { type, properties, items } = schema;
-  return {
-    ...schema,
-    type: type.toUpperCase(),
-    ...(properties && { properties: Object.fromEntries(Object.entries(properties).map(([name, value]) => [name, geminiSchema(value)])) }),
-    ...(items && { items: geminiSchema(items) }),
-  };
-}
+const blocked = new Set([
+  "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII",
+  "IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT", "MODEL_ARMOR",
+]);
 
 export function geminiRequest({ apiKey, model, fetcher = fetch }) {
   return async ({ input, instructions, schema }) => {
@@ -20,13 +15,21 @@ export function geminiRequest({ apiKey, model, fetcher = fetch }) {
         generationConfig: {
           temperature: 0,
           maxOutputTokens: MAX_OUTPUT_TOKENS,
+          thinkingConfig: { thinkingLevel: "MINIMAL" },
           responseMimeType: "application/json",
-          responseSchema: geminiSchema(schema),
+          responseJsonSchema: schema,
         },
       });
     const candidate = result?.candidates?.[0];
-    if (candidate?.finishReason !== "STOP" || !Array.isArray(candidate.content?.parts)) {
-      throw new Error("provider_invalid_response");
+    const reason = candidate?.finishReason;
+    if (reason === "MAX_TOKENS") throw new ProviderError("provider_truncated");
+    if (blocked.has(reason) || (!candidate && result?.promptFeedback?.blockReason &&
+        result.promptFeedback.blockReason !== "BLOCK_REASON_UNSPECIFIED")) {
+      throw new ProviderError("provider_blocked");
+    }
+    if (reason && reason !== "STOP") throw new ProviderError("provider_incomplete");
+    if (reason !== "STOP" || !Array.isArray(candidate?.content?.parts)) {
+      throw new ProviderError("provider_invalid_envelope");
     }
     return parseProviderOutput(candidate.content.parts.filter((part) => !part?.thought).map((part) => part?.text));
   };

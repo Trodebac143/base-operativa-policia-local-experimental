@@ -1,6 +1,8 @@
 import { geminiRequest } from "./gemini.mjs";
 import { openaiRequest } from "./openai.mjs";
 
+import { ProviderError } from "./provider-http.mjs";
+
 const defaultProvider = "gemini";
 const defaultModel = "gemini-3.1-flash-lite";
 
@@ -24,13 +26,13 @@ export function configuredProvider(getEnv, fetcher = fetch) {
   const model = getEnv("AI_MODEL") ?? defaultModel;
   const paidSetting = getEnv("AI_ALLOW_PAID") ?? "false";
   if (!Object.hasOwn(providers, provider) || (paidSetting !== "false" && paidSetting !== "true")) {
-    throw new Error("provider_configuration");
+    throw new ProviderError("provider_configuration");
   }
   const definition = providers[provider];
-  if (!definition.models.has(model)) throw new Error("provider_configuration");
+  if (!definition.models.has(model)) throw new ProviderError("provider_configuration");
   const allowPaid = paidSetting === "true";
-  if (definition.requiresPaid && !allowPaid) throw new Error("provider_paid_disabled");
+  if (definition.requiresPaid && !allowPaid) throw new ProviderError("provider_paid_disabled");
   const apiKey = getEnv(definition.secret)?.trim();
-  if (!apiKey) throw new Error("provider_credentials_missing");
+  if (!apiKey) throw new ProviderError("provider_credentials_missing");
   return { status: { provider, model, allowPaid }, request: definition.create({ apiKey, model, fetcher }) };
 }
