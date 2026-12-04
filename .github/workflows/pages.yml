@@ -1,0 +1,61 @@
+name: Publicar piloto experimental
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-experimental
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener la rama experimental
+        uses: actions/checkout@v4
+        with:
+          repository: Trodebac143/base-operativa-policia-local
+          ref: experimental/ia-gemini
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run validar:contenido
+      - run: npm test
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Compilar la aplicación y su catálogo
+        env:
+          PAGES_BUILD: "true"
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_IA_SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_IA_SUPABASE_KEY || 'sb_publishable_Zxm1Aoxo3O4MW4NH7fWYnA_heQ10om8' }}
+        run: |
+          test -n "$NEXT_PUBLIC_IA_SUPABASE_KEY"
+          npm run build:pages
+          node scripts/empacar-asistente.mjs
+          cp work/asistente/catalog-source.json out/asistente-catalogo.json
+          git rev-parse HEAD > out/version-experimental.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
