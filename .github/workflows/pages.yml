@@ -1,7 +1,7 @@
 name: Publicar piloto experimental
 on:
   push:
-    branches: [main]
+    branches: [main, backend/consultar-fichas]
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-experimental
+  group: pages-experimental-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,23 +20,42 @@ jobs:
       contents: read
       pages: read
     steps:
-      - name: Obtener la rama experimental
+      - name: Obtener la implementación de este repositorio
+        uses: actions/checkout@v4
+        with:
+          path: piloto
+          persist-credentials: false
+      - name: Obtener la aplicación y el contenido de referencia
         uses: actions/checkout@v4
         with:
           repository: Trodebac143/base-operativa-policia-local
-          ref: experimental/ia-gemini
+          ref: 973baee846d6e180173d349adcf6d9c52c2124ba
+          path: base
           persist-credentials: false
+      - name: Aplicar los cambios exclusivos del piloto
+        working-directory: base
+        run: |
+          git apply ../piloto/frontend/asistente.patch
+          cp ../piloto/supabase/functions/consultar-fichas/catalog-match.mjs lib/assistant-catalog-match.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
-      - run: npm ci
-      - run: npm run validar:contenido
-      - run: npm test
+          cache-dependency-path: base/package-lock.json
+      - name: Verificar la aplicación y la recuperación del catálogo
+        working-directory: base
+        run: |
+          npm ci
+          npm run validar:contenido
+          npm test
+          node scripts/empacar-asistente.mjs
+          node --test ../piloto/tests/*.test.mjs
+          node ../piloto/tests/auditar-consultas.mjs --catalogo work/asistente/catalog-source.json
       - name: Configurar GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
       - name: Compilar la aplicación y su catálogo
+        working-directory: base
         env:
           PAGES_BUILD: "true"
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -44,13 +63,14 @@ jobs:
         run: |
           test -n "$NEXT_PUBLIC_IA_SUPABASE_KEY"
           npm run build:pages
-          node scripts/empacar-asistente.mjs
           cp work/asistente/catalog-source.json out/asistente-catalogo.json
           git rev-parse HEAD > out/version-experimental.txt
+          git -C ../piloto rev-parse HEAD >> out/version-experimental.txt
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: base/out
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
