@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "low",
+  "budgetUsd": 1,
+  "pricesPerMillion": {
+    "input": 2,
+    "cachedInput": 0.1,
+    "output": 10
+  },
+  "baselineCommit": "98e8f24",
+  "pilotIds": [
+    "selectivo/animal-extravio/1",
+    "selectivo/animal-extravio/2",
+    "selectivo/permiso-internacional/1"
+  ],
+  "results": [],
+  "calls": [
+    {
+      "id": "selectivo/animal-extravio/1",
+      "phase": "chatbot_draft",
+      "estimatedInput": 12100,
+      "reservedUsd": 0.0392,
+      "http": 401,
+      "errorCode": "invalid_api_key",
+      "ms": 415,
+      "actualUsd": 0
+    }
+  ],
+  "estimatedSpentUsd": 0,
+  "failures": [
+    {
+      "id": "selectivo/animal-extravio/1",
+      "error": "invalid_api_key",
+      "callIndexes": [
+        0
+      ]
+    }
+  ]
+}
