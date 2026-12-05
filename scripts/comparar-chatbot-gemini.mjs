@@ -20,7 +20,7 @@ if (!process.argv.includes("--plan-gratuito-confirmado") || !process.env.GEMINI_
 const packageSource = mode === "actual"
   ? { source: await buildOperationalBundle() }
   : await buildChatbot();
-const module = await import("data:text/javascript;base64," +
+const runtime = await import("data:text/javascript;base64," +
   Buffer.from(packageSource.source + "\n//# sourceURL=comparativa-chatbot.mjs").toString("base64"));
 const pending = new Set(testCases.flatMap(({ id, turns }) => turns.map((_, n) => id + "/" + (n + 1))));
 const results = [];
@@ -70,9 +70,9 @@ const modelRequest = async (input) => {
     return provider.request(input);
   }
 };
-const baseline = module.createOperationalTurn?.(modelRequest, "banco-ficticio", module.knowledgeVersion);
+const baseline = runtime.createOperationalTurn?.(modelRequest, "banco-ficticio", runtime.knowledgeVersion);
 const run = {
-  mode, model: provider.status.model, version: module.knowledgeVersion ?? packageSource.version, results,
+  mode, model: provider.status.model, version: runtime.knowledgeVersion ?? packageSource.version, results,
 };
 async function save() {
   await writeFile(path, JSON.stringify({ ...run, pending: [...pending] }, null, 2) + "\n");
@@ -95,7 +95,7 @@ for (const fixture of testCases) {
         cursor = reply.cursor;
         view = benchmarkBaselineView(reply);
       } else {
-        const generated = await module.answerChatbot(modelRequest, mode, turn.message, history);
+        const generated = await runtime.answerChatbot(modelRequest, mode, turn.message, history);
         history = generated.state;
         diagnostics = generated.diagnostics;
         view = { text: generated.reply.answer, sourceIds: generated.reply.sources.map(({ id }) => id) };

@@ -6,8 +6,8 @@ import { OPERATIONAL_PROTOCOL, type Entity, type FactState } from "../operationa
 const alcoholTool = "calcular_alcoholemia";
 const calculatorId = "herramienta:alcoholemia";
 const alcoholModePatterns: Record<AlcoholemiaMode, RegExp> = {
-  servicio_periodica: /\b(?:verificacion periodica|(?:etilometro )?en servicio(?! tras))\b/,
-  puesta_servicio_o_post_reparacion: /\b(?:puesta en servicio|tras (?:su )?(?:reparacion|modificacion)|despues de (?:una )?(?:reparacion|modificacion))\b/,
+  servicio_periodica: /(?:\bverificacion periodica\b|(?<!puesta )\ben servicio\b(?! tras))/g,
+  puesta_servicio_o_post_reparacion: /\b(?:puesta en servicio|tras (?:su )?(?:reparacion|modificacion)|despues de (?:una )?(?:reparacion|modificacion))\b/g,
 };
 
 export type ToolFact = { field: string; value: string; evidence: string };
@@ -150,13 +150,16 @@ function addExplicitConflicts(values: Set<string>, field: string, definition: Fi
   }
 }
 
-function readFacts(raw: unknown) {
+function readFacts(raw: unknown, optionalEvidence = false) {
   if (!Array.isArray(raw) || raw.length > 24) return;
   const facts: ToolFact[] = [];
   for (const fact of raw) {
-    if (!fact || typeof fact.field !== "string" || typeof fact.value !== "string" || typeof fact.evidence !== "string") return;
-    if (!/^[\w-]{1,60}$/.test(fact.field) || !fact.value.trim() || fact.value.length > 80 || !fact.evidence.trim() || fact.evidence.length > 180) return;
-    facts.push({ field: fact.field, value: fact.value, evidence: fact.evidence });
+    if (!fact || typeof fact.field !== "string") return;
+    const value = optionalEvidence ? fact.value ?? "" : fact.value;
+    const evidence = optionalEvidence ? fact.evidence ?? "" : fact.evidence;
+    if (!/^[\w-]{1,60}$/.test(fact.field) || typeof value !== "string" || value.length > 80 ||
+        typeof evidence !== "string" || evidence.length > 180 || (!optionalEvidence && (!evidence.trim() || !value.trim()))) return;
+    if (value.trim()) facts.push({ field: fact.field, value, evidence });
   }
   return facts;
 }
@@ -165,38 +168,51 @@ function pendingCalculator(question: string): ToolResult {
   return { name: alcoholTool, status: "pendiente", knowledgeIds: [calculatorId], sourceIds: [], question };
 }
 
-function readings(text: string): string[] {
-  return [...text.matchAll(/(?<![\w,+.\-−])((?:\d{1,4}(?:[.,]\d{1,6})?|[.,]\d{1,6}))\s*mg\s*\/\s*l\b/gi)]
-    .map((match) => match[1].replace(",", ".").replace(/^\./, "0."));
+function readingValue(text: string): number | undefined {
+  const raw = text.trim().replace(/\s*mg\s*\/\s*l$/i, "").replace(",", ".").replace("−", "-");
+  if (!/^[+-]?(?:\d{1,4}(?:\.\d{1,6})?|\.\d{1,6})$/.test(raw)) return;
+  return Number(raw);
 }
 
 function runAlcoholemia(facts: ToolFact[], message: string): ToolResult {
-  const messageReadings = new Set(readings(message));
-  const reading = facts.find(({ field, value, evidence }) => field === "lectura"
-    && assertionClause(message, evidence) && readings(evidence).includes(value.replace(",", ".").replace(/^\./, "0.")));
-  if (messageReadings.size !== 1 || !reading) return pendingCalculator("¿Qué lectura del ticket en mg/L quieres comprobar?");
-  const text = norm(message);
-  const textual = text.replace(/\bpuesta en servicio\b/g, "puesta inicial");
+  const readings = [];
   const modes = new Set<AlcoholemiaMode>();
-  for (const fact of facts) {
-    if (fact.field !== "modo" || !Object.hasOwn(alcoholModePatterns, fact.value)) continue;
-    const mode = fact.value as AlcoholemiaMode;
-    const clause = assertionClause(message, fact.evidence);
-    const signal = alcoholModePatterns[mode].exec(norm(fact.evidence))?.[0];
-    const scope = mode === "servicio_periodica" ? textual : text;
-    if (clause && signal && scope.includes(signal) && !negativePrefix.test(clause.slice(0, clause.indexOf(signal)).trimEnd())) modes.add(mode);
+  let readingAmbiguous = competingEntities.test(norm(message));
+  let modeAmbiguous = readingAmbiguous;
+  for (const part of message.split(/[;!?\n]|(?<!\d)\.|\.(?!\d)/)) {
+    const text = norm(part);
+    const hypothetical = part.trimStart().startsWith("¿") || /^si\b/.test(text) || uncertain.test(text) ||
+      /\b(?:supongamos|imaginemos|hipotetic\w*|si (?:fuese|fuera)|(?:averiguar|quiero saber|pregunto) si)\b/.test(text);
+    for (const match of part.matchAll(/(?<![\w,.])([+\-−]?\s*(?:\d{1,4}(?:[.,]\d{1,6})?|[.,]\d{1,6}))\s*mg\s*\/\s*l\b/gi)) {
+      const value = readingValue(match[1]);
+      if (value === undefined || /^[-−]/.test(match[1]) || hypothetical ||
+          negativePrefix.test(norm(part.slice(0, match.index)))) readingAmbiguous = true;
+      else readings.push(match[1].trim());
+    }
+    for (const [mode, pattern] of Object.entries(alcoholModePatterns) as [AlcoholemiaMode, RegExp][]) {
+      for (const match of text.matchAll(pattern)) {
+        if (hypothetical || negativePrefix.test(text.slice(0, match.index).trimEnd())) modeAmbiguous = true;
+        else modes.add(mode);
+      }
+    }
   }
-  if (modes.size !== 1 || (alcoholModePatterns.servicio_periodica.test(textual)
-      && alcoholModePatterns.puesta_servicio_o_post_reparacion.test(text))) {
+  const reading = readings.length === 1 ? readings[0] : undefined;
+  const proposedReadings = facts.filter(({ field }) => field === "lectura").map(({ value }) => readingValue(value));
+  if (reading === undefined || readingAmbiguous ||
+      proposedReadings.some((value) => value !== undefined && value !== readingValue(reading))) {
+    return pendingCalculator("¿Qué lectura del ticket en mg/L quieres comprobar?");
+  }
+  const [mode] = modes;
+  if (modes.size !== 1 || modeAmbiguous || facts.some(({ field, value }) => field === "modo" && value !== mode)) {
     return pendingCalculator("¿El etilómetro está en servicio con verificación periódica o se trata de la puesta en servicio o verificación tras reparación o modificación?");
   }
-  const calculation = calculateAlcoholemia(reading.value, [...modes][0]);
+  const calculation = calculateAlcoholemia(reading, mode);
   const { tasa_ticket, emp_exacto, corregido_interno_exacto, emp_operacion, etiqueta_modo, modo } = calculation;
   return {
     name: alcoholTool, status: "resuelto", knowledgeIds: [calculatorId],
     sourceIds: canonicalSourceIds(alcoholemia.fuentes_v3),
     result: { tasa_ticket, emp_exacto, corregido_interno_exacto, emp_operacion, etiqueta_modo, modo },
-    summary: `${etiqueta_modo}. Lectura del ticket: ${formatMg(tasa_ticket)} mg/L. Margen aplicado: ${formatMg(emp_exacto)} mg/L. Lectura corregida exacta: ${formatMg(corregido_interno_exacto)} mg/L.`,
+    summary: `${etiqueta_modo}. Lectura del ticket: ${formatMg(tasa_ticket)} mg/L. Error máximo permitido aplicado: ${formatMg(emp_exacto)} mg/L. Lectura corregida exacta: ${formatMg(corregido_interno_exacto)} mg/L.`,
   };
 }
 
@@ -204,7 +220,8 @@ export function runChatbotTool(raw: unknown, messages: readonly string[]): ToolR
   if (!raw || typeof raw !== "object") return;
   const { name, facts: input } = raw as { name?: unknown; facts?: unknown };
   if (typeof name !== "string") return;
-  const facts = readFacts(input);
+  const calculator = name === alcoholTool;
+  const facts = readFacts(calculator ? input ?? [] : input, calculator);
   if (!facts) return;
   const message = messagesLast(messages);
   if (name === alcoholTool && alcoholScope.test(norm(message))) return runAlcoholemia(facts, message);

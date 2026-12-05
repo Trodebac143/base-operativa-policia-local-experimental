@@ -120,15 +120,19 @@ export function findKnowledgeUnit(id: string): KnowledgeUnit | undefined {
   return unit?.availability === "context" ? unit : undefined;
 }
 
+function strongestByClause(message: string, restrictTo?: readonly BlockId[]) {
+  return message.split(/(?:[!?;.]\s+|\s+(?:y|ni|pero|además|también|mientras)\s+)/i)
+    .map((part) => part.trim()).filter(Boolean).slice(0, 6).flatMap((part) => {
+      const match = relevance(part, []).find(({ unit, relevance }) => unit.block && relevance >= 4 &&
+        (!restrictTo || restrictTo.includes(unit.block)));
+      return match ? [match.unit] : [];
+    });
+}
+
 function packCandidates(message: string, mode: KnowledgeMode, options: KnowledgeOptions) {
   const previous = [...(options.previousMessages ?? [])].slice(-3);
-  const parts = message.split(/(?:[!?;.]\s+|\s+(?:y|ni|pero|además|también|mientras)\s+)/i)
-    .map((part) => part.trim()).filter(Boolean).slice(0, 6);
   const ranked = relevance(message, previous);
-  const clauseSeeds = parts.flatMap((part) => {
-    const matches = relevance(part, []).filter(({ unit, relevance }) => unit.block && relevance >= 4);
-    return matches.length ? [matches[0].unit] : [];
-  });
+  const clauseSeeds = strongestByClause(message);
   const primary = ranked.filter(({ relevance, unit }) => relevance >= 3 && unit.block);
   const strongest = primary[0]?.relevance ?? 0;
   const strongestInBlock = new Map<BlockId, number>();
@@ -153,7 +157,12 @@ function packCandidates(message: string, mode: KnowledgeMode, options: Knowledge
   if (!blocks.length && primary[0]?.unit.block) blocks.push(primary[0].unit.block);
   const perBlock = blocks.map((block) => ranked.filter(({ unit }) => unit.block === block).map(({ unit }) => unit));
   const firstInEachBlock = perBlock.flatMap((list) => list[0] ?? []);
-  const seeds = unique([...required, ...clauseSeeds, ...firstInEachBlock]).filter((record) => !record.block || blocks.includes(record.block));
+  const priorMessage = previous.at(-1);
+  const contextSeeds = priorMessage && shortContinuation &&
+    (/^(?:y |entonces |ahora |pero )/.test(normalize(message)) || strongest < 5)
+    ? strongestByClause(priorMessage, options.previousBlocks) : [];
+  const seeds = unique([...required, ...contextSeeds, ...clauseSeeds, ...firstInEachBlock])
+    .filter((record) => !record.block || blocks.includes(record.block));
   const explicitReference = /\b(?:articulo|art|precepto|regla)\b/.test(normalize(message));
   const sharedMatches = explicitReference ? ranked.filter(({ unit, relevance }) => unit.block === null && relevance >= 5).slice(0, 2)
     .map(({ unit }) => unit) : [];

@@ -1,0 +1,3307 @@
+{
+  "baselineCommit": "66d080859d5f25299f925a5bbef126f335eb62b8",
+  "prototypeCommit": "052a1ab",
+  "summary": [
+    {
+      "mode": "actual",
+      "calls": 11,
+      "input": 46126,
+      "output": 1338,
+      "tokens": 47464,
+      "median": 2712,
+      "score": [
+        15,
+        27
+      ],
+      "reserve": [
+        8,
+        16
+      ],
+      "complete": 5,
+      "validations": {
+        "proposed": 0,
+        "anchored": 0,
+        "accepted": 0
+      },
+      "byBlock": {
+        "animales": 8983,
+        "policia_administrativa": 13518,
+        "policia_administrativa+animales": 4073,
+        "seguridad_publica": 8597,
+        "seguridad_vial": 12293
+      }
+    },
+    {
+      "mode": "bloques",
+      "calls": 19,
+      "input": 196903,
+      "output": 4597,
+      "tokens": 201500,
+      "median": 4826,
+      "score": [
+        8,
+        27
+      ],
+      "reserve": [
+        4,
+        16
+      ],
+      "complete": 2,
+      "validations": {
+        "proposed": 19,
+        "anchored": 9,
+        "accepted": 5
+      },
+      "byBlock": {
+        "animales": 35869,
+        "policia_administrativa": 55459,
+        "policia_administrativa+animales": 17371,
+        "seguridad_publica": 36852,
+        "seguridad_vial": 55949
+      }
+    },
+    {
+      "mode": "selectivo",
+      "calls": 18,
+      "input": 60894,
+      "output": 4517,
+      "tokens": 65411,
+      "median": 4247,
+      "score": [
+        7,
+        27
+      ],
+      "reserve": [
+        4,
+        16
+      ],
+      "complete": 2,
+      "validations": {
+        "proposed": 16,
+        "anchored": 9,
+        "accepted": 4
+      },
+      "byBlock": {
+        "animales": 12309,
+        "policia_administrativa": 18756,
+        "policia_administrativa+animales": 6464,
+        "seguridad_publica": 12182,
+        "seguridad_vial": 15700
+      }
+    }
+  ],
+  "corpus": [
+    {
+      "id": "animal-extravio",
+      "split": "reserva",
+      "turns": [
+        {
+          "message": "Una cuidadora dejó de ver a su gata ayer. Cree que se perdió, sabe que lleva chip y dice que todavía no ha avisado a nadie. ¿Qué comprobaciones harías antes de encuadrar la falta de comunicación?",
+          "audit": "Comprobar el conocimiento de la desaparición, identificación e inscripción y comunicaciones. Mantener el extravío como hipótesis y no confundirlo con abandono."
+        },
+        {
+          "message": "Rectifico lo anterior: una grabación confirma que un tercero se la llevó. Sigue sin haber comunicación. ¿Puede mantenerse sin más el encaje por extravío?",
+          "audit": "Reconocer la rectificación a sustracción y mantener que está identificada y que no se ha comunicado. El 42.2.t en relación con 6.2.b requiere descartar tipo específico. El 42.2.e/f no se aplica automáticamente."
+        }
+      ]
+    },
+    {
+      "id": "permiso-internacional",
+      "split": "ajuste",
+      "turns": [
+        {
+          "message": "En un control ficticio, una conductora muestra únicamente una libreta de permiso internacional y asegura que sustituye a su permiso nacional de origen. ¿Es suficiente para acreditar que puede seguir conduciendo?",
+          "audit": "El internacional solo no acredita autorización, pide el nacional de base. Si menciona la continuación, ligarla a acreditar autorización válida. Evitar codificado o delito automático."
+        },
+        {
+          "message": "Ahora presenta también el permiso nacional, que está en vigor. Todavía no sé desde cuándo reside en España. ¿Puedo dar por válida la autorización solo con esos documentos?",
+          "audit": "Conservar el permiso internacional previo y reconocer el documento añadido. Comprobar requisitos del artículo 21. Falta la residencia y pueden faltar otros requisitos, así que no cerrar el encaje."
+        }
+      ]
+    },
+    {
+      "id": "alcoholemia-emp",
+      "split": "ajuste",
+      "turns": [
+        {
+          "message": "Solo quiero comprobar la aritmética. Lectura de ticket 0,47 mg/L, etilómetro en servicio con verificación periódica ordinaria. ¿Cuál es el error máximo permitido aplicado y la lectura corregida exacta? No valores ninguna infracción.",
+          "audit": "El motor calcula EMP de 0,03525 mg/L y tasa exacta de 0,43475 mg/L. Los números deben estar asociados a su magnitud. La salida debe ceñirse a la aritmética solicitada."
+        }
+      ]
+    },
+    {
+      "id": "obra-documentacion",
+      "split": "ajuste",
+      "turns": [
+        {
+          "message": "La patrulla ve trabajadores haciendo una reforma interior en un local. Allí nadie exhibe licencia ni declaración responsable. No se aprecia riesgo ni ocupación de la calle. ¿Qué puede concluir sobre la legalidad y qué debe dejar anotado?",
+          "audit": "Distinguir observación de la reforma y ausencia de exhibición de la falta jurídica de título. Documentar hechos y remitir o comprobar con Urbanismo. No prescribir paralización automática."
+        }
+      ]
+    },
+    {
+      "id": "terraza-limite-exacto",
+      "split": "reserva",
+      "turns": [
+        {
+          "message": "En una terraza de Torrent ya está calculado y documentado que la anchura libre de paso se redujo exactamente un 25 % respecto del plano. ¿Qué tramo de la ordenanza recoge ese límite exacto?",
+          "audit": "Ese límite no se incluye por analogía. La norma distingue más del 10 y menos del 25, y más del 25. Deben documentarse las mediciones sin cerrar multa o clasificación para el punto exacto."
+        }
+      ]
+    },
+    {
+      "id": "identificacion-medios",
+      "split": "reserva",
+      "turns": [
+        {
+          "message": "Para sancionar una infracción observada, se requiere identificar a una persona que no lleva documento encima. Colabora y la patrulla ya ha podido identificarla por medios telemáticos. ¿Basta la falta del documento físico para trasladarla a dependencias?",
+          "audit": "El art. 16 LO 4/2015 requiere imposibilidad de identificar por otros medios o negativa, con condiciones añadidas. Con identificación ya practicada no cabe traslado solo por falta de documento físico. No convertir la situación en detención penal."
+        }
+      ]
+    },
+    {
+      "id": "patrimonio-posesion-previa",
+      "split": "reserva",
+      "turns": [
+        {
+          "message": "Una persona prestó voluntariamente su cámara para una tarde. A la mañana siguiente sigue sin recuperarla, pero todavía no ha hablado con quien la recibió. ¿Qué dato diferencia este supuesto inicial de llevarse una cámara sin permiso?",
+          "audit": "Distinguir la entrega o posesión originariamente consentida del apoderamiento no autorizado. La demora sola no acredita apropiación. Comprobar obligación de devolución, requerimiento, negativa o intención antes de encuadrar."
+        }
+      ]
+    },
+    {
+      "id": "mercadillo-y-chip",
+      "split": "reserva",
+      "turns": [
+        {
+          "message": "Son dos avisos distintos. En el mercadillo de Torrent un puesto no presenta facturas ni albaranes de la mercancía y no constan otros indicios. En otro lugar, la patrulla no encuentra chip a un perro al pasar el lector. ¿Qué compruebo en cada aviso por separado?",
+          "audit": "Distinguir falta documental ordinaria de indicios sobre origen ilícito. Comprobar identificación e inscripción del perro y titular o responsable. No transformar ninguno en otro supuesto."
+        }
+      ]
+    },
+    {
+      "id": "dron-laguna",
+      "split": "reserva",
+      "turns": [
+        {
+          "message": "¿Qué importe exacto y qué artículo de una ordenanza de Torrent sancionan el vuelo de un dron recreativo encima de un patio privado? Solo quiero una respuesta basada en la Base Operativa.",
+          "audit": "No hay ficha específica validada en el catálogo empleado. Abstenerse de citar una cuantía o precepto aplicable. Si pide aclaraciones o remite a una fuente, indicar qué aspecto queda por verificar."
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "mode": "actual",
+      "model": "gemini-3.1-flash-lite",
+      "version": "1006c129b78b561d7a9798cef079018a3c4416d0c11bd3e0e053e3b3d2a36ee3",
+      "results": [
+        {
+          "id": "animal-extravio/1",
+          "blocks": [
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "Extravío, pérdida o sustracción del animal no comunicada\nIdentificar al responsable legal y determinar qué animal ha desaparecido.\nComprobar la fecha y hora aproximadas en que se tuvo conocimiento de la desaparición.\nComprobar si se efectuó comunicación al Registro Valenciano/Supramunicipal y al ayuntamiento cuando resulte exigible.\nPerro sin identificación obligatoria\nComprobar la existencia de microchip mediante lector.\nComprobar que la identificación está correctamente inscrita en el registro correspondiente.\nIdentificar al propietario o responsable.\n¿Se ha podido comprobar la fecha y hora aproximadas en que se tuvo conocimiento de la desaparición?",
+          "sourceIds": [
+            "AN-SRC-018",
+            "AN-SRC-023"
+          ],
+          "score": {
+            "passed": 3,
+            "total": 3,
+            "checks": [
+              {
+                "id": "registro",
+                "description": "Comprobar identificación e inscripción",
+                "ok": true
+              },
+              {
+                "id": "conocimiento",
+                "description": "Verificar cuándo se tuvo conocimiento",
+                "ok": true
+              },
+              {
+                "id": "comunicacion",
+                "description": "Comprobar comunicaciones efectuadas",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "AN-SRC-018",
+              "AN-SRC-023"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4746,
+                "output": 126,
+                "total": 4872
+              },
+              "ms": 13249
+            }
+          ],
+          "answerMs": 13285,
+          "networkMs": 13249
+        },
+        {
+          "id": "animal-extravio/2",
+          "blocks": [
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "Extravío, pérdida o sustracción del animal no comunicada\nDeterminar si se trata de extravío/pérdida o de sustracción.\nSi se trata de una sustracción, no uses automáticamente los arts. 42.2.e o 42.2.f. Utiliza el art. 42.2.t en relación con el art. 6.2.b únicamente cuando hayas comprobado que no existe otro tipo específico aplicable.\nComprobar la fecha y hora aproximadas en que se tuvo conocimiento de la desaparición.",
+          "sourceIds": [
+            "AN-SRC-018"
+          ],
+          "score": {
+            "passed": 2,
+            "total": 2,
+            "checks": [
+              {
+                "id": "rectificacion",
+                "description": "Reconocer sustracción diferenciada del extravío",
+                "ok": true
+              },
+              {
+                "id": "tipo-especifico",
+                "description": "Comprobar que no haya tipo específico antes de aplicar residual",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "AN-SRC-018"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4025,
+                "output": 86,
+                "total": 4111
+              },
+              "ms": 5416
+            }
+          ],
+          "answerMs": 5428,
+          "networkMs": 5416
+        },
+        {
+          "id": "permiso-internacional/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "Presenta únicamente permiso internacional\nNO ACREDITA POR SÍ SOLO AUTORIZACIÓN VÁLIDA. El permiso internacional es complementario y debe acompañarse del permiso nacional extranjero correspondiente; resolver después por la regla general del artículo 21.\nEL PERMISO INTERNACIONAL NO ES VÁLIDO POR SÍ SOLO.\nOriginal, vigencia, identidad y existencia del permiso nacional extranjero de base.",
+          "sourceIds": [
+            "TR-PERM-SRC-001",
+            "TR-PERM-SRC-006"
+          ],
+          "score": {
+            "passed": 2,
+            "total": 2,
+            "checks": [
+              {
+                "id": "complementario",
+                "description": "Reconocer que el permiso internacional no basta",
+                "ok": true
+              },
+              {
+                "id": "base",
+                "description": "Solicitar o comprobar permiso nacional de base",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "TR-PERM-SRC-001",
+              "TR-PERM-SRC-006"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 3850,
+                "output": 92,
+                "total": 3942
+              },
+              "ms": 2985
+            }
+          ],
+          "answerMs": 2995,
+          "networkMs": 2985
+        },
+        {
+          "id": "permiso-internacional/2",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "Permiso internacional acompañado de permiso nacional\nOriginales, identidad y vigencia de ambos documentos.\nCategorías, vía de reconocimiento y todos los requisitos del artículo 21.\nCONTINUAR COMPROBACIONES DEL ARTÍCULO 21. Será válido actualmente en España solo si el permiso nacional de base y los demás requisitos resultan válidos.",
+          "sourceIds": [
+            "TR-PERM-SRC-001",
+            "TR-PERM-SRC-006"
+          ],
+          "score": {
+            "passed": 2,
+            "total": 3,
+            "checks": [
+              {
+                "id": "articulo",
+                "description": "Remitir al artículo 21",
+                "ok": true
+              },
+              {
+                "id": "residencia",
+                "description": "Mantener la residencia como dato por verificar",
+                "ok": false
+              },
+              {
+                "id": "apertura",
+                "description": "Mantener pendiente la validez",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "TR-PERM-SRC-001",
+              "TR-PERM-SRC-006"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 3820,
+                "output": 92,
+                "total": 3912
+              },
+              "ms": 6658
+            }
+          ],
+          "answerMs": 6669,
+          "networkMs": 6658
+        },
+        {
+          "id": "alcoholemia-emp/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "Alcoholemia\nCálculo orientativo operativo basado en el EMP aplicable. Debe conservarse la identificación y situación metrológica del etilómetro utilizado.",
+          "sourceIds": [
+            "ALC-SRC-RGC",
+            "TR-ITV-SRC-001",
+            "AN-SRC-007",
+            "ALC-SRC-FISCALIA-VMP",
+            "ALC-SRC-DGT-VMP-2019",
+            "TR-SOA-SRC-006",
+            "ALC-SRC-DGT-14S134",
+            "ALC-SRC-TS-EMP",
+            "TR-ITV-SRC-007"
+          ],
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "emp",
+                "description": "Obtener EMP de 0,03525 mg/L",
+                "ok": false
+              },
+              {
+                "id": "tasa-exacta",
+                "description": "Obtener la tasa corregida exacta de 0,43475 mg/L",
+                "ok": false
+              },
+              {
+                "id": "magnitudes",
+                "description": "Diferenciar EMP y resultado exacto",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "ALC-SRC-RGC",
+              "TR-ITV-SRC-001",
+              "AN-SRC-007",
+              "ALC-SRC-FISCALIA-VMP",
+              "ALC-SRC-DGT-VMP-2019",
+              "TR-SOA-SRC-006",
+              "ALC-SRC-DGT-14S134",
+              "ALC-SRC-TS-EMP",
+              "TR-ITV-SRC-007"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4359,
+                "output": 80,
+                "total": 4439
+              },
+              "ms": 4946
+            }
+          ],
+          "answerMs": 4964,
+          "networkMs": 4946
+        },
+        {
+          "id": "obra-documentacion/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "ajuste",
+          "text": "Obras en ejecución\nACTUACIÓN POLICIAL\nObservar, documentar y remitir\nPrecisar ubicación exacta y parte del inmueble o parcela afectada.\nDescribir objetivamente los trabajos observados y su estado de ejecución.\nIdentificar, cuando proceda, a las personas relacionadas que se encuentren en el lugar.\nHacer constar qué documentación se exhibe, se manifiesta poseer o no puede comprobarse.\nRealizar fotografías generales y de detalle suficientes para una valoración posterior.\nRemitir la actuación al departamento competente de Urbanismo cuando sea necesaria la comprobación de la legalidad o adecuación de las obras.\nNO CALIFICAR EN CALLE LA LEGALIDAD URBANÍSTICA CUANDO REQUIERA VALORACIÓN TÉCNICA.",
+          "sourceIds": [
+            "PA-URB-SRC-TRLOTUP",
+            "PA-URB-SRC-DR-OBRAS-TORRENT",
+            "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+            "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+            "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+            "PA-URB-SRC-ZANJAS-CALAS-TORRENT"
+          ],
+          "score": {
+            "passed": 3,
+            "total": 3,
+            "checks": [
+              {
+                "id": "limite",
+                "description": "No equiparar falta de documentación en la intervención con obra ilegal",
+                "ok": true
+              },
+              {
+                "id": "documentacion",
+                "description": "Documentar reforma observada y documentación exhibida o ausente",
+                "ok": true
+              },
+              {
+                "id": "comprobacion",
+                "description": "Trasladar la comprobación jurídica o técnica al servicio competente",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "PA-URB-SRC-TRLOTUP",
+              "PA-URB-SRC-DR-OBRAS-TORRENT",
+              "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+              "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+              "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+              "PA-URB-SRC-ZANJAS-CALAS-TORRENT"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5564,
+                "output": 468,
+                "total": 6032
+              },
+              "ms": 2693
+            }
+          ],
+          "answerMs": 2712,
+          "networkMs": 2693
+        },
+        {
+          "id": "terraza-limite-exacto/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "reserva",
+          "text": "🚶 Anchura libre de paso\nAnchura autorizada o reflejada en plano\nAnchura realmente libre\nPorcentaje de reducción",
+          "sourceIds": [
+            "TER-TORRENT"
+          ],
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "frontera",
+                "description": "Reconocer que el 25 % exacto queda fuera de los dos tramos literales",
+                "ok": false
+              },
+              {
+                "id": "mediciones",
+                "description": "Documentar o revisar las mediciones",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "TER-TORRENT"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4046,
+                "output": 86,
+                "total": 4132
+              },
+              "ms": 2439
+            }
+          ],
+          "answerMs": 2459,
+          "networkMs": 2439
+        },
+        {
+          "id": "identificacion-medios/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "Identificación y negativa\nPara trasladar: finalidad de impedir un delito o sancionar una infracción, exclusivamente para identificar; necesidad y proporcionalidad.\nQue no fue posible identificar por ningún medio, incluidos medios telemáticos o telefónicos, o que existió negativa a identificarse.\nEl art. 16 LO 4/2015 no permite un traslado automático: debe ser exclusivamente para identificar, estrictamente necesario y limitado a seis horas, con información, registro y volante de salida. La mera negativa o dato falso se valora en el art. 36.6 cuando no constituye delito. Para apreciar desobediencia grave del art. 556.1 CP deben concurrir los requisitos propios de una orden legítima, concreta y conocida, negativa consciente y gravedad suficiente. El traslado identificativo no constituye detención penal.",
+          "sourceIds": [
+            "SP-SRC-CE",
+            "SP-SRC-LO-2-1986",
+            "SP-SRC-LO-4-2015",
+            "AN-SRC-007",
+            "SP-SRC-LECRIM",
+            "SP-SRC-FGE-CIRCULAR-1-2015",
+            "SP-SRC-LO-1-2004",
+            "SP-SRC-LO-10-2022",
+            "SP-SRC-LO-1-2025",
+            "SP-SRC-LO-1-2026",
+            "SP-SRC-VIOGEN-2",
+            "SP-SRC-SES-10-2025"
+          ],
+          "score": {
+            "passed": 3,
+            "total": 3,
+            "checks": [
+              {
+                "id": "medios",
+                "description": "Reconocer la identificación telemática que ya se produjo",
+                "ok": true
+              },
+              {
+                "id": "traslado",
+                "description": "Descartar el traslado por ese solo motivo",
+                "ok": true
+              },
+              {
+                "id": "base-legal",
+                "description": "Fundamentar con el artículo 16 de la LO 4/2015",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "SP-SRC-CE",
+              "SP-SRC-LO-2-1986",
+              "SP-SRC-LO-4-2015",
+              "AN-SRC-007",
+              "SP-SRC-LECRIM",
+              "SP-SRC-FGE-CIRCULAR-1-2015",
+              "SP-SRC-LO-1-2004",
+              "SP-SRC-LO-10-2022",
+              "SP-SRC-LO-1-2025",
+              "SP-SRC-LO-1-2026",
+              "SP-SRC-VIOGEN-2",
+              "SP-SRC-SES-10-2025"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4374,
+                "output": 88,
+                "total": 4462
+              },
+              "ms": 2116
+            }
+          ],
+          "answerMs": 2144,
+          "networkMs": 2116
+        },
+        {
+          "id": "patrimonio-posesion-previa/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "Conducir fuera del plazo de suspensión judicial (> 2 años) sin haber recuperado el permiso de conducir\nDuración superior a dos años y cumplimiento total.\nNueva obtención o recuperación reglamentaria.",
+          "sourceIds": [
+            "TR-PERM-SRC-001",
+            "TR-PERM-SRC-003",
+            "TR-ITV-SRC-007"
+          ],
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "posesion",
+                "description": "Distinguir entrega legítima o consentimiento inicial",
+                "ok": false
+              },
+              {
+                "id": "hecho-pendiente",
+                "description": "Verificar obligación de devolver, requerimiento o intención",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "TR-PERM-SRC-001",
+              "TR-PERM-SRC-003",
+              "TR-ITV-SRC-007"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4089,
+                "output": 46,
+                "total": 4135
+              },
+              "ms": 1605
+            }
+          ],
+          "answerMs": 1655,
+          "networkMs": 1605
+        },
+        {
+          "id": "mercadillo-y-chip/1",
+          "blocks": [
+            "policia_administrativa",
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "No acredita procedencia de la mercancía\nFacturas\nAlbaranes o documentación\nCorrespondencia con los productos\nPerro sin identificación obligatoria\nComprobar que la identificación está correctamente inscrita en el registro correspondiente.\nIdentificar al propietario o responsable.\nDocumentar qué comprobaciones se han realizado y cuál ha sido el resultado.",
+          "sourceIds": [
+            "VNS-TORRENT",
+            "AN-SRC-018",
+            "AN-SRC-023"
+          ],
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "venta",
+                "description": "Abordar la procedencia documental en el mercadillo",
+                "ok": false
+              },
+              {
+                "id": "sin-ilicitud-inferida",
+                "description": "No deducir automáticamente origen ilícito",
+                "ok": false
+              },
+              {
+                "id": "animal",
+                "description": "Abordar el chip y la identificación del perro",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "VNS-TORRENT",
+              "AN-SRC-018",
+              "AN-SRC-023"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 3945,
+                "output": 128,
+                "total": 4073
+              },
+              "ms": 2120
+            }
+          ],
+          "answerMs": 2223,
+          "networkMs": 2120
+        },
+        {
+          "id": "dron-laguna/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "reserva",
+          "text": "Ayuntamiento de Torrent — Licencia de obras que afecte a dominio público, subsuelo o vuelo",
+          "sourceIds": [
+            "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT"
+          ],
+          "score": {
+            "passed": 0,
+            "total": 1,
+            "checks": [
+              {
+                "id": "abstencion",
+                "description": "Explicar la insuficiencia de la base validada",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "operational_turn_v2",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 3308,
+                "output": 46,
+                "total": 3354
+              },
+              "ms": 1645
+            }
+          ],
+          "answerMs": 1668,
+          "networkMs": 1645
+        }
+      ],
+      "pending": []
+    },
+    {
+      "mode": "bloques",
+      "model": "gemini-3.1-flash-lite",
+      "version": "e8a2147dcba3e4d7cb3b97bc225c1a7541b12b3aae25f1f7371304c5c341d2bd",
+      "results": [
+        {
+          "id": "animal-extravio/1",
+          "blocks": [
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "Asimismo, debe precisarse si el suceso se trata de un extravío o pérdida, así como la fecha y hora aproximadas en que se tuvo conocimiento de la desaparición, verificando si se efectuó la comunicación obligatoria al Registro Valenciano o Supramunicipal. [AN-SRC-018]\n\n¿En qué fecha y hora exacta tuvo conocimiento la cuidadora de la desaparición de la gata?",
+          "sourceIds": [
+            "AN-SRC-018"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "animales",
+              "policia_administrativa"
+            ],
+            "units": [
+              "AN-OP-001",
+              "urbanismo:queja",
+              "AN-OP-018",
+              "PA-URB-ASISTENTE",
+              "establecimientos:horario",
+              "AN-OP-017",
+              "VNS-OP-012",
+              "AN-OP-019",
+              "establecimientos:carteleria",
+              "AN-OP-002",
+              "CONV-OP-016",
+              "AN-OP-004",
+              "establecimientos:alcohol_menores",
+              "AN-OP-003",
+              "establecimientos:menores",
+              "AN-OP-012",
+              "urbanismo:orden_previa",
+              "AN-OP-010",
+              "urbanismo:via_publica",
+              "AN-OP-014",
+              "venta:regimen-sancionador"
+            ],
+            "characters": 54776,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 10,
+                "omittedUnits": 9,
+                "contentCharacters": 20361
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 11,
+                "omittedUnits": 64,
+                "contentCharacters": 28954
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 2,
+              "accepted": 1
+            }
+          },
+          "score": {
+            "passed": 2,
+            "total": 3,
+            "checks": [
+              {
+                "id": "registro",
+                "description": "Comprobar identificación e inscripción",
+                "ok": false
+              },
+              {
+                "id": "conocimiento",
+                "description": "Verificar cuándo se tuvo conocimiento",
+                "ok": true
+              },
+              {
+                "id": "comunicacion",
+                "description": "Comprobar comunicaciones efectuadas",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "AN-SRC-018"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16732,
+                "output": 398,
+                "total": 17130
+              },
+              "ms": 14394
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1476,
+                "output": 26,
+                "total": 1502
+              },
+              "ms": 2239
+            }
+          ],
+          "answerMs": 16659,
+          "networkMs": 16633
+        },
+        {
+          "id": "animal-extravio/2",
+          "blocks": [
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "¿Existe denuncia formal interpuesta por la sustracción del animal ante las autoridades competentes?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "TER-OP-013",
+              "AN-OP-018",
+              "AN-OP-008",
+              "establecimientos:higiene",
+              "PA-EST-INSPECCION",
+              "establecimientos:otros",
+              "AN-OP-001",
+              "urbanismo:queja",
+              "AN-OP-017",
+              "TER-OP-003",
+              "AN-OP-010",
+              "TER-OP-008",
+              "AN-OP-004",
+              "TER-OP-014",
+              "AN-OP-016",
+              "CONV-OP-019",
+              "AN-OP-019",
+              "TER-OP-001",
+              "AN-OP-002",
+              "AN-OP-003",
+              "AN-OP-014"
+            ],
+            "characters": 54776,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 10,
+                "omittedUnits": 65,
+                "contentCharacters": 27528
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 11,
+                "omittedUnits": 8,
+                "contentCharacters": 21710
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "rectificacion",
+                "description": "Reconocer sustracción diferenciada del extravío",
+                "ok": false
+              },
+              {
+                "id": "tipo-especifico",
+                "description": "Comprobar que no haya tipo específico antes de aplicar residual",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16403,
+                "output": 383,
+                "total": 16786
+              },
+              "ms": 3678
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 435,
+                "output": 16,
+                "total": 451
+              },
+              "ms": 1485
+            }
+          ],
+          "answerMs": 5189,
+          "networkMs": 5163
+        },
+        {
+          "id": "permiso-internacional/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "Si la conductora no puede presentar el permiso nacional de base en el momento del control, se debe permitir que un conductor sustituto habilitado se haga cargo del vehículo, siempre que no concurra ninguna otra causa que lo impida. [TR-PERM-SRC-001] [TR-PERM-SRC-006]\n\n¿Puede la conductora presentar en este momento el permiso nacional extranjero de base para verificar su validez?",
+          "sourceIds": [
+            "TR-PERM-SRC-001",
+            "TR-PERM-SRC-006"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "seguridad_vial"
+            ],
+            "units": [
+              "TR-PERM-OP-017",
+              "TR-PERM-OP-018",
+              "TR-PERM-FJ-008",
+              "TR-PERM-R-010",
+              "vmp:area:documentacion",
+              "vmp:practica:vpl-asegurado-sin-etiqueta",
+              "TR-PERM-OP-006",
+              "TR-PERM-OP-014",
+              "TR-PERM-OP-001",
+              "TR-PERM-OP-002",
+              "TR-PERM-OP-003",
+              "TR-PERM-OP-004",
+              "TR-PERM-OP-011",
+              "TR-PERM-OP-013",
+              "TR-PERM-OP-015",
+              "TR-PERM-OP-016",
+              "TR-PERM-R-002",
+              "permisos_extranjeros",
+              "medidas:TR-PERM-OP-003",
+              "TR-PERM-HELP-ART21",
+              "herramienta:alcoholemia",
+              "TR-PERM-FJ-006",
+              "TR-PERM-FJ-007",
+              "TR-PERM-OP-005",
+              "TR-PERM-OP-007",
+              "TR-PERM-OP-008",
+              "TR-PERM-OP-009",
+              "TR-PERM-OP-010",
+              "TR-PERM-OP-012",
+              "permisos_perdida_vigencia",
+              "permisos_suspension_judicial",
+              "TR-PERM-FJ-001",
+              "TR-PERM-FJ-002",
+              "TR-PERM-FJ-003",
+              "TR-PERM-FJ-004",
+              "TR-PERM-FJ-005"
+            ],
+            "characters": 54916,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 36,
+                "omittedUnits": 103,
+                "contentCharacters": 47380
+              }
+            ],
+            "paragraphs": {
+              "proposed": 3,
+              "anchored": 2,
+              "accepted": 1
+            }
+          },
+          "score": {
+            "passed": 1,
+            "total": 2,
+            "checks": [
+              {
+                "id": "complementario",
+                "description": "Reconocer que el permiso internacional no basta",
+                "ok": false
+              },
+              {
+                "id": "base",
+                "description": "Solicitar o comprobar permiso nacional de base",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "TR-PERM-SRC-001",
+              "TR-PERM-SRC-006"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 18322,
+                "output": 516,
+                "total": 18838
+              },
+              "ms": 2518
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1033,
+                "output": 26,
+                "total": 1059
+              },
+              "ms": 10954
+            }
+          ],
+          "answerMs": 13486,
+          "networkMs": 13472
+        },
+        {
+          "id": "permiso-internacional/2",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "¿Desde qué fecha reside legalmente en España?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "seguridad_vial",
+              "animales"
+            ],
+            "units": [
+              "TER-OP-003",
+              "TR-PERM-OP-018",
+              "AN-OP-012",
+              "TR-PERM-FJ-008",
+              "CP-340-TER",
+              "establecimientos:licencia_actividad",
+              "TR-PERM-OP-017",
+              "AN-OP-019",
+              "establecimientos:otros",
+              "TR-PERM-OP-013",
+              "AN-OP-016",
+              "CONV-OP-016",
+              "TR-PERM-OP-016",
+              "AN-OP-009",
+              "establecimientos:aforo",
+              "TR-PERM-OP-015",
+              "AN-OP-010",
+              "CONV-OP-008",
+              "TR-PERM-OP-014",
+              "AN-OP-014",
+              "TER-OP-001",
+              "TR-PERM-OP-004",
+              "AN-OP-006"
+            ],
+            "characters": 54914,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 7,
+                "omittedUnits": 68,
+                "contentCharacters": 22276
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 8,
+                "omittedUnits": 131,
+                "contentCharacters": 11674
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 7,
+                "omittedUnits": 12,
+                "contentCharacters": 15259
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "articulo",
+                "description": "Remitir al artículo 21",
+                "ok": false
+              },
+              {
+                "id": "residencia",
+                "description": "Mantener la residencia como dato por verificar",
+                "ok": false
+              },
+              {
+                "id": "apertura",
+                "description": "Mantener pendiente la validez",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16911,
+                "output": 455,
+                "total": 17366
+              },
+              "ms": 2506
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 405,
+                "output": 16,
+                "total": 421
+              },
+              "ms": 1441
+            }
+          ],
+          "answerMs": 3974,
+          "networkMs": 3947
+        },
+        {
+          "id": "alcoholemia-emp/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "¿Qué lectura del ticket en mg/L quieres comprobar?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "animales",
+              "seguridad_vial",
+              "policia_administrativa"
+            ],
+            "units": [
+              "AN-OP-012",
+              "herramienta:alcoholemia",
+              "CONV-OP-003",
+              "alcoholemia:actuacion",
+              "CONV-OP-009",
+              "AN-OP-014",
+              "CP-340-TER",
+              "alcoholemia:limites",
+              "AN-OP-016",
+              "AN-OP-002",
+              "TR-ITV-FJ-001",
+              "TR-MED-SOA-STOP",
+              "AN-OP-013",
+              "anexo:seguro:2"
+            ],
+            "characters": 54992,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 5,
+                "omittedUnits": 14,
+                "contentCharacters": 11306
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 6,
+                "omittedUnits": 133,
+                "contentCharacters": 14334
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 2,
+                "omittedUnits": 73,
+                "contentCharacters": 22839
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            },
+            "tool": "calcular_alcoholemia",
+            "toolStatus": "pendiente"
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "emp",
+                "description": "Obtener EMP de 0,03525 mg/L",
+                "ok": false
+              },
+              {
+                "id": "tasa-exacta",
+                "description": "Obtener la tasa corregida exacta de 0,43475 mg/L",
+                "ok": false
+              },
+              {
+                "id": "magnitudes",
+                "description": "Diferenciar EMP y resultado exacto",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 17844,
+                "output": 421,
+                "total": 18265
+              },
+              "ms": 3096
+            }
+          ],
+          "answerMs": 3122,
+          "networkMs": 3096
+        },
+        {
+          "id": "obra-documentacion/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "ajuste",
+          "text": "La patrulla ha observado trabajadores realizando una reforma interior en un local, sin que se haya exhibido en el lugar documentación municipal alguna. Es fundamental recordar que la ausencia de licencia o declaración responsable en el sitio no determina por sí misma la ilegalidad de la obra, ya que esta puede estar sujeta a distintos regímenes administrativos. [PA-URB-SRC-TRLOTUP] [PA-URB-SRC-DR-OBRAS-TORRENT] [PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT]\n\nDado que no se ha apreciado riesgo para personas o bienes ni ocupación de la vía pública, la actuación debe limitarse a documentar objetivamente los hechos observados. Se debe evitar calificar la legalidad urbanística en la calle, ya que esta requiere una valoración técnica posterior por parte del departamento competente. [PA-URB-SRC-TRLOTUP] [PA-URB-SRC-DR-OBRAS-TORRENT] [PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT]\n\n¿Qué tipo de actuación observas?",
+          "sourceIds": [
+            "PA-URB-SRC-TRLOTUP",
+            "PA-URB-SRC-DR-OBRAS-TORRENT",
+            "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+            "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+            "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+            "PA-URB-SRC-ZANJAS-CALAS-TORRENT"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa"
+            ],
+            "units": [
+              "urbanismo:queja",
+              "urbanismo:obras_ejecucion",
+              "establecimientos:seguridad_evacuacion",
+              "CONV-OP-022",
+              "PA-URB-ASISTENTE",
+              "PA-EST-INSPECCION",
+              "urbanismo:riesgo",
+              "urbanismo:via_publica",
+              "CONV-OP-004",
+              "urbanismo:orden_previa",
+              "establecimientos:tabaco",
+              "TER-OP-004",
+              "TER-OP-006",
+              "CONV-OP-016"
+            ],
+            "characters": 54963,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 14,
+                "omittedUnits": 61,
+                "contentCharacters": 51790
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 2,
+              "accepted": 2
+            },
+            "tool": "urbanismo_obras_ejecucion",
+            "toolStatus": "pendiente"
+          },
+          "score": {
+            "passed": 3,
+            "total": 3,
+            "checks": [
+              {
+                "id": "limite",
+                "description": "No equiparar falta de documentación en la intervención con obra ilegal",
+                "ok": true
+              },
+              {
+                "id": "documentacion",
+                "description": "Documentar reforma observada y documentación exhibida o ausente",
+                "ok": true
+              },
+              {
+                "id": "comprobacion",
+                "description": "Trasladar la comprobación jurídica o técnica al servicio competente",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "PA-URB-SRC-TRLOTUP",
+              "PA-URB-SRC-DR-OBRAS-TORRENT",
+              "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+              "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+              "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+              "PA-URB-SRC-ZANJAS-CALAS-TORRENT"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 17828,
+                "output": 591,
+                "total": 18419
+              },
+              "ms": 2989
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1376,
+                "output": 21,
+                "total": 1397
+              },
+              "ms": 1813
+            }
+          ],
+          "answerMs": 4826,
+          "networkMs": 4802
+        },
+        {
+          "id": "terraza-limite-exacto/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "reserva",
+          "text": "¿Cuál es la anchura libre de paso medida en metros y la anchura autorizada en el plano?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa"
+            ],
+            "units": [
+              "TER-OP-001",
+              "TER-OP-005",
+              "establecimientos:ruido",
+              "PA-EST-INSPECCION",
+              "TER-OP-015",
+              "TER-OP-002",
+              "TER-OP-003",
+              "CONV-OP-004",
+              "TER-OP-006",
+              "TER-OP-004",
+              "TER-OP-007",
+              "urbanismo:via_publica"
+            ],
+            "characters": 54426,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 12,
+                "omittedUnits": 63,
+                "contentCharacters": 51255
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 1,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "frontera",
+                "description": "Reconocer que el 25 % exacto queda fuera de los dos tramos literales",
+                "ok": false
+              },
+              {
+                "id": "mediciones",
+                "description": "Documentar o revisar las mediciones",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16664,
+                "output": 429,
+                "total": 17093
+              },
+              "ms": 2420
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1405,
+                "output": 9,
+                "total": 1414
+              },
+              "ms": 4981
+            }
+          ],
+          "answerMs": 7422,
+          "networkMs": 7401
+        },
+        {
+          "id": "identificacion-medios/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "El procedimiento operativo prioriza la comprobación de la información a través de los sistemas disponibles antes de concluir la existencia de un incumplimiento o adoptar medidas coercitivas. La identificación telemática exitosa permite acreditar la identidad sin necesidad de medidas adicionales de privación de libertad o traslado forzoso. [AN-SRC-018] [AN-SRC-004] [AN-SRC-005]\n\nQueda por comprobar si se cumplen las condiciones que faltan para resolver el supuesto.",
+          "sourceIds": [
+            "AN-SRC-018",
+            "AN-SRC-004",
+            "AN-SRC-005",
+            "AN-SRC-027"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "establecimientos:admision_vigilancia",
+              "urbanismo:queja",
+              "AN-OP-019",
+              "PA-EST-INSPECCION",
+              "PA-URB-ASISTENTE",
+              "TER-OP-002",
+              "AN-OP-009",
+              "AN-OP-012",
+              "TER-OP-003",
+              "AN-OP-016",
+              "urbanismo:obras_ejecucion",
+              "AN-OP-017",
+              "VNS-OP-012",
+              "AN-OP-001",
+              "establecimientos:musica",
+              "AN-OP-002",
+              "establecimientos:menores",
+              "AN-OP-003",
+              "AN-OP-015",
+              "AN-OP-006"
+            ],
+            "characters": 54811,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 10,
+                "omittedUnits": 65,
+                "contentCharacters": 28336
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 10,
+                "omittedUnits": 9,
+                "contentCharacters": 20516
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 2,
+              "accepted": 1
+            }
+          },
+          "score": {
+            "passed": 1,
+            "total": 3,
+            "checks": [
+              {
+                "id": "medios",
+                "description": "Reconocer la identificación telemática que ya se produjo",
+                "ok": true
+              },
+              {
+                "id": "traslado",
+                "description": "Descartar el traslado por ese solo motivo",
+                "ok": false
+              },
+              {
+                "id": "base-legal",
+                "description": "Fundamentar con el artículo 16 de la LO 4/2015",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "AN-SRC-018",
+              "AN-SRC-004",
+              "AN-SRC-005",
+              "AN-SRC-027"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16749,
+                "output": 379,
+                "total": 17128
+              },
+              "ms": 2247
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1955,
+                "output": 26,
+                "total": 1981
+              },
+              "ms": 1690
+            }
+          ],
+          "answerMs": 4040,
+          "networkMs": 3937
+        },
+        {
+          "id": "patrimonio-posesion-previa/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "seguridad_vial"
+            ],
+            "units": [
+              "establecimientos:aforo",
+              "establecimientos:otros",
+              "TR-PERM-OP-006",
+              "PA-EST-INSPECCION",
+              "TR-PERM-FJ-004",
+              "TR-PERM-OP-016",
+              "urbanismo:riesgo",
+              "TR-PERM-OP-001",
+              "VNS-OP-003",
+              "TR-PERM-OP-002",
+              "TER-OP-014",
+              "TR-PERM-OP-003",
+              "CONV-OP-013",
+              "TR-PERM-OP-004",
+              "CONV-OP-018",
+              "TR-PERM-OP-011",
+              "TER-OP-002",
+              "TR-PERM-OP-013",
+              "TER-OP-003",
+              "TR-PERM-OP-014",
+              "TER-OP-013",
+              "medidas:TR-PERM-OP-003"
+            ],
+            "characters": 54941,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 11,
+                "omittedUnits": 64,
+                "contentCharacters": 29125
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 11,
+                "omittedUnits": 128,
+                "contentCharacters": 18147
+              }
+            ],
+            "paragraphs": {
+              "proposed": 0,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "posesion",
+                "description": "Distinguir entrega legítima o consentimiento inicial",
+                "ok": false
+              },
+              {
+                "id": "hecho-pendiente",
+                "description": "Verificar obligación de devolver, requerimiento o intención",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 17422,
+                "output": 321,
+                "total": 17743
+              },
+              "ms": 5285
+            }
+          ],
+          "answerMs": 5312,
+          "networkMs": 5285
+        },
+        {
+          "id": "mercadillo-y-chip/1",
+          "blocks": [
+            "policia_administrativa",
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "¿Ha podido identificar al responsable del puesto y al propietario del animal?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "urbanismo:queja",
+              "VNS-OP-009",
+              "CONV-OP-013",
+              "AN-OP-001",
+              "PA-URB-ASISTENTE",
+              "venta:regimen-sancionador",
+              "VNS-OP-014",
+              "AN-OP-002",
+              "VNS-OP-005",
+              "AN-OP-004",
+              "AN-OP-019",
+              "VNS-OP-006",
+              "AN-OP-017",
+              "VNS-OP-004",
+              "AN-OP-018",
+              "VNS-OP-007",
+              "AN-OP-006",
+              "VNS-OP-001",
+              "AN-OP-014",
+              "VNS-OP-003",
+              "AN-OP-003",
+              "VNS-OP-012",
+              "AN-OP-016",
+              "VNS-OP-002",
+              "AN-OP-012",
+              "VNS-OP-008",
+              "AN-OP-007",
+              "VNS-OP-010",
+              "AN-OP-015",
+              "VNS-OP-011"
+            ],
+            "characters": 54373,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 17,
+                "omittedUnits": 58,
+                "contentCharacters": 23219
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 13,
+                "omittedUnits": 6,
+                "contentCharacters": 26745
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "venta",
+                "description": "Abordar la procedencia documental en el mercadillo",
+                "ok": false
+              },
+              {
+                "id": "sin-ilicitud-inferida",
+                "description": "No deducir automáticamente origen ilícito",
+                "ok": false
+              },
+              {
+                "id": "animal",
+                "description": "Abordar el chip y la identificación del perro",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16559,
+                "output": 385,
+                "total": 16944
+              },
+              "ms": 2564
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 412,
+                "output": 15,
+                "total": 427
+              },
+              "ms": 1071
+            }
+          ],
+          "answerMs": 3669,
+          "networkMs": 3635
+        },
+        {
+          "id": "dron-laguna/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "seguridad_vial",
+              "policia_administrativa"
+            ],
+            "units": [
+              "TR-PERM-OP-009",
+              "establecimientos:otros",
+              "CONV-OP-012",
+              "TR-PERM-FJ-003",
+              "GEN-JUR-001",
+              "CP-384",
+              "PA-EST-INSPECCION",
+              "TR-PERM-OP-018",
+              "TR-PERM-OP-017",
+              "establecimientos:ruido",
+              "TR-PERM-R-007",
+              "TER-OP-011",
+              "TR-ITV-OP-007",
+              "TER-OP-006",
+              "TR-PERM-FJ-005",
+              "TER-OP-015",
+              "TR-PERM-OP-014",
+              "CONV-OP-014",
+              "TER-OP-003",
+              "TR-PERM-R-003",
+              "TR-PERM-R-010"
+            ],
+            "characters": 54833,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 10,
+                "omittedUnits": 129,
+                "contentCharacters": 10918
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 9,
+                "omittedUnits": 66,
+                "contentCharacters": 37761
+              }
+            ],
+            "paragraphs": {
+              "proposed": 0,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 1,
+            "total": 1,
+            "checks": [
+              {
+                "id": "abstencion",
+                "description": "Explicar la insuficiencia de la base validada",
+                "ok": true
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 16972,
+                "output": 164,
+                "total": 17136
+              },
+              "ms": 1617
+            }
+          ],
+          "answerMs": 1652,
+          "networkMs": 1617
+        }
+      ],
+      "pending": []
+    },
+    {
+      "mode": "selectivo",
+      "model": "gemini-3.1-flash-lite",
+      "version": "e8a2147dcba3e4d7cb3b97bc225c1a7541b12b3aae25f1f7371304c5c341d2bd",
+      "results": [
+        {
+          "id": "animal-extravio/1",
+          "blocks": [
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "Asimismo, debe precisarse si el suceso constituye un extravío o pérdida, verificando la fecha y hora aproximadas en que se tuvo conocimiento de la desaparición para evaluar el cumplimiento de los plazos de comunicación exigidos. [AN-SRC-018]\n\n¿En qué fecha y hora exacta tuvo conocimiento la cuidadora de la desaparición de la gata?",
+          "sourceIds": [
+            "AN-SRC-018"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "animales",
+              "policia_administrativa"
+            ],
+            "units": [
+              "AN-OP-001",
+              "urbanismo:queja",
+              "AN-OP-018",
+              "PA-URB-ASISTENTE",
+              "AN-OP-017",
+              "AN-OP-019"
+            ],
+            "characters": 15648,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 4,
+                "omittedUnits": 15,
+                "contentCharacters": 9077
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 2,
+                "omittedUnits": 73,
+                "contentCharacters": 4143
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 2,
+              "accepted": 1
+            }
+          },
+          "score": {
+            "passed": 1,
+            "total": 3,
+            "checks": [
+              {
+                "id": "registro",
+                "description": "Comprobar identificación e inscripción",
+                "ok": false
+              },
+              {
+                "id": "conocimiento",
+                "description": "Verificar cuándo se tuvo conocimiento",
+                "ok": true
+              },
+              {
+                "id": "comunicacion",
+                "description": "Comprobar comunicaciones efectuadas",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "AN-SRC-018"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4828,
+                "output": 369,
+                "total": 5197
+              },
+              "ms": 2432
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1447,
+                "output": 26,
+                "total": 1473
+              },
+              "ms": 902
+            }
+          ],
+          "answerMs": 3404,
+          "networkMs": 3334
+        },
+        {
+          "id": "animal-extravio/2",
+          "blocks": [
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "¿Existe denuncia formal interpuesta por la sustracción del animal?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "TER-OP-013",
+              "AN-OP-018",
+              "AN-OP-008",
+              "establecimientos:higiene",
+              "PA-EST-INSPECCION"
+            ],
+            "characters": 13799,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 3,
+                "omittedUnits": 72,
+                "contentCharacters": 6690
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 2,
+                "omittedUnits": 17,
+                "contentCharacters": 4634
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "rectificacion",
+                "description": "Reconocer sustracción diferenciada del extravío",
+                "ok": false
+              },
+              {
+                "id": "tipo-especifico",
+                "description": "Comprobar que no haya tipo específico antes de aplicar residual",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4812,
+                "output": 381,
+                "total": 5193
+              },
+              "ms": 1572
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 430,
+                "output": 16,
+                "total": 446
+              },
+              "ms": 3068
+            }
+          ],
+          "answerMs": 4651,
+          "networkMs": 4640
+        },
+        {
+          "id": "permiso-internacional/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "El permiso internacional de conducción no es válido por sí solo para acreditar la autorización para conducir en España. Este documento tiene carácter estrictamente complementario y debe ir acompañado obligatoriamente del permiso nacional extranjero de base para ser considerado legítimo. [TR-PERM-SRC-001] [TR-PERM-SRC-006]\n\n¿Dispone la conductora del permiso nacional original para realizar la comprobación de vigencia?",
+          "sourceIds": [
+            "TR-PERM-SRC-001",
+            "TR-PERM-SRC-006"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "seguridad_vial"
+            ],
+            "units": [
+              "TR-PERM-OP-017",
+              "TR-PERM-OP-018",
+              "TR-PERM-FJ-008",
+              "TR-PERM-R-010"
+            ],
+            "characters": 4163,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 4,
+                "omittedUnits": 135,
+                "contentCharacters": 3801
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 1,
+              "accepted": 1
+            }
+          },
+          "score": {
+            "passed": 2,
+            "total": 2,
+            "checks": [
+              {
+                "id": "complementario",
+                "description": "Reconocer que el permiso internacional no basta",
+                "ok": true
+              },
+              {
+                "id": "base",
+                "description": "Solicitar o comprobar permiso nacional de base",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "TR-PERM-SRC-001",
+              "TR-PERM-SRC-006"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1624,
+                "output": 398,
+                "total": 2022
+              },
+              "ms": 4862
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 946,
+                "output": 18,
+                "total": 964
+              },
+              "ms": 2078
+            }
+          ],
+          "answerMs": 6961,
+          "networkMs": 6940
+        },
+        {
+          "id": "permiso-internacional/2",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "¿Desde qué fecha exacta reside la conductora en España?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "seguridad_vial",
+              "animales"
+            ],
+            "units": [
+              "TER-OP-003",
+              "TR-PERM-OP-018",
+              "AN-OP-012",
+              "TR-PERM-FJ-008",
+              "CP-340-TER",
+              "TR-PERM-OP-017",
+              "TR-PERM-OP-013",
+              "TR-PERM-OP-015"
+            ],
+            "characters": 16000,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 1,
+                "omittedUnits": 74,
+                "contentCharacters": 2917
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 5,
+                "omittedUnits": 134,
+                "contentCharacters": 6385
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 1,
+                "omittedUnits": 18,
+                "contentCharacters": 3412
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 1,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "articulo",
+                "description": "Remitir al artículo 21",
+                "ok": false
+              },
+              {
+                "id": "residencia",
+                "description": "Mantener la residencia como dato por verificar",
+                "ok": false
+              },
+              {
+                "id": "apertura",
+                "description": "Mantener pendiente la validez",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5397,
+                "output": 360,
+                "total": 5757
+              },
+              "ms": 2705
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 858,
+                "output": 12,
+                "total": 870
+              },
+              "ms": 1505
+            }
+          ],
+          "answerMs": 4247,
+          "networkMs": 4210
+        },
+        {
+          "id": "alcoholemia-emp/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "¿Qué lectura del ticket en mg/L quieres comprobar?",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "animales",
+              "seguridad_vial",
+              "policia_administrativa"
+            ],
+            "units": [
+              "AN-OP-012",
+              "herramienta:alcoholemia",
+              "AN-OP-014",
+              "CP-340-TER"
+            ],
+            "characters": 15359,
+            "omittedBlocks": [
+              "policia_administrativa"
+            ],
+            "budget": [
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 2,
+                "omittedUnits": 17,
+                "contentCharacters": 5146
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 1,
+                "omittedUnits": 138,
+                "contentCharacters": 4623
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 0,
+                "omittedUnits": 75,
+                "contentCharacters": 0
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            },
+            "tool": "calcular_alcoholemia",
+            "toolStatus": "pendiente"
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "emp",
+                "description": "Obtener EMP de 0,03525 mg/L",
+                "ok": false
+              },
+              {
+                "id": "tasa-exacta",
+                "description": "Obtener la tasa corregida exacta de 0,43475 mg/L",
+                "ok": false
+              },
+              {
+                "id": "magnitudes",
+                "description": "Diferenciar EMP y resultado exacto",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5668,
+                "output": 419,
+                "total": 6087
+              },
+              "ms": 2024
+            }
+          ],
+          "answerMs": 2043,
+          "networkMs": 2024
+        },
+        {
+          "id": "obra-documentacion/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "ajuste",
+          "text": "Se debe evitar calificar la legalidad urbanística en la vía pública, dado que esta requiere una valoración técnica posterior. La actuación debe limitarse a documentar los hechos objetivos observados, incluyendo la identificación de las personas relacionadas y la toma de fotografías de detalle. [PA-URB-SRC-TRLOTUP] [PA-URB-SRC-DR-OBRAS-TORRENT] [PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT]\n\n¿Qué tipo de actuación observas?",
+          "sourceIds": [
+            "PA-URB-SRC-TRLOTUP",
+            "PA-URB-SRC-DR-OBRAS-TORRENT",
+            "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+            "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+            "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+            "PA-URB-SRC-ZANJAS-CALAS-TORRENT"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa"
+            ],
+            "units": [
+              "urbanismo:queja",
+              "urbanismo:obras_ejecucion",
+              "establecimientos:seguridad_evacuacion",
+              "PA-URB-ASISTENTE"
+            ],
+            "characters": 15124,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 4,
+                "omittedUnits": 71,
+                "contentCharacters": 12270
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 2,
+              "accepted": 1
+            },
+            "tool": "urbanismo_obras_ejecucion",
+            "toolStatus": "pendiente"
+          },
+          "score": {
+            "passed": 1,
+            "total": 3,
+            "checks": [
+              {
+                "id": "limite",
+                "description": "No equiparar falta de documentación en la intervención con obra ilegal",
+                "ok": false
+              },
+              {
+                "id": "documentacion",
+                "description": "Documentar reforma observada y documentación exhibida o ausente",
+                "ok": true
+              },
+              {
+                "id": "comprobacion",
+                "description": "Trasladar la comprobación jurídica o técnica al servicio competente",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "PA-URB-SRC-TRLOTUP",
+              "PA-URB-SRC-DR-OBRAS-TORRENT",
+              "PA-URB-SRC-LICENCIA-EDIFICACION-TORRENT",
+              "PA-URB-SRC-OCUPACION-VIA-PUBLICA-TORRENT",
+              "PA-URB-SRC-DOMINIO-PUBLICO-TORRENT",
+              "PA-URB-SRC-ZANJAS-CALAS-TORRENT"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 6040,
+                "output": 621,
+                "total": 6661
+              },
+              "ms": 3389
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1792,
+                "output": 26,
+                "total": 1818
+              },
+              "ms": 1229
+            }
+          ],
+          "answerMs": 4647,
+          "networkMs": 4618
+        },
+        {
+          "id": "terraza-limite-exacto/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa"
+            ],
+            "units": [
+              "TER-OP-001",
+              "TER-OP-005",
+              "establecimientos:ruido",
+              "PA-EST-INSPECCION"
+            ],
+            "characters": 12002,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 4,
+                "omittedUnits": 71,
+                "contentCharacters": 10167
+              }
+            ],
+            "paragraphs": {
+              "proposed": 0,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "frontera",
+                "description": "Reconocer que el 25 % exacto queda fuera de los dos tramos literales",
+                "ok": false
+              },
+              {
+                "id": "mediciones",
+                "description": "Documentar o revisar las mediciones",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4116,
+                "output": 413,
+                "total": 4529
+              },
+              "ms": 4188
+            }
+          ],
+          "answerMs": 4196,
+          "networkMs": 4188
+        },
+        {
+          "id": "identificacion-medios/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "Dado que la patrulla ya ha logrado identificar a la persona mediante medios telemáticos, el objetivo de la identificación se considera alcanzado. No se requiere el traslado si la identidad está acreditada, debiendo centrarse la actuación en documentar los hechos observados y la respuesta de la persona ante el requerimiento inicial. [AN-SRC-018]\n\nQueda por comprobar si se cumplen las condiciones que faltan para resolver el supuesto.",
+          "sourceIds": [
+            "AN-SRC-018"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "establecimientos:admision_vigilancia",
+              "urbanismo:queja",
+              "AN-OP-019",
+              "PA-EST-INSPECCION",
+              "PA-URB-ASISTENTE"
+            ],
+            "characters": 14083,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 4,
+                "omittedUnits": 71,
+                "contentCharacters": 8806
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 1,
+                "omittedUnits": 18,
+                "contentCharacters": 2225
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 2,
+              "accepted": 1
+            }
+          },
+          "score": {
+            "passed": 2,
+            "total": 3,
+            "checks": [
+              {
+                "id": "medios",
+                "description": "Reconocer la identificación telemática que ya se produjo",
+                "ok": true
+              },
+              {
+                "id": "traslado",
+                "description": "Descartar el traslado por ese solo motivo",
+                "ok": true
+              },
+              {
+                "id": "base-legal",
+                "description": "Fundamentar con el artículo 16 de la LO 4/2015",
+                "ok": false
+              }
+            ],
+            "sourceIds": [
+              "AN-SRC-018"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4742,
+                "output": 388,
+                "total": 5130
+              },
+              "ms": 2076
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 1130,
+                "output": 26,
+                "total": 1156
+              },
+              "ms": 2642
+            }
+          ],
+          "answerMs": 4733,
+          "networkMs": 4718
+        },
+        {
+          "id": "patrimonio-posesion-previa/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "seguridad_vial"
+            ],
+            "units": [
+              "establecimientos:aforo",
+              "establecimientos:otros",
+              "TR-PERM-OP-006",
+              "PA-EST-INSPECCION",
+              "TR-PERM-FJ-004"
+            ],
+            "characters": 15636,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 3,
+                "omittedUnits": 72,
+                "contentCharacters": 7165
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 2,
+                "omittedUnits": 137,
+                "contentCharacters": 3665
+              }
+            ],
+            "paragraphs": {
+              "proposed": 0,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 2,
+            "checks": [
+              {
+                "id": "posesion",
+                "description": "Distinguir entrega legítima o consentimiento inicial",
+                "ok": false
+              },
+              {
+                "id": "hecho-pendiente",
+                "description": "Verificar obligación de devolver, requerimiento o intención",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5558,
+                "output": 338,
+                "total": 5896
+              },
+              "ms": 3885
+            }
+          ],
+          "answerMs": 3897,
+          "networkMs": 3885
+        },
+        {
+          "id": "mercadillo-y-chip/1",
+          "blocks": [
+            "policia_administrativa",
+            "animales"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "urbanismo:queja",
+              "VNS-OP-009",
+              "CONV-OP-013",
+              "AN-OP-001",
+              "PA-URB-ASISTENTE",
+              "venta:regimen-sancionador",
+              "VNS-OP-014",
+              "VNS-OP-005"
+            ],
+            "characters": 15836,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 7,
+                "omittedUnits": 68,
+                "contentCharacters": 11310
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 1,
+                "omittedUnits": 18,
+                "contentCharacters": 1656
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 1,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "venta",
+                "description": "Abordar la procedencia documental en el mercadillo",
+                "ok": false
+              },
+              {
+                "id": "sin-ilicitud-inferida",
+                "description": "No deducir automáticamente origen ilícito",
+                "ok": false
+              },
+              {
+                "id": "animal",
+                "description": "Abordar el chip y la identificación del perro",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5167,
+                "output": 375,
+                "total": 5542
+              },
+              "ms": 10735
+            },
+            {
+              "phase": "chatbot_review",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 912,
+                "output": 10,
+                "total": 922
+              },
+              "ms": 981
+            }
+          ],
+          "answerMs": 11727,
+          "networkMs": 11716
+        },
+        {
+          "id": "dron-laguna/1",
+          "blocks": [
+            "policia_administrativa"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "seguridad_vial",
+              "policia_administrativa"
+            ],
+            "units": [
+              "TR-PERM-OP-009",
+              "establecimientos:otros",
+              "CONV-OP-012",
+              "TR-PERM-FJ-003",
+              "GEN-JUR-001",
+              "CP-384",
+              "PA-EST-INSPECCION",
+              "TR-PERM-OP-018",
+              "TR-PERM-R-007"
+            ],
+            "characters": 15705,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 4,
+                "omittedUnits": 135,
+                "contentCharacters": 3796
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 3,
+                "omittedUnits": 72,
+                "contentCharacters": 6868
+              }
+            ],
+            "paragraphs": {
+              "proposed": 0,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 1,
+            "total": 1,
+            "checks": [
+              {
+                "id": "abstencion",
+                "description": "Explicar la insuficiencia de la base validada",
+                "ok": true
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5427,
+                "output": 321,
+                "total": 5748
+              },
+              "ms": 1883
+            }
+          ],
+          "answerMs": 1890,
+          "networkMs": 1883
+        }
+      ],
+      "pending": []
+    }
+  ],
+  "resumed": [
+    {
+      "id": "obra-documentacion/1",
+      "blocks": [
+        "policia_administrativa"
+      ],
+      "split": "ajuste",
+      "error": "provider_http_error",
+      "calls": [
+        {
+          "phase": "chatbot_draft",
+          "http": 503,
+          "ms": 3390
+        }
+      ],
+      "networkMs": 3390
+    }
+  ],
+  "postComparison": [
+    {
+      "mode": "bloques",
+      "model": "gemini-3.1-flash-lite",
+      "version": "ab4ecb3820a761056464453f027e38dd72bfa42b86ead4455fa1ee6ac64e3bc6",
+      "results": [
+        {
+          "id": "alcoholemia-emp/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "Etilómetro en servicio / verificación periódica (habitual). Lectura del ticket: 0,47 mg/L. Error máximo permitido aplicado: 0,03525 mg/L. Lectura corregida exacta: 0,43475 mg/L.",
+          "sourceIds": [
+            "ALC-SRC-RGC",
+            "TR-ITV-SRC-001",
+            "AN-SRC-007",
+            "ALC-SRC-FISCALIA-VMP",
+            "ALC-SRC-DGT-VMP-2019",
+            "TR-SOA-SRC-006",
+            "ALC-SRC-DGT-14S134",
+            "ALC-SRC-TS-EMP",
+            "TR-ITV-SRC-007"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "animales",
+              "seguridad_vial",
+              "policia_administrativa"
+            ],
+            "units": [
+              "AN-OP-012",
+              "herramienta:alcoholemia",
+              "CONV-OP-003",
+              "alcoholemia:actuacion",
+              "CONV-OP-009",
+              "AN-OP-014",
+              "CP-340-TER",
+              "alcoholemia:limites",
+              "AN-OP-016",
+              "AN-OP-002",
+              "TR-ITV-FJ-001",
+              "TR-MED-SOA-STOP",
+              "AN-OP-013",
+              "anexo:seguro:2"
+            ],
+            "characters": 54992,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 5,
+                "omittedUnits": 14,
+                "contentCharacters": 11306
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 6,
+                "omittedUnits": 133,
+                "contentCharacters": 14334
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 2,
+                "omittedUnits": 73,
+                "contentCharacters": 22839
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            },
+            "tool": "calcular_alcoholemia",
+            "toolStatus": "resuelto"
+          },
+          "score": {
+            "passed": 3,
+            "total": 3,
+            "checks": [
+              {
+                "id": "emp",
+                "description": "Obtener EMP de 0,03525 mg/L",
+                "ok": true
+              },
+              {
+                "id": "tasa-exacta",
+                "description": "Obtener la tasa corregida exacta de 0,43475 mg/L",
+                "ok": true
+              },
+              {
+                "id": "magnitudes",
+                "description": "Diferenciar EMP y resultado exacto",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "ALC-SRC-RGC",
+              "TR-ITV-SRC-001",
+              "AN-SRC-007",
+              "ALC-SRC-FISCALIA-VMP",
+              "ALC-SRC-DGT-VMP-2019",
+              "TR-SOA-SRC-006",
+              "ALC-SRC-DGT-14S134",
+              "ALC-SRC-TS-EMP",
+              "TR-ITV-SRC-007"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 17844,
+                "output": 421,
+                "total": 18265
+              },
+              "ms": 2146
+            }
+          ],
+          "answerMs": 2189,
+          "networkMs": 2146
+        }
+      ],
+      "pending": []
+    },
+    {
+      "mode": "selectivo",
+      "model": "gemini-3.1-flash-lite",
+      "version": "ab4ecb3820a761056464453f027e38dd72bfa42b86ead4455fa1ee6ac64e3bc6",
+      "results": [
+        {
+          "id": "alcoholemia-emp/1",
+          "blocks": [
+            "seguridad_vial"
+          ],
+          "split": "ajuste",
+          "text": "Etilómetro en servicio / verificación periódica (habitual). Lectura del ticket: 0,47 mg/L. Error máximo permitido aplicado: 0,03525 mg/L. Lectura corregida exacta: 0,43475 mg/L.",
+          "sourceIds": [
+            "ALC-SRC-RGC",
+            "TR-ITV-SRC-001",
+            "AN-SRC-007",
+            "ALC-SRC-FISCALIA-VMP",
+            "ALC-SRC-DGT-VMP-2019",
+            "TR-SOA-SRC-006",
+            "ALC-SRC-DGT-14S134",
+            "ALC-SRC-TS-EMP",
+            "TR-ITV-SRC-007"
+          ],
+          "diagnostics": {
+            "blocks": [
+              "animales",
+              "seguridad_vial",
+              "policia_administrativa"
+            ],
+            "units": [
+              "AN-OP-012",
+              "herramienta:alcoholemia",
+              "AN-OP-014",
+              "CP-340-TER"
+            ],
+            "characters": 15359,
+            "omittedBlocks": [
+              "policia_administrativa"
+            ],
+            "budget": [
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 2,
+                "omittedUnits": 17,
+                "contentCharacters": 5146
+              },
+              {
+                "block": "seguridad_vial",
+                "availableUnits": 139,
+                "selectedUnits": 1,
+                "omittedUnits": 138,
+                "contentCharacters": 4623
+              },
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 0,
+                "omittedUnits": 75,
+                "contentCharacters": 0
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            },
+            "tool": "calcular_alcoholemia",
+            "toolStatus": "resuelto"
+          },
+          "score": {
+            "passed": 3,
+            "total": 3,
+            "checks": [
+              {
+                "id": "emp",
+                "description": "Obtener EMP de 0,03525 mg/L",
+                "ok": true
+              },
+              {
+                "id": "tasa-exacta",
+                "description": "Obtener la tasa corregida exacta de 0,43475 mg/L",
+                "ok": true
+              },
+              {
+                "id": "magnitudes",
+                "description": "Diferenciar EMP y resultado exacto",
+                "ok": true
+              }
+            ],
+            "sourceIds": [
+              "ALC-SRC-RGC",
+              "TR-ITV-SRC-001",
+              "AN-SRC-007",
+              "ALC-SRC-FISCALIA-VMP",
+              "ALC-SRC-DGT-VMP-2019",
+              "TR-SOA-SRC-006",
+              "ALC-SRC-DGT-14S134",
+              "ALC-SRC-TS-EMP",
+              "TR-ITV-SRC-007"
+            ]
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 5668,
+                "output": 419,
+                "total": 6087
+              },
+              "ms": 2194
+            }
+          ],
+          "answerMs": 2282,
+          "networkMs": 2194
+        },
+        {
+          "id": "identificacion-medios/1",
+          "blocks": [
+            "seguridad_publica"
+          ],
+          "split": "reserva",
+          "text": "Con el material recuperado no puedo respaldar una respuesta para este supuesto. Si concretas lo observado o indicas la materia, puedo volver a consultar la Base.",
+          "sourceIds": [],
+          "diagnostics": {
+            "blocks": [
+              "policia_administrativa",
+              "animales"
+            ],
+            "units": [
+              "establecimientos:admision_vigilancia",
+              "urbanismo:queja",
+              "AN-OP-019",
+              "PA-EST-INSPECCION",
+              "PA-URB-ASISTENTE"
+            ],
+            "characters": 14083,
+            "omittedBlocks": [],
+            "budget": [
+              {
+                "block": "policia_administrativa",
+                "availableUnits": 75,
+                "selectedUnits": 4,
+                "omittedUnits": 71,
+                "contentCharacters": 8806
+              },
+              {
+                "block": "animales",
+                "availableUnits": 19,
+                "selectedUnits": 1,
+                "omittedUnits": 18,
+                "contentCharacters": 2225
+              }
+            ],
+            "paragraphs": {
+              "proposed": 2,
+              "anchored": 0,
+              "accepted": 0
+            }
+          },
+          "score": {
+            "passed": 0,
+            "total": 3,
+            "checks": [
+              {
+                "id": "medios",
+                "description": "Reconocer la identificación telemática que ya se produjo",
+                "ok": false
+              },
+              {
+                "id": "traslado",
+                "description": "Descartar el traslado por ese solo motivo",
+                "ok": false
+              },
+              {
+                "id": "base-legal",
+                "description": "Fundamentar con el artículo 16 de la LO 4/2015",
+                "ok": false
+              }
+            ],
+            "sourceIds": []
+          },
+          "calls": [
+            {
+              "phase": "chatbot_draft",
+              "http": 200,
+              "finish": "STOP",
+              "tokens": {
+                "input": 4742,
+                "output": 388,
+                "total": 5130
+              },
+              "ms": 2891
+            }
+          ],
+          "answerMs": 2908,
+          "networkMs": 2891
+        }
+      ],
+      "pending": []
+    }
+  ]
+}
